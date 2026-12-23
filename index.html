@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bio-Physics of Electrical Safety</title>
+<meta name="description" content="A graduate intensive on energy-based electrical hazards, electrophysiology, transients, and safeguard design.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308100f'/%3E%3Cg fill='none' stroke='%23b8ff3d' stroke-width='2.5'%3E%3Ccircle cx='16' cy='16' r='7.5'/%3E%3Cpath d='M16 4v24'/%3E%3C/g%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{--ink:#08100f;--panel:#0d1917;--panel2:#11211e;--deep:#091310;--line:#213c36;--edge:#5d7f76;--muted:#8ba49e;--text:#b8c7c3;--paper:#e7eee9;--acid:#b8ff3d;--cyan:#64e9d1;--orange:#ff845e;--red:#ff5d5d;--gold:#f2ca66;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;--gutter:max(5vw,48px)}
+
+/* Base */
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit;color:inherit}
+a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+h2:focus{outline:none}
+h2:focus-visible{outline:2px solid var(--cyan);outline-offset:8px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--acid);color:var(--ink);padding:12px 16px;font-weight:700}
+.skip:focus{top:12px}
+html:not(.js) .js-only{display:none}
+.js .session:not(.current){display:none}
+
+/* Equations: native MathML. Long ones scroll inside .eq */
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;font-size:1.12em}
+annotation{display:none}
+.eq{overflow-x:auto;overflow-y:hidden;padding:12px 2px;color:#d8e7e2;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+.eq math{width:max-content;min-width:100%;font-size:1.22em}
+
+/* Header */
+.topbar{height:78px;position:sticky;top:0;z-index:50;background:rgba(8,16,15,.95);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--paper)}
+.brand-mark{width:38px;height:38px;border:1px solid var(--acid);color:var(--acid);display:grid;place-items:center;font-family:Georgia,serif;font-size:24px}
+.brand-name{display:flex;flex-direction:column;gap:3px}
+.brand strong{font-size:14px;letter-spacing:.16em}
+.brand small{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.course-meta{margin-left:auto;display:flex;align-items:center;gap:18px;border-right:1px solid var(--line);padding-right:25px}
+.course-meta span{font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.course-meta b{font-family:var(--mono);font-size:14px;color:var(--cyan)}
+.progress{--p:0%;margin-left:24px;width:50px;height:50px;border-radius:50%;background:conic-gradient(var(--acid) var(--p),var(--line) 0);position:relative;display:grid;place-items:center;flex:none}
+.progress::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ink)}
+.progress span{z-index:1;font:700 12px var(--mono)}
+
+/* Sidebar */
+.shell{display:grid;grid-template-columns:300px minmax(0,1fr)}
+.sidebar{position:sticky;top:78px;height:calc(100vh - 78px);overflow-y:auto;border-right:1px solid var(--line);padding:30px 18px;display:flex;flex-direction:column;gap:24px;background:var(--deep)}
+.side-label,.tag{font:700 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--acid);margin:0}
+.sidebar nav{display:flex;flex-direction:column;gap:7px}
+.sidebar nav a{border:1px solid transparent;color:inherit;text-decoration:none;display:grid;grid-template-columns:24px 1fr 16px;gap:8px;padding:13px 10px}
+.sidebar nav a:hover{background:var(--panel)}
+.sidebar nav a[aria-current]{background:var(--panel2);border-color:var(--edge)}
+.sidebar .num{font:700 12px/1.4 var(--mono);color:var(--muted)}
+.sidebar a[aria-current] .num{color:var(--acid)}
+.sidebar small{display:block;font:700 12px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.sidebar strong{font-size:14px;line-height:1.3}
+.tick{color:var(--acid)}
+.safety{margin:auto 0 0;border-left:2px solid var(--orange);background:rgba(255,132,94,.07);padding:14px}
+.safety b{font:700 12px var(--mono);color:var(--orange);letter-spacing:.08em}
+.safety p{font-size:13px;line-height:1.5;color:var(--text);margin:8px 0 0}
+
+/* Session hero and timeline */
+main{min-width:0}
+.session{scroll-margin-top:78px}
+.hero{position:relative;overflow:hidden;padding:68px var(--gutter) 48px;border-bottom:1px solid var(--line);background:linear-gradient(140deg,#0e1d1a,#08100f 66%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.16;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:42px 42px}
+.hero::after{content:"";position:absolute;width:320px;height:320px;border:1px solid var(--acid);border-radius:50%;right:-70px;top:65px;opacity:.11;box-shadow:0 0 0 35px var(--ink),0 0 0 36px var(--acid),0 0 0 72px var(--ink),0 0 0 73px var(--acid)}
+.hero>*{position:relative;z-index:2}
+.eyebrow{display:flex;align-items:center;gap:15px;font:700 12px var(--mono);letter-spacing:.12em;color:var(--muted);margin:0}
+.eyebrow span{color:var(--acid)}
+.eyebrow i{height:1px;width:46px;background:var(--edge)}
+.hero h2{font-size:clamp(40px,6vw,86px);letter-spacing:-.05em;line-height:.95;max-width:950px;margin:36px 0 24px;font-weight:500;overflow-wrap:break-word}
+.thesis{max-width:720px;font-size:18px;line-height:1.6;color:var(--text);margin:0}
+.outcomes{display:flex;gap:12px;flex-wrap:wrap;margin:35px 0 0;padding:0;list-style:none;counter-reset:o}
+.outcomes li{counter-increment:o;font-size:13px;border:1px solid var(--line);background:rgba(7,15,14,.7);padding:10px 13px}
+.outcomes li::before{content:"0" counter(o);font:700 12px var(--mono);color:var(--acid);margin-right:9px}
+.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;border-bottom:1px solid var(--line);background:#0a1412;padding:20px var(--gutter);margin:0;list-style:none;color:var(--muted);font-size:12px}
+.timeline b{display:block;font:700 12px var(--mono);color:var(--cyan);border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:7px}
+
+/* Chapters */
+.chapter,.references{padding:70px var(--gutter);border-bottom:1px solid var(--line);max-width:1300px}
+.chapter h3{font-size:clamp(30px,4vw,55px);font-weight:500;letter-spacing:-.04em;line-height:1.05;max-width:850px;margin:18px 0}
+.chapter>p:not(.tag){max-width:850px;color:var(--text);font-size:16px;line-height:1.75}
+.chapter>p.fine,.fine{font-size:13px;line-height:1.6;color:var(--muted)}
+.exercise{background:linear-gradient(100deg,rgba(184,255,61,.055),transparent)}
+.exercise h3{color:var(--acid)}
+.note{margin-top:28px;padding:17px 20px;border-left:2px solid var(--cyan);background:rgba(100,233,209,.05);display:flex;gap:20px;align-items:baseline}
+.note.warn{border-left-color:var(--orange);background:rgba(255,132,94,.05)}
+.note b{font:700 12px var(--mono);letter-spacing:.08em;white-space:nowrap}
+.note p{margin:0;color:var(--text);font-size:14px;line-height:1.55}
+details{margin-top:20px;border:1px solid var(--line);background:#0a1412}
+summary{cursor:pointer;padding:15px 18px;font:700 13px var(--mono);letter-spacing:.06em;color:var(--cyan)}
+details>div{padding:5px 22px 20px;border-top:1px solid var(--line);color:var(--text)}
+.grid2,.grid3,.grid4{display:grid;gap:12px;margin:32px 0 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{border:1px solid var(--line);background:var(--panel);padding:24px;min-width:0}
+.card p{color:var(--text);line-height:1.55;font-size:14px;margin:12px 0 0}
+.card .cap{font:700 12px var(--mono);letter-spacing:.1em;color:var(--muted)}
+.class b{font:700 13px var(--mono);color:var(--acid)}
+.class strong{display:block;font-size:25px;margin:22px 0 0}
+.ratio b{font:20px var(--mono);color:var(--cyan)}
+.function{display:flex;flex-direction:column}
+.function .letter{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--acid);color:var(--acid);font:700 16px var(--mono)}
+.function h4{font:700 14px var(--mono);letter-spacing:.08em;margin:26px 0 0}
+.function small{font:12px/1.5 var(--mono);color:var(--cyan);margin-top:auto;padding-top:20px}
+.dalziel{margin-top:30px}
+.dalziel p{margin-top:24px;font-size:16px;line-height:1.7}
+.faxis{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;font:700 12px/1.5 var(--mono);color:var(--muted);text-align:center}
+.faxis i{height:1px;background:linear-gradient(90deg,var(--line),var(--acid),var(--line))}
+.faxis mark{background:rgba(184,255,61,.1);color:var(--acid);padding:12px 14px;border:1px solid rgba(184,255,61,.3)}
+.capstone{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:900px;counter-reset:c}
+.capstone li{counter-increment:c;background:var(--panel);border:1px solid var(--line);padding:16px;font-size:14px;line-height:1.5}
+.capstone li::before{content:"0" counter(c);font:700 12px var(--mono);color:var(--acid);margin-right:12px}
+
+/* Three-block model */
+.model{margin:42px 0 12px;border:1px solid var(--line);background:var(--panel);padding:36px}
+.chain{display:grid;grid-template-columns:1fr 110px 1fr 110px 1fr;align-items:center}
+.block{min-height:135px;border:1px solid var(--line);border-top:2px solid var(--gold);padding:20px;display:flex;flex-direction:column;justify-content:center;position:relative;background:#0a1412}
+.block .num{position:absolute;top:10px;right:12px;font:700 12px var(--mono);color:var(--muted)}
+.block strong{font:700 13px var(--mono);letter-spacing:.08em}
+.block small{margin-top:10px;font-size:13px;color:var(--muted)}
+.block.source{border-top-color:var(--orange)}
+.block.guard{border-top-color:var(--acid);box-shadow:inset 0 0 40px rgba(184,255,61,.04)}
+.block.body{border-top-color:var(--red)}
+.guarded .block.body{border-top-color:var(--cyan)}
+.link{text-align:center;font:700 12px var(--mono);color:var(--muted)}
+.link::after{content:"";display:block;height:1px;background:var(--edge);margin:8px 0 18px}
+.model:not(.guarded) .on,.guarded .off{display:none}
+.switch{margin:28px auto 0;border:0;background:transparent;display:flex;align-items:center;gap:10px;font:700 13px var(--mono);letter-spacing:.05em;cursor:pointer;color:var(--text);padding:8px}
+.switch i{width:35px;height:18px;border-radius:20px;background:var(--edge);position:relative}
+.switch i::after{content:"";position:absolute;width:12px;height:12px;left:3px;top:3px;border-radius:50%;background:var(--ink)}
+.guarded .switch i{background:var(--acid)}
+.guarded .switch i::after{left:20px}
+
+/* Calculators and figures */
+.lab{border:1px solid var(--line);background:var(--panel);margin-top:38px;padding:28px;display:grid;grid-template-columns:minmax(230px,.7fr) minmax(0,1.3fr);gap:24px 28px}
+.lab>.wide,.lab>figure,.lab>.eq{grid-column:1/-1}
+.lab>:not(.eq)+.eq{border-top:1px solid var(--line);padding-top:14px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;align-content:start}
+.field label{font:700 12px/1.35 var(--mono);color:var(--muted);display:block;margin-bottom:4px}
+.field>div{border-bottom:1px solid var(--edge);display:flex;align-items:center;gap:6px}
+.field>div:focus-within{border-color:var(--cyan)}
+.field input{width:100%;min-width:0;background:transparent;border:0;padding:8px 0;font:700 17px var(--mono)}
+.field input[aria-invalid]{color:var(--orange)}
+.field span{font:13px var(--mono);color:var(--cyan)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0;align-content:start}
+.results div{background:var(--deep);border:1px solid var(--line);padding:13px;min-width:0}
+.results dt{font:700 12px/1.35 var(--mono);color:var(--muted)}
+.results dd{margin:9px 0 0;font:500 24px var(--mono);overflow-wrap:anywhere}
+.results small{color:var(--cyan);font-size:13px}
+.model-label{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.msg{margin:0;color:var(--orange);font-size:14px;line-height:1.5}
+.msg:empty,.model-label:empty{display:none}
+.decay{height:34px;background:var(--deep);border:1px solid var(--line);position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font:13px var(--mono)}
+.decay i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(255,132,94,.4),rgba(184,255,61,.3));transition:width .3s}
+.decay span,.decay b{z-index:1}
+figure{margin:0;min-width:0}
+figure svg{display:block;width:100%;height:auto}
+/* On phones, keep figure text readable and scroll the figure sideways */
+@media screen and (max-width:640px){figure>div{overflow-x:auto}figure svg{min-width:560px;max-width:none!important}}
+figure.stale{opacity:.35}
+figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);max-width:850px}
+.slider{display:grid;gap:10px;font-size:14px;color:var(--text)}
+.slider input{width:100%;accent-color:var(--acid);height:28px}
+.slider output{font:13px/1.6 var(--mono);color:var(--cyan)}
+
+/* Session footer and references */
+.session-footer{padding:32px var(--gutter) 60px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;max-width:1300px}
+.btn{border:1px solid var(--edge);background:var(--panel);color:var(--paper);padding:14px 18px;font:700 13px var(--mono);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--acid)}
+.btn.done{color:var(--acid)}
+.btn.next{background:var(--acid);color:var(--ink);border-color:var(--acid)}
+.references{padding-top:45px;padding-bottom:45px;border-top:1px solid var(--line);border-bottom:0}
+.references ul{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0;padding:0;list-style:none}
+.references a{display:block;font:700 13px/1.4 var(--mono);text-decoration:none;border:1px solid var(--line);padding:10px 13px}
+.references a:hover{border-color:var(--cyan)}
+
+@media(max-width:1000px){
+  .topbar{padding:0 16px}
+  .course-meta{display:none}
+  .progress{margin-left:auto}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px;gap:14px}
+  .side-label{display:none}
+  .sidebar nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sidebar nav a{border-color:var(--line);grid-template-columns:22px minmax(0,1fr) 14px;gap:4px;padding:11px 8px}
+  .sidebar nav small{display:none}
+  .chain{grid-template-columns:1fr 92px 1fr 92px 1fr}
+  .model{padding:24px 18px}
+  .block{padding:18px 12px}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  :root{--gutter:20px}
+  .topbar{height:66px}
+  .session{scroll-margin-top:66px}
+  .sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding-top:44px;padding-bottom:35px}
+  .hero::after{display:none}
+  .thesis{font-size:16px}
+  .eyebrow{gap:10px;letter-spacing:.04em;white-space:nowrap}
+  .eyebrow i{width:20px}
+  .timeline{grid-template-columns:repeat(3,1fr)}
+  .chapter{padding-top:50px;padding-bottom:50px}
+  .chain,.lab,.grid2,.grid3,.grid4,.capstone{grid-template-columns:minmax(0,1fr)}
+  .chain{gap:10px}
+  .block{min-height:100px}
+  .link::after{width:1px;height:18px;margin:6px auto 0}
+  .lab{padding:18px 14px}
+  .results{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .results dd{font-size:20px}
+  .eq math{font-size:1.05em}
+  .note{display:block}
+  .note p{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  :root{--ink:#fff;--panel:#fff;--panel2:#fff;--deep:#fff;--line:#bbb;--edge:#888;--muted:#444;--text:#222;--paper:#000;--acid:#2f5200;--cyan:#00564a;--orange:#9c2f0c;--red:#a00;--gold:#7a5a00;--gutter:2px}
+  .topbar,.sidebar nav,.side-label,.switch,.session-footer,.skip,.slider input{display:none!important}
+  .shell{display:block}
+  .sidebar{position:static;height:auto;border:0;padding:0}
+  .js .session{display:block!important}
+  .session+.session{break-before:page}
+  .vh.title{position:static;width:auto;height:auto;clip-path:none;font-size:20px}
+  .hero,.timeline,.exercise,.block,details{background:none}
+  .hero{padding:16px 0}.hero::before,.hero::after{display:none}
+  .hero h2{font-size:32px;margin:14px 0}.chapter h3{font-size:22px}
+  .chapter,.references{padding:16px 0}
+  .outcomes li{background:none}
+  .eq{color:#000;overflow:visible}
+  .block,.card,.eq,figure,.results div{break-inside:avoid}
+  figure svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  h2,h3,.tag{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to session content</a>
+<h1 class="vh title">The Bio-Physics of Electrical Safety</h1>
+<header class="topbar">
+  <a class="brand" href="#session-1"><span class="brand-mark" aria-hidden="true">Φ</span><span class="brand-name"><strong>BIO·PHYSICS</strong><small>ELECTRICAL SAFETY LAB</small></span></a>
+  <div class="course-meta"><span>GRADUATE INTENSIVE</span><b>04:00:00</b></div>
+  <div class="progress js-only" id="progress" role="progressbar" aria-label="Sessions complete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>0%</span></div>
+</header>
+<div class="shell">
+<aside class="sidebar">
+  <p class="side-label">COURSE SEQUENCE</p>
+  <nav aria-label="Sessions">
+    <a href="#session-1"><span class="num">01</span><span><small>FOUNDATIONS</small><strong>Energy models &amp; hazard classification</strong></span><span class="tick"></span></a>
+    <a href="#session-2"><span class="num">02</span><span><small>ELECTROPHYSIOLOGY</small><strong>Lapicque, Dalziel &amp; tissue impedance</strong></span><span class="tick"></span></a>
+    <a href="#session-3"><span class="num">03</span><span><small>TRANSIENTS</small><strong>Capacitor discharge dynamics</strong></span><span class="tick"></span></a>
+    <a href="#session-4"><span class="num">04</span><span><small>SAFEGUARDS</small><strong>Attenuate, divert, disconnect, envelope</strong></span><span class="tick"></span></a>
+  </nav>
+  <div class="safety"><b>⚠ SAFETY BOUNDARY</b><p>No intentional human-current demonstrations. Use simulation, isolated low-energy instrumentation, or passive phantoms.</p></div>
+</aside>
+<main id="main" tabindex="-1">
+<noscript><p class="chapter">The calculators and live figures need JavaScript. Everything else is below; static figures are in the <code>curriculum/figures</code> folder.</p></noscript>
+
+<!-- ============ SESSION 1 ============ -->
+<section class="session" id="session-1" aria-labelledby="title-1">
+  <div class="hero">
+    <p class="eyebrow"><span>SESSION 01</span><i></i>FOUNDATIONS / 60 MIN</p>
+    <h2 id="title-1" tabindex="-1">Energy models &amp; hazard classification</h2>
+    <p class="thesis">A voltage is not a hazard model. Injury requires a source, a transfer mechanism, and a susceptible body part.</p>
+    <ul class="outcomes"><li>Build a three-block energy model</li><li>Separate endpoints from source classes</li><li>Locate safeguards in the transfer chain</li></ul>
+  </div>
+  <ol class="timeline" aria-label="Session timeline, minutes"><li><b>00–08</b>Failure vignette</li><li><b>08–20</b>Three-block model</li><li><b>20–32</b>IEC classes</li><li><b>32–43</b>Path dependence</li><li><b>43–55</b>Classification lab</li><li><b>55–60</b>Retrieval check</li></ol>
+
+  <section class="chapter">
+    <p class="tag">1.1 / PHYSICAL MODEL</p>
+    <h3>Injury is an energy-transfer event.</h3>
+    <p>Begin every analysis by naming the source, the path, and the endpoint. The source includes impedance, waveform, persistence, and stored energy. The path includes accessibility, two-point contact, moisture, pressure, and duration.</p>
+    <div class="model" id="model">
+      <div class="chain" role="group" aria-label="Three-block energy transfer model">
+        <div class="block source"><span class="num">01</span><strong>ENERGY SOURCE</strong><small>Vₛ(t), Zₛ, E<sub>stored</sub></small></div>
+        <div class="link"><span class="off">TRANSFER</span><span class="on">CONTROLLED</span></div>
+        <div class="block off"><span class="num">02</span><strong>PATH</strong><small>contact · duration · route</small></div>
+        <div class="block guard on"><span class="num">G</span><strong>SAFEGUARD</strong><small>reduces transfer</small></div>
+        <div class="link"><span class="off">EXPOSURE</span><span class="on">ATTENUATED</span></div>
+        <div class="block body"><span class="num">03</span><strong>BODY PART</strong><small>endpoint specific</small></div>
+      </div>
+      <button class="switch js-only" id="guard" type="button"><i aria-hidden="true"></i><span class="off">Insert safeguard</span><span class="on">Remove safeguard</span></button>
+    </div>
+    <div class="grid3">
+      <div class="card"><span class="cap">CHARGE</span><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo>=</mo><mo>∫</mo><mi>i</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">Q=\int i(t)\,dt</annotation></semantics></math></div></div>
+      <div class="card"><span class="cap">BODY ENERGY</span><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>b</mi></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><msub><mi>v</mi><mi>b</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><msub><mi>i</mi><mi>b</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">W_b=\int_0^T v_b(t)i_b(t)\,dt</annotation></semantics></math></div></div>
+      <div class="card"><span class="cap">POWER DENSITY</span><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>𝐫</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>𝐉</mi><mo>⋅</mo><mi>𝐄</mi></mrow><annotation encoding="application/x-tex">p(\mathbf r,t)=\mathbf J\cdot\mathbf E</annotation></semantics></math></div></div>
+    </div>
+    <div class="note"><b>Model boundary</b><p>No one scalar is a universal electrical “dose.” Excitation, heating, and fibrillation are different endpoints.</p></div>
+  </section>
+
+  <section class="chapter">
+    <p class="tag">1.2 / IEC OVERLAY</p>
+    <h3>Classify the source. Then test the safeguard.</h3>
+    <div class="grid3">
+      <div class="card class"><b>ES1</b><strong>Detectable</strong><p>Not painful under the standard’s stated conditions.</p></div>
+      <div class="card class"><b>ES2</b><strong>Painful</strong><p>Painful, but not expected to cause injury.</p></div>
+      <div class="card class"><b>ES3</b><strong>Injurious</strong><p>Requires protection appropriate to person and state.</p></div>
+    </div>
+    <p class="fine">Teaching summary only. Use the governing edition’s normative tables and measurement networks for classification.</p>
+  </section>
+
+  <section class="chapter exercise">
+    <p class="tag">DESIGN EXERCISE</p>
+    <h3>The unplugged DC link</h3>
+    <p>A <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>470</mn><mtext> </mtext><mi>μ</mi><mi mathvariant="normal">F</mi></mrow><annotation encoding="application/x-tex">470\,\mu\mathrm F</annotation></semantics></math> capacitor remains at <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>400</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">400\,\mathrm V</annotation></semantics></math> after power removal.</p>
+    <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false">(</mo><mn>470</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>400</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>37.6</mn><mtext> </mtext><mi mathvariant="normal">J</mi></mrow><annotation encoding="application/x-tex">E_0=\frac12(470\times10^{-6})(400)^2=37.6\,\mathrm J</annotation></semantics></math></div>
+    <p>What else must you know before classifying the source? Identify the contact state, source resistance, residual voltage versus time, body path, accessible person, and fault condition.</p>
+  </section>
+
+  <div class="session-footer"><button class="btn js-only" type="button" data-complete="1">Mark session complete</button><a class="btn next" href="#session-2">Next session →</a></div>
+</section>
+
+<!-- ============ SESSION 2 ============ -->
+<section class="session" id="session-2" aria-labelledby="title-2">
+  <div class="hero">
+    <p class="eyebrow"><span>SESSION 02</span><i></i>ELECTROPHYSIOLOGY / 60 MIN</p>
+    <h2 id="title-2" tabindex="-1">Lapicque, Dalziel &amp; tissue impedance</h2>
+    <p class="thesis">The body is a nonlinear, frequency-dependent network coupled to excitable membranes—not a fixed resistor.</p>
+    <ul class="outcomes"><li>Derive strength–duration behavior</li><li>Interpret let-go data correctly</li><li>Model skin and internal tissue impedance</li></ul>
+  </div>
+  <ol class="timeline" aria-label="Session timeline, minutes"><li><b>00–10</b>Leaky membrane</li><li><b>10–22</b>Weiss–Lapicque</li><li><b>22–36</b>Dalziel critique</li><li><b>36–48</b>Skin impedance</li><li><b>48–57</b>Sensitivity lab</li><li><b>57–60</b>Exit question</li></ol>
+
+  <section class="chapter">
+    <p class="tag">2.1 / LEAKY INTEGRATOR</p>
+    <h3>Excitable tissue integrates—and leaks.</h3>
+    <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi>m</mi></msub><mfrac><mrow><mi>d</mi><msub><mi>v</mi><mi>m</mi></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mfrac><msub><mi>v</mi><mi>m</mi></msub><msub><mi>R</mi><mi>m</mi></msub></mfrac><mo>=</mo><mi>k</mi><mi>I</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi>τ</mi><mi>m</mi></msub><mo>=</mo><msub><mi>R</mi><mi>m</mi></msub><msub><mi>C</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">C_m\frac{dv_m}{dt}+\frac{v_m}{R_m}=kI(t),\qquad \tau_m=R_mC_m</annotation></semantics></math></div>
+    <p>For a rectangular pulse, threshold follows from the membrane approaching its steady polarization exponentially. Long pulses approach rheobase; short pulses approach a constant-charge regime.</p>
+    <div class="lab js-only" id="lab-sd" role="group" aria-label="Strength–duration calculator">
+      <div class="controls">
+        <div class="field"><label for="sd-irh">Rheobase</label><div><input id="sd-irh" type="number" min="0" step="any" value="5" data-si="1e-3" data-rule="pos"><span>mA</span></div></div>
+        <div class="field"><label for="sd-tau">Membrane τ</label><div><input id="sd-tau" type="number" min="0" step="any" value="1" data-si="1e-3" data-rule="pos"><span>ms</span></div></div>
+        <div class="field"><label for="sd-T">Pulse width</label><div><input id="sd-T" type="number" min="0" step="any" value="1" data-si="1e-3" data-rule="pos"><span>ms</span></div></div>
+      </div>
+      <dl class="results" aria-live="polite">
+        <div><dt>Exponential RC threshold</dt><dd><output id="sd-rc">—</output> <small>mA</small></dd></div>
+        <div><dt>Hyperbolic (Weiss) threshold</dt><dd><output id="sd-weiss">—</output> <small>mA</small></dd></div>
+        <div><dt>RC chronaxie</dt><dd><output id="sd-tc">—</output> <small>ms</small></dd></div>
+      </dl>
+      <p class="msg wide" id="sd-msg" role="status"></p>
+      <p class="model-label wide">Model outputs from the rheobase and τ you enter, not measured thresholds for a person. The Weiss curve uses the RC chronaxie.</p>
+      <figure><div id="fig-2A"></div><figcaption><b>Figure 2A.</b> Strength–duration curves for the same rheobase and chronaxie, on normalized axes. The marker follows the pulse width above. Both curves meet twice rheobase at chronaxie; they separate for shorter pulses.</figcaption></figure>
+      <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>I</mi><mrow><mi>t</mi><mi>h</mi></mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">C</mi></mrow></msubsup><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msub><mi>I</mi><mrow><mi>r</mi><mi>h</mi></mrow></msub><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>T</mi><mi mathvariant="normal">/</mi><msub><mi>τ</mi><mi>m</mi></msub></mrow></msup></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>T</mi><mi>c</mi></msub><mo>=</mo><msub><mi>τ</mi><mi>m</mi></msub><mtext> </mtext><mi>ln</mi><mo>⁡</mo><mtext> </mtext><mn>2</mn></mrow><annotation encoding="application/x-tex">I_{th}^{\mathrm{RC}}(T)=\frac{I_{rh}}{1-e^{-T/\tau_m}},\qquad T_c=\tau_m\,\ln\,2</annotation></semantics></math></div>
+      <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>I</mi><mrow><mi>t</mi><mi>h</mi></mrow><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow></msubsup><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>I</mi><mrow><mi>r</mi><mi>h</mi></mrow></msub><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>T</mi><mi>c</mi></msub><mi>T</mi></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">I_{th}^{\mathrm{Weiss}}(T)=I_{rh}\left(1+\frac{T_c}{T}\right)</annotation></semantics></math></div>
+    </div>
+    <p class="fine">Naming: sources differ on which curve is called “Lapicque”. This page labels curves by form: exponential RC and hyperbolic (Weiss).</p>
+    <details><summary>Show the derivation</summary><div>
+      <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>k</mi><msub><mi>R</mi><mi>m</mi></msub><msub><mi>I</mi><mn>0</mn></msub><mrow><mo fence="true">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><msub><mi>τ</mi><mi>m</mi></msub></mrow></msup><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">v_m(t)=kR_mI_0\left(1-e^{-t/\tau_m}\right)</annotation></semantics></math></div>
+      <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>V</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub><mo>⇒</mo><msub><mi>I</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub><mrow><mi>k</mi><msub><mi>R</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>T</mi><mi mathvariant="normal">/</mi><msub><mi>τ</mi><mi>m</mi></msub></mrow></msup><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">v_m(T)=V_{th}\Rightarrow I_{th}(T)=\frac{V_{th}}{kR_m(1-e^{-T/\tau_m})}</annotation></semantics></math></div>
+      <p>At <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>I</mi><mrow><mi>r</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{th}=2I_{rh}</annotation></semantics></math>, the exponential model yields <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>c</mi></msub><mo>=</mo><msub><mi>τ</mi><mi>m</mi></msub><mtext> </mtext><mi>ln</mi><mo>⁡</mo><mtext> </mtext><mn>2</mn></mrow><annotation encoding="application/x-tex">T_c=\tau_m\,\ln\,2</annotation></semantics></math>.</p>
+    </div></details>
+  </section>
+
+  <section class="chapter">
+    <p class="tag">2.2 / DALZIEL</p>
+    <h3>Let-go is an escape endpoint.</h3>
+    <div class="card dalziel">
+      <div class="faxis"><span>LOW f</span><i></i><mark>50–60 Hz<br>high sensitivity</mark><i></i><span>HIGH f</span></div>
+      <p>Dalziel’s experiments addressed <b>conducted contact current</b>, not general RF field exposure. Neuromuscular sensitivity is high around ordinary power frequencies (50–60 Hz); the let-go current generally rises at sufficiently higher frequencies. This does not make high frequency safe—thermal injury and changed coupling remain.</p>
+    </div>
+    <div class="note warn"><b>Do not conflate</b><p>Perception ≠ let-go ≠ respiratory interference ≠ fibrillation ≠ burn threshold.</p></div>
+  </section>
+
+  <section class="chapter">
+    <p class="tag">2.3 / IMPEDANCE LAB</p>
+    <h3>Skin is a dispersive boundary layer.</h3>
+    <p>The stratum corneum contributes a large parallel resistance-capacitance term. Internal tissue is comparatively conductive. Hydration, area, pressure, voltage, frequency, and individual state move the result.</p>
+    <div class="lab js-only" id="lab-z" role="group" aria-label="Body impedance calculator">
+      <div class="controls">
+        <div class="field"><label for="z-rsc">Skin resistance, per contact</label><div><input id="z-rsc" type="number" min="0" step="any" value="100" data-si="1e3" data-rule="pos"><span>kΩ</span></div></div>
+        <div class="field"><label for="z-csc">Skin capacitance, per contact</label><div><input id="z-csc" type="number" min="0" step="any" value="20" data-si="1e-9" data-rule="pos"><span>nF</span></div></div>
+        <div class="field"><label for="z-rint">Internal path</label><div><input id="z-rint" type="number" min="0" step="any" value="1" data-si="1e3" data-rule="nonneg"><span>kΩ</span></div></div>
+        <div class="field"><label for="z-f">Frequency</label><div><input id="z-f" type="number" min="0" step="any" value="50" data-si="1" data-rule="nonneg"><span>Hz</span></div></div>
+      </div>
+      <dl class="results" aria-live="polite">
+        <div><dt>Two-contact |Z<sub>b</sub>|</dt><dd><output id="z-mag">—</output> <small>kΩ</small></dd></div>
+        <div><dt>Skin corner frequency</dt><dd><output id="z-fc">—</output> <small>Hz</small></dd></div>
+        <div><dt>Indicative current at 50 V (linear model)</dt><dd><output id="z-i">—</output> <small>mA</small></dd></div>
+      </dl>
+      <p class="msg wide" id="z-msg" role="status"></p>
+      <p class="model-label wide">Model outputs. This linear network ignores skin breakdown and voltage dependence, so real contact current can be much higher than shown.</p>
+      <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mi>b</mi></msub><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><msup><mrow><mo fence="true">(</mo><msubsup><mi>R</mi><mrow><mi>s</mi><mi>c</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo>+</mo><mi>j</mi><mi>ω</mi><msub><mi>C</mi><mrow><mi>s</mi><mi>c</mi></mrow></msub><mo fence="true">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msub><mi>R</mi><mrow><mi>i</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Z_b(\omega)=2\left(R_{sc}^{-1}+j\omega C_{sc}\right)^{-1}+R_{int}</annotation></semantics></math></div>
+    </div>
+  </section>
+
+  <div class="session-footer"><button class="btn js-only" type="button" data-complete="2">Mark session complete</button><a class="btn next" href="#session-3">Next session →</a></div>
+</section>
+
+<!-- ============ SESSION 3 ============ -->
+<section class="session" id="session-3" aria-labelledby="title-3">
+  <div class="hero">
+    <p class="eyebrow"><span>SESSION 03</span><i></i>TRANSIENTS / 60 MIN</p>
+    <h2 id="title-3" tabindex="-1">Capacitor discharge dynamics</h2>
+    <p class="thesis">Stored joules, peak current, charge, and pulse duration are distinct variables; tissue filters the waveform in time.</p>
+    <ul class="outcomes"><li>Derive capacitor energy and discharge</li><li>Couple source and membrane time constants</li><li>Size and fault-check a bleeder</li></ul>
+  </div>
+  <ol class="timeline" aria-label="Session timeline, minutes"><li><b>00–10</b>Energy derivation</li><li><b>10–22</b>Discharge physics</li><li><b>22–38</b>Tissue coupling</li><li><b>38–48</b>Nonidealities</li><li><b>48–57</b>Bleeder design</li><li><b>57–60</b>Concept check</li></ol>
+
+  <section class="chapter">
+    <p class="tag">3.1 / STORED ENERGY</p>
+    <h3>Voltage enters quadratically.</h3>
+    <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>Q</mi></msubsup><mfrac><mi>q</mi><mi>C</mi></mfrac><mtext> </mtext><mi>d</mi><mi>q</mi><mo>=</mo><mfrac><msup><mi>Q</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>C</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>C</mi><msup><mi>V</mi><mrow><mtext> </mtext><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">W=\int_0^Q\frac{q}{C}\,dq=\frac{Q^2}{2C}=\frac12CV^{\,2}</annotation></semantics></math></div>
+    <p>A 10% increase in voltage raises stored energy by 21% when capacitance is fixed. But equal joules do not imply equal current, charge, duration, contact breakdown, or tissue response.</p>
+    <div class="lab js-only" id="lab-cap" role="group" aria-label="Capacitor discharge calculator">
+      <div class="controls">
+        <div class="field"><label for="cap-c">Capacitance</label><div><input id="cap-c" type="number" min="0" step="any" value="470" data-si="1e-6" data-rule="pos"><span>µF</span></div></div>
+        <div class="field"><label for="cap-v">Initial voltage</label><div><input id="cap-v" type="number" min="0" step="any" value="400" data-si="1" data-rule="nonneg"><span>V</span></div></div>
+        <div class="field"><label for="cap-r">Total resistance</label><div><input id="cap-r" type="number" min="0" step="any" value="10000" data-si="1" data-rule="pos"><span>Ω</span></div></div>
+        <div class="field"><label for="cap-t">Elapsed time</label><div><input id="cap-t" type="number" min="0" step="any" value="2" data-si="1" data-rule="nonneg"><span>s</span></div></div>
+      </div>
+      <dl class="results" aria-live="polite">
+        <div><dt>Stored energy</dt><dd><output id="cap-e">—</output> <small>J</small></dd></div>
+        <div><dt>Initial current</dt><dd><output id="cap-i">—</output> <small>mA</small></dd></div>
+        <div><dt>Time constant</dt><dd><output id="cap-tau">—</output> <small>s</small></dd></div>
+        <div><dt>Voltage at elapsed time</dt><dd><output id="cap-vt">—</output> <small>V</small></dd></div>
+        <div><dt>Total charge</dt><dd><output id="cap-q">—</output> <small>mC</small></dd></div>
+      </dl>
+      <p class="msg wide" id="cap-msg" role="status"></p>
+      <div class="decay wide" aria-hidden="true"><i id="cap-bar"></i><span id="cap-from"></span><b id="cap-to"></b></div>
+      <p class="model-label wide">Model outputs for an ideal capacitor and a fixed resistance.</p>
+      <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>C</mi><msup><msub><mi>V</mi><mn>0</mn></msub><mrow><mtext> </mtext><mn>2</mn></mrow></msup><mo separator="true">,</mo><mspace width="1em"/><mi>i</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msub><mi>V</mi><mn>0</mn></msub><msub><mi>R</mi><mi mathvariant="normal">Σ</mi></msub></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><msub><mi>R</mi><mi mathvariant="normal">Σ</mi></msub><mi>C</mi></mrow></msup></mrow><annotation encoding="application/x-tex">E_0=\frac12C{V_0}^{\,2},\quad i(t)=\frac{V_0}{R_\Sigma}e^{-t/R_\Sigma C}</annotation></semantics></math></div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <p class="tag">3.2 / SOURCE–TISSUE COUPLING</p>
+    <h3>Two time constants decide the pulse shape.</h3>
+    <p>For distinct time constants, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>s</mi></msub><mo mathvariant="normal">≠</mo><msub><mi>τ</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\tau_s\ne\tau_m</annotation></semantics></math>:</p>
+    <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>k</mi><msub><mi>R</mi><mi>m</mi></msub><msub><mi>I</mi><mn>0</mn></msub><mfrac><msub><mi>τ</mi><mi>s</mi></msub><mrow><msub><mi>τ</mi><mi>s</mi></msub><mo>−</mo><msub><mi>τ</mi><mi>m</mi></msub></mrow></mfrac><mrow><mo fence="true">(</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><msub><mi>τ</mi><mi>s</mi></msub></mrow></msup><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><msub><mi>τ</mi><mi>m</mi></msub></mrow></msup><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">v_m(t)=kR_mI_0\frac{\tau_s}{\tau_s-\tau_m}\left(e^{-t/\tau_s}-e^{-t/\tau_m}\right)</annotation></semantics></math></div>
+    <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>t</mi><mrow><mi>p</mi><mi>k</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>τ</mi><mi>s</mi></msub><msub><mi>τ</mi><mi>m</mi></msub></mrow><mrow><msub><mi>τ</mi><mi>s</mi></msub><mo>−</mo><msub><mi>τ</mi><mi>m</mi></msub></mrow></mfrac><mtext> </mtext><mi>ln</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mfrac><msub><mi>τ</mi><mi>s</mi></msub><msub><mi>τ</mi><mi>m</mi></msub></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">t_{pk}=\frac{\tau_s\tau_m}{\tau_s-\tau_m}\,\ln\left(\frac{\tau_s}{\tau_m}\right)</annotation></semantics></math></div>
+    <p>Both expressions are 0/0 when the time constants are equal, but the response itself is finite. The matched limit, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>s</mi></msub><mo>→</mo><msub><mi>τ</mi><mi>m</mi></msub><mo>=</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau_s\to\tau_m=\tau</annotation></semantics></math>, is:</p>
+    <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>k</mi><msub><mi>R</mi><mi>m</mi></msub><msub><mi>I</mi><mn>0</mn></msub><mtext> </mtext><mfrac><mi>t</mi><mi>τ</mi></mfrac><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mi>τ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">v_m(t)=kR_mI_0\,\frac{t}{\tau}\,e^{-t/\tau}</annotation></semantics></math></div>
+    <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>t</mi><mrow><mi>p</mi><mi>k</mi></mrow></msub><mo>=</mo><mi>τ</mi><mo separator="true">,</mo><mspace width="2em"/><msub><mi>v</mi><mi>m</mi></msub><mo stretchy="false">(</mo><msub><mi>t</mi><mrow><mi>p</mi><mi>k</mi></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>R</mi><mi>m</mi></msub><msub><mi>I</mi><mn>0</mn></msub></mrow><mi>e</mi></mfrac></mrow><annotation encoding="application/x-tex">t_{pk}=\tau,\qquad v_m(t_{pk})=\frac{kR_mI_0}{e}</annotation></semantics></math></div>
+    <div class="grid3">
+      <div class="card ratio"><b>τₛ ≪ τₘ</b><p>Large, brief current. Limited membrane integration.</p></div>
+      <div class="card ratio"><b>τₛ ≈ τₘ</b><p>Efficient coupling in the one-pole model: the largest peak response for a given stored energy and series resistance.</p></div>
+      <div class="card ratio"><b>τₛ ≫ τₘ</b><p>Quasi-steady drive and sustained exposure.</p></div>
+    </div>
+    <div class="lab js-only" id="lab-mem" role="group" aria-label="Time constant ratio explorer">
+      <div class="slider wide">
+        <label for="mem-ratio">Time constant ratio τ<sub>s</sub>/τ<sub>m</sub>, 0.05 to 20 (log scale)</label>
+        <input id="mem-ratio" type="range" min="-100" max="100" step="1" value="0">
+        <output id="mem-out" for="mem-ratio" aria-live="polite"></output>
+      </div>
+      <figure><div id="fig-3B"></div><figcaption><b>Figure 3B.</b> Source current and one-pole membrane response on a shared time axis, normalized to τ<sub>m</sub> and to the same initial current. Model output, not a measured excitation boundary.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="chapter exercise">
+    <p class="tag">BLEEDER DESIGN</p>
+    <h3>Meet discharge time—and survive the fault.</h3>
+    <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>d</mi></msub><mo>≤</mo><mo>−</mo><mfrac><msub><mi>t</mi><mi>d</mi></msub><mrow><mi>C</mi><mtext> </mtext><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>V</mi><mrow><mi>t</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>e</mi><mi>t</mi></mrow></msub><mi mathvariant="normal">/</mi><msub><mi>V</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>P</mi><mi>d</mi></msub><mo>=</mo><mfrac><msup><msub><mi>V</mi><mn>0</mn></msub><mrow><mtext> </mtext><mn>2</mn></mrow></msup><msub><mi>R</mi><mi>d</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">R_d\le-\frac{t_d}{C\,\ln(V_{target}/V_0)},\qquad P_d=\frac{{V_0}^{\,2}}{R_d}</annotation></semantics></math></div>
+    <p>Check tolerance, voltage rating, dielectric rebound, temperature, measurement loading, and an open bleeder. A nominal calculation is not an independent safeguard claim.</p>
+    <div class="lab js-only" id="lab-bl" role="group" aria-label="Bleeder design calculator">
+      <div class="controls">
+        <div class="field"><label for="bl-c">Capacitance</label><div><input id="bl-c" type="number" min="0" step="any" value="470" data-si="1e-6" data-rule="pos"><span>µF</span></div></div>
+        <div class="field"><label for="bl-v0">Initial voltage</label><div><input id="bl-v0" type="number" min="0" step="any" value="400" data-si="1" data-rule="pos"><span>V</span></div></div>
+        <div class="field"><label for="bl-vt">Design target voltage</label><div><input id="bl-vt" type="number" min="0" step="any" value="60" data-si="1" data-rule="pos"><span>V</span></div></div>
+        <div class="field"><label for="bl-t">Discharge time</label><div><input id="bl-t" type="number" min="0" step="any" value="2" data-si="1" data-rule="pos"><span>s</span></div></div>
+        <div class="field"><label for="bl-tolc">C tolerance</label><div><input id="bl-tolc" type="number" min="0" step="any" value="20" data-si="1e-2" data-rule="nonneg"><span>%</span></div></div>
+        <div class="field"><label for="bl-tolr">R tolerance</label><div><input id="bl-tolr" type="number" min="0" step="any" value="5" data-si="1e-2" data-rule="nonneg"><span>%</span></div></div>
+        <div class="field"><label for="bl-r">Chosen R</label><div><input id="bl-r" type="number" min="0" step="any" value="2200" data-si="1" data-rule="pos"><span>Ω</span></div></div>
+      </div>
+      <dl class="results" aria-live="polite">
+        <div><dt>Maximum R, nominal parts</dt><dd><output id="bl-max">—</output> <small>Ω</small></dd></div>
+        <div><dt>Maximum R, with tolerance</dt><dd><output id="bl-maxtol">—</output> <small>Ω</small></dd></div>
+        <div><dt>Continuous power at chosen R</dt><dd><output id="bl-p">—</output> <small>W</small></dd></div>
+        <div><dt>Worst-case residual at discharge time</dt><dd><output id="bl-res">—</output> <small>V</small></dd></div>
+      </dl>
+      <p class="msg wide" id="bl-msg" role="status"></p>
+      <p class="wide model-label" id="bl-verdict"></p>
+      <p class="model-label wide">Model outputs with both parts at the high end of tolerance. The defaults, 60 V in 2 s, are a design example, not a compliance limit. A single bleeder that fails open does not discharge the capacitor at all.</p>
+      <figure><div id="fig-3D"></div><figcaption><b>Figure 3D.</b> Residual voltage on a log scale for the values above: nominal, tolerance worst case, and one of two parallel bleeder branches open at that same worst case. The lines mark the design target and discharge time.</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="session-footer"><button class="btn js-only" type="button" data-complete="3">Mark session complete</button><a class="btn next" href="#session-4">Next session →</a></div>
+</section>
+
+<!-- ============ SESSION 4 ============ -->
+<section class="session" id="session-4" aria-labelledby="title-4">
+  <div class="hero">
+    <p class="eyebrow"><span>SESSION 04</span><i></i>SAFEGUARDS / 60 MIN</p>
+    <h2 id="title-4" tabindex="-1">Attenuate, divert, disconnect, envelope</h2>
+    <p class="thesis">A safeguard is a testable claim about energy transfer under specified operating and fault states.</p>
+    <ul class="outcomes"><li>Map four safeguard functions</li><li>Expose common-cause failure</li><li>Build a claim–evidence matrix</li></ul>
+  </div>
+  <ol class="timeline" aria-label="Session timeline, minutes"><li><b>00–10</b>Safety functions</li><li><b>10–28</b>Four mechanisms</li><li><b>28–40</b>Independence</li><li><b>40–54</b>Capstone review</li><li><b>54–60</b>Synthesis</li></ol>
+
+  <section class="chapter">
+    <p class="tag">4.1 / DESIGN TAXONOMY</p>
+    <h3>Four ways to break the transfer chain.</h3>
+    <p class="fine">These are course design functions mapped onto IEC safeguard logic; they are not four named IEC safeguard categories.</p>
+    <div class="grid4">
+      <div class="card function"><span class="letter" aria-hidden="true">A</span><h4>ATTENUATE</h4><p>Reduce source magnitude, stored energy, available current, or slew.</p><small>series impedance · current limiting · discharge</small></div>
+      <div class="card function"><span class="letter" aria-hidden="true">D</span><h4>DIVERT</h4><p>Provide a lower-impedance route away from the susceptible body path.</p><small>bonding · shielding · controlled return</small></div>
+      <div class="card function"><span class="letter" aria-hidden="true">D</span><h4>DISCONNECT</h4><p>Sense and interrupt before the exposure trajectory crosses its boundary.</p><small>RCD/GFCI · interlock · contactor</small></div>
+      <div class="card function"><span class="letter" aria-hidden="true">E</span><h4>ENVELOPE</h4><p>Prevent access and preserve electrical separation through the lifecycle.</p><small>insulation · enclosure · spacing</small></div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <p class="tag">4.2 / INDEPENDENCE</p>
+    <h3>Redundancy fails when causes are shared.</h3>
+    <div class="grid2">
+      <div class="card"><span class="cap">IDEALIZED INDEPENDENCE</span><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mrow><mi>b</mi><mi>o</mi><mi>t</mi><mi>h</mi></mrow></msub><mo>=</mo><msub><mi>P</mi><mn>1</mn></msub><msub><mi>P</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">P_{both}=P_1P_2</annotation></semantics></math></div></div>
+      <div class="card"><span class="cap">WITH COMMON CAUSE</span><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mrow><mi>h</mi><mi>a</mi><mi>z</mi></mrow></msub><mo>≈</mo><msub><mi>P</mi><mrow><mi>C</mi><mi>C</mi><mi>F</mi></mrow></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>P</mi><mrow><mi>C</mi><mi>C</mi><mi>F</mi></mrow></msub><mo stretchy="false">)</mo><msub><mi>P</mi><mn>1</mn></msub><msub><mi>P</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">P_{haz}\approx P_{CCF}+(1-P_{CCF})P_1P_2</annotation></semantics></math></div></div>
+    </div>
+    <p>Look for a shared connector, contaminant path, power rail, clock, enclosure fastener, thermal stress, or manufacturing operation.</p>
+  </section>
+
+  <section class="chapter exercise">
+    <p class="tag">CAPSTONE REVIEW</p>
+    <h3>Defend the instrument.</h3>
+    <p>A benchtop instrument contains 230 V rms mains, a 400 V, 470 µF DC link, a metal enclosure, a user-accessible BNC, and a service door. Fans can draw in conductive dust. The controller can remove gate drive but cannot de-energize the upstream rectifier.</p>
+    <ol class="capstone"><li>Inventory sources in normal, abnormal, and single-fault states.</li><li>Trace two hand–hand or hand–foot transfer paths.</li><li>Assign all four safeguard functions.</li><li>Calculate residual voltage with tolerance.</li><li>Name one common-cause defeat.</li><li>Define stimulus, observable, acceptance source, and uncertainty.</li></ol>
+  </section>
+
+  <div class="session-footer"><button class="btn js-only" type="button" data-complete="4">Mark session complete</button><span>End of module</span><a class="btn" href="#session-1">Back to session 1</a></div>
+</section>
+
+<section class="references" aria-labelledby="refs">
+  <h2 class="tag" id="refs">CORE SOURCES</h2>
+  <ul>
+    <li><a href="curriculum/The_Bio-Physics_of_Electrical_Safety.md">Full curriculum (Markdown)</a></li>
+    <li><a href="https://webstore.iec.ch/en/publication/69308" target="_blank" rel="noopener">IEC 62368-1:2023</a></li>
+    <li><a href="https://webstore.iec.ch/en/publication/63392" target="_blank" rel="noopener">IEC 60479-2:2019</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2957463/" target="_blank" rel="noopener">Boinagrov et al., 2010</a></li>
+    <li><a href="https://stacks.cdc.gov/view/cdc/234772/cdc_234772_DS1.pdf" target="_blank" rel="noopener">US Bureau of Mines review, 1982 (cites Dalziel)</a></li>
+  </ul>
+  <p class="fine">Educational models only, not a compliance or safety assessment tool.</p>
+</section>
+</main>
+</div>
+
+<script id="calc">
+/* Calculation core. SI units in and out. Pure functions, no DOM.
+   Every function returns null when an input is outside its physical domain. */
+const Calc = (() => {
+  const pos = (...xs) => xs.every(x => Number.isFinite(x) && x > 0);
+  const nonneg = (...xs) => xs.every(x => Number.isFinite(x) && x >= 0);
+  return {
+    /* Strength-duration */
+    rcThreshold: (Irh, tauM, T) => pos(Irh, tauM, T) ? Irh / -Math.expm1(-T / tauM) : null,
+    rcChronaxie: tauM => pos(tauM) ? tauM * Math.LN2 : null,
+    weissThreshold: (Irh, Tc, T) => pos(Irh, Tc, T) ? Irh * (1 + Tc / T) : null,
+    /* Capacitor discharge through total series resistance R */
+    capEnergy: (C, V) => pos(C) && nonneg(V) ? 0.5 * C * V * V : null,
+    capCharge: (C, V) => pos(C) && nonneg(V) ? C * V : null,
+    peakCurrent: (V, R) => pos(R) && nonneg(V) ? V / R : null,
+    tau: (R, C) => pos(R, C) ? R * C : null,
+    residual: (V0, R, C, t) => pos(R, C) && nonneg(V0, t) ? V0 * Math.exp(-t / (R * C)) : null,
+    bodyEnergy: (C, V, Rb, Rtotal) => pos(C, Rtotal) && nonneg(V, Rb) && Rb <= Rtotal ? 0.5 * C * V * V * Rb / Rtotal : null,
+    /* Largest bleeder that reaches Vt by td. tolC, tolR are fractions, e.g. 0.2 */
+    bleederMax: (C, V0, Vt, td, tolC = 0, tolR = 0) =>
+      pos(C, V0, Vt, td) && Vt < V0 && nonneg(tolC, tolR) ? td / (C * (1 + tolC) * (1 + tolR) * Math.log(V0 / Vt)) : null,
+    bleederPower: (V, R) => pos(R) && nonneg(V) ? V * V / R : null,
+    /* Membrane response to I0*exp(-t/tauS), normalised: v_m / (k Rm I0) */
+    membrane: (t, tauS, tauM) => {
+      if (!pos(tauS, tauM) || !nonneg(t)) return null;
+      if (Math.abs(tauS / tauM - 1) < 1e-6) return t / tauM * Math.exp(-t / tauM);
+      return tauS / (tauS - tauM) * (Math.exp(-t / tauS) - Math.exp(-t / tauM));
+    },
+    membranePeakTime: (tauS, tauM) => {
+      if (!pos(tauS, tauM)) return null;
+      if (Math.abs(tauS / tauM - 1) < 1e-6) return tauM;
+      return tauS * tauM / (tauS - tauM) * Math.log(tauS / tauM);
+    },
+    /* Two identical contacts (Rsc || Csc) in series with Rint. Returns {re, im, mag} */
+    bodyImpedance: (Rsc, Csc, Rint, f) => {
+      if (!pos(Rsc) || !nonneg(Csc, Rint, f)) return null;
+      const x = 2 * Math.PI * f * Rsc * Csc, d = 1 + x * x;
+      const re = 2 * Rsc / d + Rint, im = -2 * Rsc * x / d;
+      return { re, im, mag: Math.hypot(re, im) };
+    },
+    cornerFrequency: (Rsc, Csc) => pos(Rsc, Csc) ? 1 / (2 * Math.PI * Rsc * Csc) : null,
+    /* Smallest series R holding |I| <= Iallow with complex body impedance {re, im} */
+    limitingResistor: (V, Iallow, z) => {
+      if (!pos(V, Iallow) || !z) return null;
+      const m = V / Iallow;
+      return Math.abs(z.im) >= m ? 0 : Math.max(0, Math.sqrt(m * m - z.im * z.im) - z.re);
+    },
+  };
+})();
+</script>
+<script id="figures">
+/* SVG figures. Pure functions returning complete <svg> strings; no DOM.
+   All physics comes from the global Calc. Colours, dashes and markers are redundant
+   encodings, and every value drawn on a plot is repeated in the figure's own table. */
+const Figures = (() => {
+  const W = 720, PAPER = '#fffdf7', INK = '#1d2a30', MUTED = '#51606a', GRID = '#e6e3d8', AXIS = '#8d979b';
+  const PANEL = '#eef5fb', PANEL_EDGE = '#9db9d3';
+  const BLUE = '#1f5fd0', ORANGE = '#d1480f', GREEN = '#0b7d5c', PLUM = '#a0268f';
+  const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+  const NOTE = 'Enter positive values';
+
+  /* ---------- formatting ---------- */
+  const n = x => {
+    if (!Number.isFinite(x)) throw new RangeError('non-finite coordinate');
+    return String(+x.toFixed(2));
+  };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  const sup = k => String(k).replace(/./g, c => SUP[c]);
+  /* Three significant figures; powers of ten outside 0.001 .. 99 999 */
+  const num = (x, sig = 3) => {
+    if (x === 0) return '0';
+    const a = Math.abs(x);
+    if (a >= 1e-3 && a < 99999.5) {
+      const p = +x.toPrecision(sig);
+      return Math.abs(p) >= 10 ** sig ? String(Math.round(x)) : x.toFixed(Math.max(0, sig - 1 - Math.floor(Math.log10(Math.abs(p)))));
+    }
+    const [m, e] = x.toExponential(sig - 1).split('e');
+    return `${m}×10${sup(+e)}`;
+  };
+  const plain = x => num(x).replace(/(\.\d*?)0+(?=×|$)/, '$1').replace(/\.(?=×|$)/, '');
+  const PREFIX = [[1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n'], [1e-12, 'p']];
+  const prefixFor = x => PREFIX.find(([s]) => x >= s * 0.9995) || PREFIX[PREFIX.length - 1];
+  const si = (x, unit, f = num) => {
+    if (x === 0) return `0 ${unit}`;
+    if (x < 1e-12 || x >= 1e12) return `${num(x)} ${unit}`;
+    const [s, p] = prefixFor(x);
+    return `${f(x / s)} ${p}${unit}`;
+  };
+  const voltsPlain = v => v >= 1000 && v < 99999.5 ? `${plain(v)} V` : si(v, 'V', plain);
+  const volts = v => v < 1e-6 ? '< 1 µV' : v >= 1000 && v < 99999.5 ? `${num(v)} V` : si(v, 'V');
+
+  /* ---------- text: "V_{th}" and "e^{x}" become shifted tspans ---------- */
+  const bare = s => s.replace(/[_^]\{([^}]*)\}/g, '$1');
+  const width = (s, size) => {
+    let w = 0;
+    for (const c of bare(s)) w += /[ilIj.,:;|'()\s·]/.test(c) ? 0.36 : /[mwMW—≈×]/.test(c) ? 0.92 : /[A-Z0-9ΣΩ+=<>≥≤]/.test(c) ? 0.66 : 0.59;
+    return w * size;
+  };
+  const rich = (s, size) => {
+    let out = '', back = 0;
+    for (const part of s.split(/([_^]\{[^}]*\})/)) {
+      if (!part) continue;
+      const m = /^([_^])\{([^}]*)\}$/.exec(part);
+      if (m) {
+        const dy = m[1] === '_' ? 0.22 * size : -0.36 * size;
+        out += `<tspan dy="${n(dy + back)}" font-size="${n(size * 0.78)}">${esc(m[2])}</tspan>`;
+        back = -dy;
+      } else {
+        out += back ? `<tspan dy="${n(back)}">${esc(part)}</tspan>` : esc(part);
+        back = 0;
+      }
+    }
+    return out;
+  };
+  const text = (x, y, s, o = {}) => {
+    const size = o.size || 20;
+    return `<text x="${n(x)}" y="${n(y)}" font-size="${size}" fill="${o.fill || INK}"` +
+      `${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.bold ? ' font-weight="700"' : ''}` +
+      `${o.rotate ? ` transform="rotate(${o.rotate} ${n(x)} ${n(y)})"` : ''}>${rich(s, size)}</text>`;
+  };
+  const wrap = (s, max, size) => {
+    const lines = [];
+    let line = '';
+    for (const word of s.split(' ')) {
+      const next = line ? `${line} ${word}` : word;
+      if (line && width(next, size) > max) { lines.push(line); line = word; } else line = next;
+    }
+    return line ? lines.concat(line) : lines;
+  };
+  /* Stacked, wrapped paragraphs. Returns { svg, y } with y the next free baseline */
+  const notes = (items, y, size = 18) => {
+    let svg = '';
+    for (const item of items) {
+      for (const line of wrap(item, W - 60, size)) { svg += text(30, y, line, { size, fill: MUTED }); y += size * 1.35; }
+      y += 5;
+    }
+    return { svg, y };
+  };
+
+  /* ---------- shapes ---------- */
+  const line = (x1, y1, x2, y2, o = {}) =>
+    `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" stroke="${o.stroke || INK}" stroke-width="${o.w || 2}"` +
+    `${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.cap ? ` stroke-linecap="${o.cap}"` : ''}/>`;
+  const rect = (x, y, w, h, o = {}) =>
+    `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${o.r || 0}" fill="${o.fill || 'none'}"` +
+    `${o.stroke ? ` stroke="${o.stroke}" stroke-width="${o.w || 2}"` : ''}${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}/>`;
+  const wire = (pts, o = {}) =>
+    `<path d="M${pts.map(p => `${n(p[0])} ${n(p[1])}`).join('L')}" fill="${o.fill || 'none'}" stroke="${o.stroke || INK}" stroke-width="${o.w || 2}"` +
+    ` stroke-linejoin="round"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.id ? ` id="${o.id}"` : ''}/>`;
+  const dot = (x, y, r = 4) => `<circle cx="${n(x)}" cy="${n(y)}" r="${r}" fill="${INK}"/>`;
+  const marker = (shape, x, y, colour, r = 7) => {
+    const a = `fill="${colour}" stroke="${PAPER}" stroke-width="2"`;
+    const poly = pts => `<polygon points="${pts.map(p => `${n(x + p[0] * r)},${n(y + p[1] * r)}`).join(' ')}" ${a}/>`;
+    if (shape === 'square') return poly([[-0.95, -0.95], [0.95, -0.95], [0.95, 0.95], [-0.95, 0.95]]);
+    if (shape === 'triangle') return poly([[0, -1.25], [1.2, 0.95], [-1.2, 0.95]]);
+    if (shape === 'diamond') return poly([[0, -1.4], [1.4, 0], [0, 1.4], [-1.4, 0]]);
+    if (shape === 'ring') return `<circle cx="${n(x)}" cy="${n(y)}" r="${r}" fill="${PAPER}" stroke="${colour}" stroke-width="3.5"/>`;
+    return `<circle cx="${n(x)}" cy="${n(y)}" r="${r}" ${a}/>`;
+  };
+  const series = (pts, s, id) => wire(pts, { stroke: s.colour, w: s.w || 3.5, dash: s.dash, id });
+  const key = (x, y, s) => line(x, y, x + 58, y, { stroke: s.colour, w: 3.5, dash: s.dash }) + marker(s.shape, x + 29, y, s.colour);
+  const arrow = (x, y, dir, colour = INK) => {
+    const d = { right: [[0, 0], [-12, -6], [-12, 6]], down: [[0, 0], [-6, -12], [6, -12]], up: [[0, 0], [-6, 12], [6, 12]] }[dir];
+    return `<polygon points="${d.map(p => `${n(x + p[0])},${n(y + p[1])}`).join(' ')}" fill="${colour}"/>`;
+  };
+  /* Vertical circuit parts, wired from y1 to y2, centred on x */
+  const resistor = (x, y1, y2, h = 44) => {
+    const m = (y1 + y2) / 2;
+    return line(x, y1, x, m - h / 2) + line(x, m + h / 2, x, y2) + rect(x - 9, m - h / 2, 18, h, { fill: PAPER, stroke: INK });
+  };
+  const capacitor = (x, y1, y2) => {
+    const m = (y1 + y2) / 2;
+    return line(x, y1, x, m - 5) + line(x, m + 5, x, y2) + line(x - 17, m - 5, x + 17, m - 5, { w: 3.5 }) + line(x - 17, m + 5, x + 17, m + 5, { w: 3.5 });
+  };
+  const source = (x, y1, y2) => {
+    const m = (y1 + y2) / 2;
+    return line(x, y1, x, m - 18) + line(x, m + 18, x, y2) +
+      `<circle cx="${n(x)}" cy="${n(m)}" r="18" fill="${PAPER}" stroke="${INK}" stroke-width="2"/>` + line(x, m + 11, x, m) + arrow(x, m - 12, 'up');
+  };
+
+  /* ---------- label placement ---------- */
+  const crosses = (b, p, q) => { // segment p-q against box b = [x0, y0, x1, y1]
+    let t0 = 0, t1 = 1;
+    const dx = q[0] - p[0], dy = q[1] - p[1];
+    for (const [d, a] of [[-dx, p[0] - b[0]], [dx, b[2] - p[0]], [-dy, p[1] - b[1]], [dy, b[3] - p[1]]]) {
+      if (d === 0) { if (a < 0) return false; } else if (d < 0) t0 = Math.max(t0, a / d); else t1 = Math.min(t1, a / d);
+      if (t0 > t1) return false;
+    }
+    return true;
+  };
+  const placer = frame => {
+    const boxes = [], paths = [];
+    const boxOf = (x, y, s, size, anchor) => {
+      const w = width(s, size) + 4, x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x;
+      return [x0 - 4, y - size * 0.86, x0 + w, y + size * 0.36];
+    };
+    const free = b => b[0] >= frame[0] && b[1] >= frame[1] && b[2] <= frame[2] && b[3] <= frame[3] &&
+      !boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) &&
+      !paths.some(p => p.some((q, i) => i && crosses(b, p[i - 1], q)));
+    /* A curve label must sit clearly closer to its own curve than to any other */
+    const gap = (pts, b) => Math.min(...pts.map(([x, y]) => Math.hypot(Math.max(b[0] - x, 0, x - b[2]), Math.max(b[1] - y, 0, y - b[3]))));
+    const nearestIs = (own, b, rivals) => {
+      const d = gap(own, b), others = rivals ? rivals.map(q => [q]) : paths.filter(p => p !== own && p.length > 2);
+      return d < 30 && others.every(p => gap(p, b) > d * (rivals ? 1.6 : 1.3));
+    };
+    return {
+      block: (...b) => boxes.push(b),
+      clear: (...b) => free(b),
+      avoid: pts => paths.push(pts),
+      /* First free candidate [x, y, anchor] wins; '' when none is free (the table still has the value) */
+      put: (s, candidates, o = {}) => {
+        const size = o.size || 20;
+        for (const [x, y, anchor] of candidates) {
+          const b = boxOf(x, y, s, size, anchor);
+          if (free(b) && (!o.own || nearestIs(o.own, b, o.rivals))) { boxes.push(b); return text(x, y, s, { ...o, size, anchor }); }
+        }
+        return '';
+      },
+      /* Straight guide, interrupted wherever it would run through a placed label */
+      guide: (x1, y1, x2, y2, o) => {
+        const steps = 120, runs = [];
+        let run = null;
+        for (let i = 0; i <= steps; i++) {
+          const p = [x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps];
+          if (boxes.some(b => p[0] > b[0] && p[0] < b[2] && p[1] > b[1] && p[1] < b[3])) run = null;
+          else if (run) run[1] = p; else runs.push(run = [p, p]);
+        }
+        return runs.map(([p, q]) => line(p[0], p[1], q[0], q[1], o)).join('');
+      },
+    };
+  };
+  const around = (x, y, dx = 13, dy = 9) => {
+    const out = [];
+    for (const k of [1, 2, 3.2]) out.push([x + dx, y - dy * k, 'start'], [x - dx, y + dy * k + 14, 'end'], [x + dx, y + dy * k + 14, 'start'], [x - dx, y - dy * k, 'end']);
+    return out;
+  };
+
+  /* ---------- document ---------- */
+  const doc = (id, H, title, desc, body) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Math.ceil(H)}" width="${W}" height="${Math.ceil(H)}" style="max-width:100%;height:auto" role="img" aria-labelledby="${id}-title ${id}-desc" font-family="${FONT}">` +
+    `<title id="${id}-title">${esc(title)}</title><desc id="${id}-desc">${esc(desc)}</desc>` +
+    rect(1, 1, W - 2, Math.ceil(H) - 2, { r: 18, fill: PAPER, stroke: '#d8d2bf', w: 2 }) + body + '</svg>';
+  const heading = (title, sub) => text(30, 44, title, { size: 28, bold: true }) + text(30, 73, sub, { fill: MUTED });
+  const blank = (id, title) => doc(id, 300, title, `${NOTE} to draw this figure.`,
+    heading(title, 'No curve to draw yet') + rect(90, 100, 540, 160, { stroke: AXIS, fill: '#ffffff' }) +
+    text(360, 187, NOTE, { size: 24, bold: true, anchor: 'middle' }));
+  /* Any null from Calc, or any number SVG cannot hold, gives the empty frame */
+  const guard = (id, title, draw) => {
+    try { return draw() || blank(id, title); } catch (e) { if (e instanceof RangeError) return blank(id, title); throw e; }
+  };
+
+  /* ================= Figure 2A ================= */
+  const fig2A = (o = {}) => {
+    const { TOverTau = 1 } = o || {}, id = 'fig2a', title = 'Figure 2A: Strength–duration curves';
+    return guard(id, title, () => {
+      const Tc = Calc.rcChronaxie(1);
+      const rc = T => Calc.rcThreshold(1, 1, T), weiss = T => Calc.weissThreshold(1, Tc, T);
+      if (rc(TOverTau) === null) return null;
+      const T = Math.min(100, Math.max(0.01, TOverTau)), clamped = T !== TOverTau;
+      const L = 82, R = 690, top = 200, bot = 610, lo = Math.log10(0.5), hi = Math.log10(200);
+      const X = t => L + (Math.log10(t) + 2) / 4 * (R - L), Y = i => bot - (Math.log10(i) - lo) / (hi - lo) * (bot - top);
+      const sRC = { colour: BLUE, shape: 'ring' }, sW = { colour: ORANGE, dash: '12 7', shape: 'square' };
+      const pts = f => Array.from({ length: 161 }, (_, k) => 10 ** (-2 + k / 40)).map(t => [X(t), Y(f(t))]);
+      const pRC = pts(rc), pW = pts(weiss);
+
+      let b = heading(title, 'Threshold current against pulse length, both axes logarithmic');
+      /* key and read-out */
+      b += text(690, 108, `at T/τ_{m} = ${plain(T)}`, { size: 18, fill: MUTED, anchor: 'end' });
+      b += key(30, 130, sRC) + text(100, 137, 'Exponential RC:  1 / (1 − exp(−T/τ_{m}))') + text(690, 137, num(rc(T), 4), { bold: true, anchor: 'end' });
+      b += key(30, 162, sW) + text(100, 169, 'Hyperbolic Weiss:  1 + T_{c}/T') + text(690, 169, num(weiss(T), 4), { bold: true, anchor: 'end' });
+      /* frame, grid, ticks */
+      b += rect(L, top, R - L, bot - top, { fill: '#ffffff' });
+      for (const t of [0.01, 0.1, 1, 10, 100]) b += line(X(t), top, X(t), bot, { stroke: GRID, w: 1.2 }) + text(X(t), bot + 26, String(t), { anchor: t === 100 ? 'end' : 'middle', fill: MUTED });
+      for (const i of [1, 10, 100]) b += line(L, Y(i), R, Y(i), { stroke: GRID, w: 1.2 }) + text(L - 9, Y(i) + 7, String(i), { anchor: 'end', fill: MUTED });
+      b += wire([[L, top], [L, bot], [R, bot]], { stroke: AXIS });
+      b += text((L + R) / 2, bot + 56, 'Pulse duration T/τ_{m}', { anchor: 'middle' });
+      b += text(34, (top + bot) / 2, 'Threshold I_{th}/I_{rh}', { anchor: 'middle', rotate: -90 });
+
+      /* inset: membrane and comparator */
+      const ix = 385, iy = 212, r1 = iy + 62, r2 = iy + 158;
+      b += rect(ix, iy, 297, 184, { r: 12, fill: PANEL, stroke: PANEL_EDGE, w: 1.5 });
+      b += text(ix + 12, iy + 25, 'Membrane model', { size: 18, bold: true });
+      b += wire([[ix + 32, r1], [ix + 212, r1]]) + wire([[ix + 32, r2], [ix + 150, r2]]);
+      b += source(ix + 32, r1, r2) + resistor(ix + 88, r1, r2) + capacitor(ix + 150, r1, r2) + dot(ix + 88, r1) + dot(ix + 150, r1) + dot(ix + 88, r2);
+      b += text(ix + 12, r1 - 9, 'kI', { size: 18 }) + text(ix + 104, r1 + 30, 'R_{m}', { size: 18 }) + text(ix + 159, r1 + 86, 'C_{m}', { size: 18 });
+      b += wire([[ix + 212, r1 - 14], [ix + 212, r1 + 46], [ix + 262, r1 + 16], [ix + 212, r1 - 14], [ix + 212, r1]], { fill: PAPER });
+      b += line(ix + 262, r1 + 16, ix + 285, r1 + 16) + arrow(ix + 289, r1 + 16, 'right');
+      b += wire([[ix + 212, r1 + 32], [ix + 200, r1 + 32], [ix + 200, r1 + 46]]);
+      b += text(ix + 190, r1 + 65, 'V_{th}', { size: 18 }) + text(ix + 170, r1 - 10, 'v_{m}', { size: 18, anchor: 'middle' });
+      b += text(ix + 285, r1 + 98, 'v_{m} ≥ V_{th} ?', { size: 18, anchor: 'end' });
+
+      /* labels first, so the guides can be broken around them */
+      const p = placer([L + 2, top + 2, R - 2, bot - 2]);
+      p.block(ix - 4, iy - 4, R, iy + 188); p.avoid(pRC); p.avoid(pW);
+      const xc = X(Tc), yc = Y(2);
+      p.block(xc - 9, yc - 9, xc + 9, yc + 9);
+      p.avoid([[L, yc], [xc, yc]]); p.avoid([[L, Y(1)], [R, Y(1)]]);
+      let lab = '';
+      lab += p.put('Both curves: I = 2 I_{rh}', [[xc + 16, yc - 37, 'start']]);
+      lab += p.put('at T/τ_{m} = ln 2 ≈ 0.693', [[xc + 16, yc - 10, 'start']]);
+      lab += p.put('I = 2 I_{rh}', [[L + 8, yc + 25, 'start']], { size: 18 });
+      lab += p.put('Rheobase: I → I_{rh}', [[R - 8, Y(1) + 26, 'end']]);
+      lab += p.put('Constant charge:', [[L + 8, yc - 45, 'start']], { size: 18 });
+      lab += p.put('I ∝ 1/T', [[L + 8, yc - 20, 'start']], { size: 18 });
+      lab += p.put('At short T, solid is', [[X(0.034), Y(98), 'start']], { size: 18 });
+      lab += p.put('1.44 × dashed', [[X(0.034), Y(98) + 25, 'start']], { size: 18 });
+      b += p.guide(L, Y(1), R, Y(1), { stroke: MUTED, w: 1.8, dash: '6 4' });
+      b += p.guide(L, yc, xc, yc, { stroke: MUTED, w: 1.8, dash: '6 4' }) + p.guide(xc, yc, xc, bot, { stroke: MUTED, w: 1.8, dash: '6 4' });
+      const xm = X(T), yRC = Y(rc(T)), yW = Y(weiss(T));
+      b += p.guide(xm, Math.max(yRC, yW), xm, bot - 12, { stroke: PLUM, w: 2 }) + arrow(xm, bot - 1, 'down', PLUM);
+      b += series(pRC, sRC, 'fig2a-rc') + series(pW, sW, 'fig2a-weiss');
+      /* separation bracket at short duration */
+      const xs = X(0.025), y1 = Y(rc(0.025)) + 4, y2 = Y(weiss(0.025)) - 4;
+      b += line(xs, y1, xs, y2) + line(xs - 6, y1, xs + 6, y1) + line(xs - 6, y2, xs + 6, y2);
+      b += marker('diamond', xc, yc, INK, 6);
+      b += marker('ring', xm, yRC, sRC.colour, 9) + marker('square', xm, yW, sW.colour, 6) + lab;
+
+      const foot = notes([
+        ...(clamped ? [`Marker clamped: T/τ_{m} = ${plain(TOverTau)} is off this axis, so the marker and values are shown at ${plain(T)}.`] : []),
+        'Matched chronaxie: T_{c} = τ_{m} ln 2 is chosen so that both laws pass through 2 I_{rh} at the same T. They meet there and approach the same rheobase, but at short T they differ by 1/ln 2 ≈ 1.44.',
+        'Threshold models, not hazard limits.',
+      ], bot + 92);
+      return doc(id, foot.y - 4, title,
+        `Log-log plot of normalised threshold current against pulse duration over membrane time constant, 0.01 to 100. ` +
+        `The solid exponential RC and dashed hyperbolic Weiss curves meet at twice rheobase when T/tau_m = ln 2, and both level off at rheobase. ` +
+        `At short duration the RC curve is higher by 1/ln 2, about 1.44. At T/tau_m = ${plain(T)}${clamped ? ' (clamped)' : ''}: RC ${num(rc(T), 4)}, Weiss ${num(weiss(T), 4)}. ` +
+        `Inset: membrane R_m in parallel with C_m, compared with threshold V_th.`, b + foot.svg);
+    });
+  };
+
+  /* ================= Figure 3B ================= */
+  const fig3B = (o = {}) => {
+    const { ratio = 1 } = o || {}, id = 'fig3b', title = 'Figure 3B: Source and tissue timing';
+    return guard(id, title, () => {
+      if (Calc.membranePeakTime(ratio, 1) === null) return null;
+      const all = [
+        { r: 0.1, colour: ORANGE, dash: '4 5', shape: 'triangle' },
+        { r: 1, colour: BLUE, shape: 'circle' },
+        { r: 10, colour: GREEN, dash: '14 6', shape: 'square' },
+      ];
+      const extra = !all.some(s => Math.abs(ratio / s.r - 1) < 1e-3);
+      if (extra) all.push({ r: ratio, colour: PLUM, dash: '14 5 3 5', shape: 'diamond', w: 4.5, mine: true });
+      const tMax = 10, VTH = 0.25;
+      for (const s of all) {
+        s.i = t => Calc.residual(1, s.r, 1, t); // I/I0 = exp(-t/tau_s), same law as the capacitor
+        s.v = t => Calc.membrane(t, s.r, 1);
+        s.tpk = Calc.membranePeakTime(s.r, 1); s.vpk = s.v(s.tpk);
+        /* uniform grid, plus extra points where a fast trace moves */
+        const ts = Array.from({ length: 201 }, (_, k) => k * tMax / 200);
+        const fast = Math.min(s.r, 1);
+        for (let k = 1; k <= 60; k++) ts.push(fast * k / 6);
+        s.ts = [...new Set(ts.filter(t => t <= tMax))].sort((a, c) => a - c);
+      }
+
+      let b = heading(title, 'A capacitor pulse, seen through a one-pole membrane model');
+      /* circuit panel */
+      const cy1 = 146, cy2 = 256;
+      b += rect(24, 90, 672, 212, { r: 12, fill: PANEL, stroke: PANEL_EDGE, w: 1.5 });
+      b += text(40, 116, 'Discharge loop', { size: 18, bold: true }) + text(676, 116, 'Membrane model', { size: 18, bold: true, anchor: 'end' });
+      b += wire([[62, cy1], [270, cy1], [270, cy2], [62, cy2]]) + capacitor(62, cy1, cy2) + rect(110, cy1 - 9, 54, 18, { fill: PAPER, stroke: INK });
+      b += text(88, 207, 'C') + text(137, cy1 + 32, 'R_{s}', { anchor: 'middle' });
+      b += arrow(212, cy1, 'right') + text(206, cy1 + 32, 'I(t)', { anchor: 'middle' });
+      b += rect(242, 172, 104, 60, { r: 6, fill: PAPER, stroke: INK }) + wire([[250, 226], [272, 226], [316, 178], [338, 178]], { stroke: PLUM, w: 2 });
+      b += text(346, 284, 'contact + body (nonlinear)', { size: 18, anchor: 'end' });
+      b += line(352, 202, 414, 202, { dash: '7 5', stroke: PLUM, w: 2.5 }) + arrow(426, 202, 'right', PLUM);
+      b += text(388, 186, 'drives', { size: 18, anchor: 'middle' }) + text(388, 230, 'k·I(t)', { size: 18, anchor: 'middle' });
+      b += wire([[456, cy1], [628, cy1]]) + wire([[456, cy2], [628, cy2]]);
+      b += source(456, cy1, cy2) + resistor(520, cy1, cy2) + capacitor(588, cy1, cy2) + dot(520, cy1) + dot(588, cy1) + dot(520, cy2) + dot(588, cy2);
+      b += `<circle cx="632" cy="${cy1}" r="4" fill="${PAPER}" stroke="${INK}" stroke-width="2"/><circle cx="632" cy="${cy2}" r="4" fill="${PAPER}" stroke="${INK}" stroke-width="2"/>`;
+      b += text(535, 180, 'R_{m}', { size: 18 }) + text(600, 235, 'C_{m}', { size: 18 }) + text(648, 208, 'v_{m}') + text(632, 172, '+', { anchor: 'middle' }) ;
+      b += text(676, 284, 'driven by k·I(t), not a load', { size: 18, anchor: 'end' });
+
+      /* table */
+      let y = 332;
+      b += text(100, y, 'τ_{s}/τ_{m}', { size: 18, fill: MUTED }) + text(520, y, 'peak v_{m}/(k R_{m} I_{0})', { size: 18, fill: MUTED, anchor: 'end' }) + text(690, y, 'at t/τ_{m}', { size: 18, fill: MUTED, anchor: 'end' });
+      for (const s of all) {
+        y += 29;
+        b += key(30, y - 7, s) + text(100, y, plain(s.r), { bold: true });
+        const tag = s.mine ? 'your value' : { 0.1: 'fast source', 1: 'matched', 10: 'slow source' }[s.r];
+        b += text(230, y, tag) + text(520, y, num(s.vpk), { bold: true, anchor: 'end' }) + text(690, y, num(s.tpk), { bold: true, anchor: 'end' });
+      }
+      y += 29;
+      b += line(30, y - 7, 88, y - 7, { stroke: MUTED, dash: '6 4' }) + text(100, y, `V_{th}: illustrative threshold (${VTH}), not a limit`);
+
+      /* two plots on one time axis */
+      const L = 82, R = 640, h = 190, topI = y + 52, topV = topI + h + 62;
+      const X = t => L + t / tMax * (R - L);
+      const plot = (top, name, f, hiTick) => {
+        const Y = v => top + h - v / 1.06 * h;
+        let s = text(L, top - 14, name, { bold: true }) + rect(L, top, R - L, h, { fill: '#ffffff' });
+        for (let t = 0; t <= tMax; t += 2) s += line(X(t), top, X(t), top + h, { stroke: GRID, w: 1.2 }) + (hiTick ? text(X(t), top + h + 26, String(t), { anchor: 'middle', fill: MUTED }) : '');
+        for (const v of [0, 0.5, 1]) s += line(L, Y(v), R, Y(v), { stroke: GRID, w: 1.2 }) + text(L - 9, Y(v) + 7, String(v), { anchor: 'end', fill: MUTED });
+        s += wire([[L, top], [L, top + h], [R, top + h]], { stroke: AXIS });
+        const p = placer([L + 2, top + 2, R - 2, top + h - 2]);
+        for (const q of all) { q.pts = q.ts.map(t => [X(t), Y(f(q)(t))]); p.avoid(q.pts); }
+        return { s, Y, p };
+      };
+      const order = [...all].reverse(); // matched and user traces stay on top of the slow one
+      const name = s => s.mine ? `yours: ${plain(s.r)}` : `ratio ${s.r}`;
+      const tag = (q, Y, f, times) => times.flatMap(t => around(X(t), Y(f(t))));
+
+      const A = plot(topI, 'Loop current  I/I_{0} = exp(−t/τ_{s})', s => s.i, false);
+      b += A.s;
+      let lab = '';
+      for (const q of all) {
+        const spots = tag(q, A.Y, q.i, [0.3, 0.6, 1, 1.5, 2, 2.5, 3, 4, 6].map(k => k * Math.min(1, q.r))), opt = { size: 18, own: q.pts };
+        lab += A.p.put(name(q), spots, opt) || A.p.put(plain(q.r), spots, opt); // short form when space is tight
+      }
+      for (const q of order) b += series(q.pts, q, `fig3b-i${all.indexOf(q)}`);
+      b += lab;
+
+      const B = plot(topV, 'Membrane response  v_{m}/(k R_{m} I_{0})', s => s.v, true);
+      b += B.s;
+      B.p.avoid([[L, B.Y(VTH)], [R, B.Y(VTH)]]);
+      for (const q of all) if (q.tpk <= tMax) { const x = X(q.tpk), yy = B.Y(q.vpk); B.p.block(x - 11, yy - 11, x + 11, yy + 11); }
+      lab = '';
+      for (const q of [...all].sort((a, c) => (c.r === 1) - (a.r === 1)))
+        lab += B.p.put(q.r === 1 ? 'matched: peak at t = τ_{m}' : name(q), tag(q, B.Y, q.v, [1, 1.2, 1.5, 2, 3, 4, 5].map(k => k * q.tpk).filter(t => t < tMax)), { size: 18, own: q.pts });
+      b += line(L, B.Y(VTH), R, B.Y(VTH), { stroke: MUTED, dash: '6 4' });
+      b += text(R + 8, B.Y(VTH) + 6, 'V_{th}') ;
+      for (const q of order) b += series(q.pts, q, `fig3b-v${all.indexOf(q)}`);
+      for (const q of order) if (q.tpk <= tMax) b += marker(q.shape, X(q.tpk), B.Y(q.vpk), q.colour, 7);
+      b += lab + text((L + R) / 2, topV + h + 56, 'Time t/τ_{m} (both plots)', { anchor: 'middle' });
+
+      const cut = all.filter(s => s.i(tMax) > 0.01);
+      const foot = notes([
+        `Axis stops at t/τ_{m} = ${tMax}. Still decaying there: ` +
+          cut.map(s => `ratio ${plain(s.r)}, I/I_{0} = ${num(s.i(tMax), 2)} and v_{m} = ${num(s.v(tMax), 2)}`).join('; ') + '.',
+        ...all.filter(s => s.tpk > tMax).map(s => `Ratio ${plain(s.r)} peaks at t/τ_{m} = ${num(s.tpk)}, beyond the axis.`),
+        'Traces assume constant R_{Σ}, so τ_{s} = R_{Σ}C. Same I_{0} for every trace, so charge and energy differ.',
+      ], topV + h + 92);
+      return doc(id, foot.y - 4, title,
+        `Top: a capacitor discharges through R_s and a nonlinear contact and body block; a separate membrane model, R_m in parallel with C_m, is driven by k times I(t). ` +
+        `Middle and bottom: normalised current and membrane response against t/tau_m from 0 to ${tMax}. ` +
+        all.map(s => `tau_s/tau_m = ${plain(s.r)}: response peaks at ${num(s.vpk)} when t/tau_m = ${num(s.tpk)}`).join('; ') +
+        `. The dashed threshold at ${VTH} is illustrative.`, b + foot.svg);
+    });
+  };
+
+  /* ================= Figure 3D ================= */
+  const fig3D = (o = {}) => {
+    const { C = 470e-6, V0 = 400, R = 2200, t = 2, Vtarget = 60, tolC = 0.2, tolR = 0.05 } = o || {};
+    const id = 'fig3d', title = 'Figure 3D: Residual voltage check';
+    return guard(id, title, () => {
+      const nonneg = [tolC, tolR].every(x => Number.isFinite(x) && x >= 0);
+      /* bleederMax(…, 2·V, V, …) is null unless C, V, t are all positive: use Calc as the validator */
+      if (!nonneg || Calc.bleederMax(C, 2 * V0, V0, t) === null || Calc.bleederMax(C, 2 * Vtarget, Vtarget, t) === null) return null;
+      const Cw = C * (1 + tolC), Rw = R * (1 + tolR);
+      const pct = x => `+${plain(x * 100)}%`;
+      const all = [
+        { name: 'Nominal', R, C, colour: BLUE, shape: 'circle' },
+        { name: `Worst: C ${pct(tolC)}, R ${pct(tolR)}`, R: Rw, C: Cw, colour: ORANGE, dash: '12 7', shape: 'square' },
+        { name: 'Worst, one branch open', R: 2 * Rw, C: Cw, colour: PLUM, dash: '4 5', shape: 'triangle' },
+      ];
+      for (const s of all) {
+        s.tau = Calc.tau(s.R, s.C); s.v = x => Calc.residual(V0, s.R, s.C, x); s.vt = s.v(t);
+        if (s.tau === null || s.vt === null || s.tau === 0) return null;
+      }
+      const [nom, , open] = all;
+      /* Axes: 1 to 5 decades below the start; the target pulls the range out by up to 2 decades above, 5 below */
+      const want = Math.min(nom.vt, Vtarget) / 2;
+      const lo = Math.log10(Math.min(V0 / 12, Math.max(want, V0 * 1e-5)));
+      const hi = Math.log10(Math.max(V0, Math.min(Vtarget, V0 * 100)) * 1.3);
+      const L = 100, Rr = 628, top = 480, bot = 800, tMax = 1.5 * t;
+      const X = x => L + x / tMax * (Rr - L), Y = v => bot - (Math.log10(v) - lo) / (hi - lo) * (bot - top);
+      const floor = 10 ** lo, targetOn = Vtarget >= floor && Vtarget <= 10 ** hi;
+
+      let b = heading(title, 'After disconnect. Design example, not a compliance limit');
+      /* circuit panel */
+      const c1 = 138, c2 = 250;
+      b += rect(24, 90, 672, 238, { r: 12, fill: PANEL, stroke: PANEL_EDGE, w: 1.5 });
+      b += line(44, c1, 66, c1) + line(66, c1, 94, c1 - 18) + dot(66, c1) + dot(98, c1) + text(40, c1 - 24, 'supply off', { size: 18 });
+      b += line(98, c1, 610, c1) + line(44, c2, 610, c2);
+      b += capacitor(140, c1, c2) + text(165, 184, si(C, 'F', plain), { size: 18 }) + text(165, 226, voltsPlain(V0), { size: 18 });
+      b += dot(140, c1) + dot(140, c2);
+      b += resistor(292, c1, c2, 48) + text(308, 201, '2R');
+      /* second branch, shown with the open fault */
+      b += line(388, c1, 388, 156) + rect(379, 156, 18, 44, { fill: PAPER, stroke: INK }) + line(388, 200, 388, 211) + line(388, 235, 388, c2) + text(404, 184, '2R');
+      b += line(380, 215, 396, 231, { stroke: PLUM, w: 3.5 }) + line(396, 215, 380, 231, { stroke: PLUM, w: 3.5 }) + text(404, 230, 'open', { size: 18 });
+      for (const x of [292, 388]) b += dot(x, c1) + dot(x, c2);
+      b += dot(490, c1, 6) + dot(490, c2, 6) + text(490, c1 - 14, 'measure here', { size: 18, anchor: 'middle' });
+      b += line(546, c1, 546, 175) + line(546, 213, 546, c2) + `<circle cx="546" cy="194" r="19" fill="${PAPER}" stroke="${INK}" stroke-width="2"/>` + text(546, 201, 'V', { anchor: 'middle', bold: true });
+      b += resistor(610, c1, c2, 48) + dot(546, c1) + dot(546, c2);
+      b += rect(514, c1 - 9, 176, c2 - c1 + 18, { r: 8, stroke: MUTED, w: 1.5, dash: '5 4' });
+      b += text(624, 201, 'R_{meter}', { size: 18 }) + text(688, c1 - 18, 'meter', { size: 18, anchor: 'end' });
+      b += text(40, 284, `Bleeder R = ${si(R, 'Ω', plain)}: two 2R branches in parallel. One open leaves 2R.`, { size: 18 });
+      b += text(40, 311, 'The meter’s input R_{meter} loads the circuit, so V falls faster.', { size: 18 });
+
+      /* table */
+      let y = 356;
+      b += text(100, y, 'Trace', { size: 18, fill: MUTED }) + text(462, y, 'τ = RC', { size: 18, fill: MUTED, anchor: 'end' });
+      b += text(582, y, 'V at t', { size: 18, fill: MUTED, anchor: 'end' }) + text(690, y, 'vs target', { size: 18, fill: MUTED, anchor: 'end' });
+      for (const s of all) {
+        y += 27;
+        b += key(30, y - 7, s) + text(100, y, s.name) + text(462, y, si(s.tau, 's'), { anchor: 'end' }) + text(582, y, volts(s.vt), { bold: true, anchor: 'end' });
+        b += text(690, y, s.vt <= Vtarget ? 'at/below' : 'above', { anchor: 'end' });
+      }
+
+      /* frame and ticks */
+      b += rect(L, top, Rr - L, bot - top, { fill: '#ffffff' });
+      const dec = hi - lo, mults = dec < 1.7 ? [1, 2, 5] : dec < 2.6 ? [1, 3] : [1];
+      for (let k = Math.floor(lo); k <= Math.ceil(hi); k++) for (const m of mults) {
+        const v = m * 10 ** k, l = Math.log10(v);
+        if (l < lo || l > hi) continue;
+        b += line(L, Y(v), Rr, Y(v), { stroke: GRID, w: 1.2 }) + text(L - 9, Y(v) + 7, v >= 0.009 && v < 9999 ? plain(v) : `${m === 1 ? '' : `${m}×`}10${sup(k)}`, { anchor: 'end', fill: MUTED });
+      }
+      const [scale, pre] = t < 1e-12 || t >= 1e12 ? [10 ** Math.floor(Math.log10(t)), `×10${sup(Math.floor(Math.log10(t)))} `] : prefixFor(t);
+      const u = tMax / scale, raw = 10 ** Math.floor(Math.log10(u / 4)), step = [1, 2, 5, 10].map(m => m * raw).find(s => u / s <= 6);
+      for (let k = 0; k * step <= u * 1.0001; k++) {
+        const x = X(k * step * scale);
+        b += line(x, top, x, bot, { stroke: GRID, w: 1.2 }) + text(x, bot + 26, plain(+(k * step).toPrecision(6)), { anchor: 'middle', fill: MUTED });
+      }
+      b += wire([[L, top], [L, bot], [Rr, bot]], { stroke: AXIS });
+      b += text((L + Rr) / 2, bot + 56, `Time after disconnect (${pre}s)`, { anchor: 'middle' });
+      b += text(34, (top + bot) / 2, 'Voltage (V), log scale', { anchor: 'middle', rotate: -90 });
+
+      /* labels, guides, traces */
+      const xt = X(t);
+      for (const s of all) {
+        const end = Math.min(tMax, s.tau * Math.log(V0 / floor)); // straight on a semilog plot; stop at the axis floor
+        s.pts = Array.from({ length: 41 }, (_, k) => k * end / 40).map(x => [X(x), Y(Math.max(floor, s.v(x)))]);
+        s.on = s.vt >= floor;
+      }
+      const shown = all.filter(s => s.on).sort((a, c) => c.vt - a.vt);
+      const space = () => {
+        const p = placer([L + 2, top + 2, Rr - 2, bot - 2]);
+        for (const s of all) p.avoid(s.pts);
+        for (const s of shown) p.block(xt - 10, Y(s.vt) - 10, xt + 10, Y(s.vt) + 10);
+        p.avoid([[xt, top], [xt, bot]]);
+        if (targetOn) p.avoid([[L, Y(Vtarget)], [Rr, Y(Vtarget)]]);
+        return p;
+      };
+      /* One label beside each marker, or, when they crowd, one keyed stack in a clear spot */
+      let p = space();
+      let labs = shown.map(s => p.put(volts(s.vt), around(xt, Y(s.vt)).slice(0, 8), { bold: true, own: [[xt, Y(s.vt)]], rivals: shown.filter(q => q !== s).map(q => [xt, Y(q.vt)]) }));
+      if (labs.some(l => !l)) {
+        p = space();
+        const w = 40 + Math.max(...shown.map(s => width(volts(s.vt), 20) * 1.08)), h = 27 * shown.length + 6;
+        const ys = Array.from({ length: 60 }, (_, k) => top + 6 + k * 5), mid = Y(shown[0].vt);
+        ys.sort((a, c) => Math.abs(a + h / 2 - mid) - Math.abs(c + h / 2 - mid));
+        const spot = ys.flatMap(yy => [[xt + 14, yy], [xt - 14 - w, yy]]).find(([x, yy]) => p.clear(x, yy, x + w, yy + h));
+        labs = spot ? shown.map((s, k) => marker(s.shape, spot[0] + 12, spot[1] + 17 + 27 * k, s.colour) + text(spot[0] + 28, spot[1] + 24 + 27 * k, volts(s.vt), { bold: true })) : [];
+      }
+      const lab = labs.join('');
+      b += line(xt, top, xt, bot, { stroke: MUTED, dash: '6 4' }) + text(xt, top - 10, `required time ${si(t, 's', plain)}`, { anchor: 'middle', size: 18 });
+      if (targetOn) {
+        const yT = Math.min(bot - 8, Math.max(top + 14, Y(Vtarget)));
+        b += line(L, Y(Vtarget), Rr, Y(Vtarget), { stroke: MUTED, dash: '6 4' });
+        b += text(Rr + 7, yT - 4, 'target', { size: 18 }) + text(Rr + 7, yT + 17, voltsPlain(Vtarget), { size: 18 });
+      }
+      [...all].reverse().forEach(s => { b += series(s.pts, s, `fig3d-c${all.indexOf(s)}`); });
+      [...all].reverse().forEach(s => { b += s.on ? marker(s.shape, xt, Y(s.vt), s.colour) : ''; });
+      b += lab;
+
+      const off = all.filter(s => !s.on);
+      const foot = notes([
+        ...(Vtarget >= V0 ? ['Target is at or above the starting voltage, so every trace meets it from t = 0.'] : []),
+        ...(targetOn ? [] : [`Target ${voltsPlain(Vtarget)} is ${Vtarget < floor ? 'below' : 'above'} the plotted range.`]),
+        ...(off.length ? [`${off.length === 3 ? 'All traces are' : off.length === 2 ? 'Two traces are' : 'One trace is'} below the plotted range at the required time; see the table for values.`] : []),
+        'Fault case: one bleeder branch open, with C and the remaining 2R branch at the stated upper tolerances. Traces exclude meter loading.',
+      ], bot + 92);
+      return doc(id, foot.y - 4, title,
+        `Design example, not a compliance limit. Semilog plot of capacitor voltage from ${voltsPlain(V0)} after disconnect, C = ${si(C, 'F', plain)}, bleeder R = ${si(R, 'Ω', plain)} made of two parallel 2R branches. ` +
+        `At ${si(t, 's', plain)}: nominal ${volts(nom.vt)}; worst-case tolerance ${volts(all[1].vt)}; one branch open at worst-case tolerance ${volts(open.vt)}. Target ${voltsPlain(Vtarget)}. ` +
+        `The circuit shows the measurement point across the capacitor and the meter's input resistance in parallel.`, b + foot.svg);
+    });
+  };
+
+  return { fig2A, fig3B, fig3D };
+})();
+</script>
+<script id="app">
+(() => {
+  const $ = id => document.getElementById(id);
+  const DASH = '—';
+
+  /* ---- Session navigation: the URL hash is the state ---- */
+  const sessions = [...document.querySelectorAll('.session')];
+  const links = [...document.querySelectorAll('.sidebar nav a')];
+  const root = document.documentElement;
+
+  function show(n) {
+    sessions.forEach((s, i) => s.classList.toggle('current', i + 1 === n));
+    links.forEach((a, i) => i + 1 === n ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    markScrollable();
+  }
+  function open(n) {
+    show(n);
+    window.scrollTo(0, 0);
+    $('title-' + n).focus({ preventScroll: true });
+  }
+  /* Session named by the hash; an empty hash means session 1; anything else, null */
+  function fromHash() {
+    const m = /^#session-([1-4])$/.exec(location.hash);
+    return m ? Number(m[1]) : location.hash.length > 1 ? null : 1;
+  }
+  addEventListener('hashchange', () => { const n = fromHash(); if (n) open(n); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    if (a.hash === '#main') { e.preventDefault(); $('main').focus(); }
+    else if (a.hash === location.hash) { e.preventDefault(); open(fromHash()); }
+  });
+
+  /* Let keyboard users reach equations that need sideways scrolling */
+  function markScrollable() {
+    document.querySelectorAll('.eq, figure > div').forEach(el => {
+      const on = el.scrollWidth > el.clientWidth + 1;
+      if (on) { el.tabIndex = 0; el.setAttribute('role', 'group'); el.setAttribute('aria-label', el.matches('.eq') ? 'Equation, scrolls sideways' : 'Figure, scrolls sideways'); }
+      else ['tabindex', 'role', 'aria-label'].forEach(x => el.removeAttribute(x));
+    });
+  }
+  addEventListener('resize', markScrollable);
+  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', markScrollable));
+
+  addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => { d.open = true; }));
+
+  /* ---- Progress ---- */
+  const KEY = 'biosafety-progress';
+  let done = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (Array.isArray(saved)) done = new Set(saved.filter(n => [1, 2, 3, 4].includes(n)));
+  } catch { /* unavailable or corrupted: start empty */ }
+
+  function drawProgress() {
+    const pct = done.size * 25, ring = $('progress');
+    ring.style.setProperty('--p', pct + '%');
+    ring.setAttribute('aria-valuenow', pct);
+    ring.firstElementChild.textContent = pct + '%';
+    links.forEach((a, i) => { a.querySelector('.tick').innerHTML = done.has(i + 1) ? '✓<span class="vh"> complete</span>' : ''; });
+    document.querySelectorAll('[data-complete]').forEach(b => {
+      const on = done.has(Number(b.dataset.complete));
+      b.textContent = on ? '✓ Session complete' : 'Mark session complete';
+      b.classList.toggle('done', on);
+    });
+  }
+  document.querySelectorAll('[data-complete]').forEach(b => b.addEventListener('click', () => {
+    const n = Number(b.dataset.complete);
+    if (!done.delete(n)) done.add(n);
+    try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch { /* not persisted */ }
+    drawProgress();
+  }));
+
+  /* ---- Three-block model ---- */
+  $('guard').addEventListener('click', () => $('model').classList.toggle('guarded'));
+
+  /* ---- Calculators: unit conversion and display only. The maths is in Calc ---- */
+  const ok = x => typeof x === 'number' && Number.isFinite(x);
+  function fmt(x) {
+    if (!ok(x)) return DASH;
+    const a = Math.abs(x);
+    if (a !== 0 && (a >= 1e6 || a < 1e-3)) {
+      const [m, e] = x.toExponential(2).split('e');
+      return m + '×10' + String(Number(e)).replace(/./g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c] ?? '⁻');
+    }
+    return String(Number(x.toPrecision(4)));
+  }
+  /* put(id, SI value, unit size): null stays null, because null / unit would be 0 */
+  const put = (id, x, unit = 1) => { $(id).textContent = fmt(ok(x) ? x / unit : null); };
+
+  function figure(name, args, valid) {
+    const slot = $('fig-' + name), fig = slot.closest('figure');
+    const ready = typeof Figures !== 'undefined';
+    fig.hidden = !ready;
+    if (!ready) return;
+    fig.classList.toggle('stale', !valid);
+    if (valid) slot.innerHTML = Figures['fig' + name](args);
+  }
+
+  /* Reads every input of a calculator in SI units, reports the first problem, then runs update() */
+  function lab(prefix, update) {
+    const inputs = [...$('lab-' + prefix).querySelectorAll('input')], msg = $(prefix + '-msg');
+    const run = () => {
+      const v = {};
+      let problem = '';
+      for (const el of inputs) {
+        const x = el.value.trim() === '' ? NaN : Number(el.value) * Number(el.dataset.si);
+        const strict = el.dataset.rule === 'pos';
+        const good = Number.isFinite(x) && (strict ? x > 0 : x >= 0);
+        good ? el.removeAttribute('aria-invalid') : el.setAttribute('aria-invalid', 'true');
+        if (!good && !problem) problem = `${el.labels[0].textContent}: enter a number ${strict ? 'greater than zero' : 'of zero or more'}.`;
+        v[el.id.slice(prefix.length + 1)] = good ? x : NaN;
+      }
+      problem = update(v, !problem) || problem;
+      if (!problem && [...$('lab-' + prefix).querySelectorAll('output')].some(o => o.textContent === DASH)) problem = 'These inputs are outside the range the model can compute.';
+      if (problem && $('lab-' + prefix).querySelector('figure.stale')) problem += ' The figure still shows the last valid inputs.';
+      if (msg.textContent !== problem) msg.textContent = problem;
+    };
+    inputs.forEach(el => { el.setAttribute('aria-describedby', msg.id); el.addEventListener('input', run); });
+    run();
+  }
+
+  lab('sd', (v, valid) => {
+    const tc = Calc.rcChronaxie(v.tau);
+    put('sd-rc', Calc.rcThreshold(v.irh, v.tau, v.T), 1e-3);
+    put('sd-weiss', Calc.weissThreshold(v.irh, tc, v.T), 1e-3);
+    put('sd-tc', tc, 1e-3);
+    figure('2A', { TOverTau: v.T / v.tau }, valid);
+  });
+
+  lab('z', v => {
+    const z = Calc.bodyImpedance(v.rsc, v.csc, v.rint, v.f);
+    put('z-mag', z && z.mag, 1e3);
+    put('z-fc', Calc.cornerFrequency(v.rsc, v.csc));
+    put('z-i', z && Calc.peakCurrent(50, z.mag), 1e-3);
+  });
+
+  lab('cap', v => {
+    const vt = Calc.residual(v.v, v.r, v.c, v.t);
+    put('cap-e', Calc.capEnergy(v.c, v.v));
+    put('cap-i', Calc.peakCurrent(v.v, v.r), 1e-3);
+    put('cap-tau', Calc.tau(v.r, v.c));
+    put('cap-vt', vt);
+    put('cap-q', Calc.capCharge(v.c, v.v), 1e-3);
+    $('cap-bar').style.width = (ok(vt) && v.v > 0 ? vt / v.v * 100 : 0) + '%';
+    $('cap-from').textContent = fmt(v.v) + ' V';
+    $('cap-to').textContent = fmt(vt) + ' V';
+  });
+
+  lab('bl', (v, valid) => {
+    const ordered = !(v.vt >= v.v0);
+    const residual = Calc.residual(v.v0, v.r * (1 + v.tolr), v.c * (1 + v.tolc), v.t);
+    put('bl-max', Calc.bleederMax(v.c, v.v0, v.vt, v.t));
+    put('bl-maxtol', Calc.bleederMax(v.c, v.v0, v.vt, v.t, v.tolc, v.tolr));
+    put('bl-p', Calc.bleederPower(v.v0, v.r));
+    put('bl-res', residual);
+    $('bl-verdict').textContent = !valid || !ordered || !ok(residual) ? ''
+      : residual > v.vt ? `At worst-case tolerance the chosen R misses the design target by ${fmt(residual - v.vt)} V.`
+      : 'At worst-case tolerance the chosen R meets the design target.';
+    figure('3D', { C: v.c, V0: v.v0, R: v.r, t: v.t, Vtarget: v.vt, tolC: v.tolc, tolR: v.tolr }, valid && ordered);
+    return ordered ? '' : 'Design target voltage must be below the initial voltage.';
+  });
+
+  /* Slider position -100..100 maps to ratio 20^(position/100), so 0 is exactly 1 */
+  const slider = $('mem-ratio');
+  function drawMembrane() {
+    const ratio = 20 ** (slider.value / 100), tpk = Calc.membranePeakTime(ratio, 1);
+    const text = `τs/τm = ${ratio.toPrecision(3)} · peak at ${tpk.toPrecision(3)} τm · peak response ${Calc.membrane(tpk, ratio, 1).toPrecision(3)} of kRmI₀`;
+    $('mem-out').textContent = text;
+    slider.setAttribute('aria-valuetext', 'ratio ' + ratio.toPrecision(3));
+    figure('3B', { ratio }, true);
+  }
+  slider.addEventListener('input', drawMembrane);
+
+  drawMembrane();
+  drawProgress();
+  show(fromHash() || 1);
+})();
+</script>
+</body>
+</html>
