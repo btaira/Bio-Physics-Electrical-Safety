@@ -28,8 +28,11 @@ By the end of the module, participants will be able to:
 
 ## Instructor preparation
 
-- Obtain licensed copies of the editions actually governing the product and jurisdiction. The current IEC webstore listing is IEC 62368-1:2023 (Edition 4.0), now supplied as a [corrected version dated 2025-08](https://webstore.iec.ch/en/publication/69308). Do not copy limits from an earlier edition into a compliance decision, and do not use a 2023 copy bought before the correction without checking it: the [foreword in the corrected IEC preview via ANSI](https://webstore.ansi.org/preview-pages/IEC/preview_iec62368-1%7Bed4.0%7Db.pdf) says the correction updates Table 4, the steady-state ES1/ES2 limits.
-- Provide IEC 60479-1 and IEC 60479-2 figures under the institution’s license. IEC 60479-1 states that shock danger depends principally on magnitude and duration for a specified path, that body impedance is nonlinear and depends on path, voltage, duration, frequency, moisture, contact area, pressure, and temperature, and that its evidence includes animal and human data. [IEC 60479-1:2018 preview, Introduction and Scope](https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60479-1%7Bed1.0%7Den.pdf); [BSI summary](https://knowledge.bsigroup.com/products/effects-of-current-on-human-beings-and-livestock-general-aspects)
+**Teaching editions.** The examples use IEC 62368-1:2023 as published in May 2023, IEC TS 60479-1:2005+AMD1:2016 and IEC TS 60479-2:2007. Use licensed figures only within the institution’s permissions.
+
+**Edition gap.** The August 2025 correction updates Table 4. The revised entries were unavailable for comparison. Check the governing edition before using any limit for compliance. See the [IEC corrected listing](https://webstore.iec.ch/en/publication/69308) and the [corrected foreword, p. 20](https://webstore.ansi.org/preview-pages/IEC/preview_iec62368-1%7Bed4.0%7Db.pdf). The review covered selected provisions of IEC 60479-1:2018 and IEC 60479-2:2019. A full comparison with those editions remains open.
+
+- Use [IEC TS 60479-1, consolidated in 2016](https://webstore.iec.ch/en/publication/25402) for body impedance and AC/DC effects. Use [IEC TS 60479-2:2007](https://webstore.iec.ch/en/publication/2222) for frequency factors and single impulses. Keep these effects separate from product requirements.
 - Prepare a SPICE notebook with a parameterized source, contact impedance, body impedance, membrane filter, bleeder, protective-earth path, and trip switch.
 - Use simulation for all mains, stored-energy and fault scenarios. For a physical impedance demonstration, use only an isolated, current-limited, low-energy source with a passive phantom. Never connect any participant to the circuit.
 - Worked answers to every exercise, a model capstone, and marking notes are in the [instructor answer key](answer-key.md). It is readable by anyone who can open this repository, so change the values for graded use.
@@ -91,7 +94,7 @@ W_b=\int_0^T v_b(t)i_b(t)\thinspace dt,
 p(\mathbf r,t)=\mathbf J\cdot \mathbf E,
 $$
 
-but none is a universal scalar “dose.” Excitation is waveform- and timing-sensitive; heating depends on spatial current density and thermal transport; fibrillation depends on current path, duration, cardiac phase, and susceptibility. IEC 60479 therefore uses endpoint-specific time/current information rather than a single energy threshold. [IEC 60479-1:2018](https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60479-1%7Bed1.0%7Den.pdf)
+but none is a universal scalar “dose.” Excitation is waveform- and timing-sensitive. Heating depends on spatial current density and thermal transport. Fibrillation depends on current path, duration, cardiac phase, and susceptibility. IEC TS 60479-1:2005+AMD1:2016 §§3.2 and 5 distinguish the physiological endpoints.
 
 ### 1.2 IEC 62368-1 overlay
 
@@ -116,8 +119,15 @@ Do not equate “extra-low voltage,” “limited current,” or “low stored e
 **Apply the electrical rules separately from the effect descriptions.** IEC 62368-1:2023, §§5.2.1–5.2.2, distinguishes the following cases.
 
 - For the voltage/current route, either quantity can keep a source within the applicable boundary. Both must exceed the lower boundary to move beyond it. Check the prescribed quantities in each state. For ES1, normal and abnormal operation and a fault of an element that is not a safeguard must stay within ES1. A single fault of a basic or supplementary safeguard permits up to ES2 under §5.2.1.1. Apply any additional circuit-specific requirements of §5.3.
-- For steady state (persistence of at least 2 s), use §5.2.2.2 and the corrected Table 4. A charged capacitor has its own route under §5.2.2.3 and Table 5. Single and repetitive pulses have separate rules in §§5.2.2.4–5.2.2.5. The 2 s steady-state definition is separate from the connector test in §5.5.2.2.
+- For steady state (persistence of at least 2 s), use §5.2.2.2 and Table 4. A charged capacitor has its own route under §5.2.2.3 and Table 5. Single and repetitive pulses have separate rules in §§5.2.2.4–5.2.2.5. The 2 s steady-state definition is separate from the connector test in §5.5.2.2.
 - Evaluate access separately under §5.3 and Annex V. For example, §5.3.1 requires double or reinforced protection between an accessible ES1 or ES2 circuit and a mains-connected ES3 source. Under §5.3.2.2, the appropriate probe must not touch bare internal ES3 parts. Above 420 V peak, check the additional air-gap requirement. Use maximum working conditions, including tolerances.
+
+**Worked example • May 2023 Table 4, p. 86.** Assume a steady 72 V DC source with 46 kΩ of series resistance. For this simulation, use the 2 kΩ measuring resistor permitted for DC by Table 4, note c. What changes if the series resistance drops to 22 kΩ?
+
+- 72 V / (46 kΩ + 2 kΩ) = 1.5 mA. The open-circuit voltage exceeds 60 V, but the measured current stays below 2 mA. This state meets the original ES1 current criterion.
+- With 22 kΩ instead, 72 V / (22 kΩ + 2 kΩ) = 3 mA. Both ES1 limits are exceeded in this state. Repeat the assessment for every required operating and fault condition before assigning a source class.
+
+**Edition gap.** The August 2025 correction updates Table 4. The revised entries were unavailable for comparison. Check the governing edition before using any limit for compliance.
 
 ### 1.3 Hazard taxonomy
 
@@ -305,9 +315,9 @@ Use historically precise language:
 - The abstract of Dalziel and Lee reports lower-tail let-go values of approximately 9 mA for men and 6 mA for women at low (power) frequency: estimated levels for 99.5% release in the reported populations, not observed guarantees. These are population/statistical findings, not universal individual constants. [Dalziel and Lee, 1968, IEEE record](https://doi.org/10.1109/TIGA.1968.4180929); [abstract](https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/Research-Foundation/Reports/RFMarinaRiskReduction.pdf?rev=cae69fe5d5e44460bd2147e03a721615#page=117)
 - The foundational frequency paper is C. F. Dalziel, E. Ogden, and C. E. Abbott, “Effect of Frequency on Let-Go Currents,” *Transactions of the AIEE*, vol. 62, 1943, pp. 745–750 ([IEEE record](https://doi.org/10.1109/T-AIEE.1943.5058642)). A 1982 Pennsylvania State University report for the U.S. Bureau of Mines, archived by the CDC, lists this paper separately from Dalziel’s waveform, impulse, perception, and fibrillation papers. [Bureau of Mines report, Appendix I](https://stacks.cdc.gov/view/cdc/234772/cdc_234772_DS1.pdf)
 
-**Interpretive correction:** “less neuromuscular sensitivity at high frequency” does not mean “high frequency is safe.” At higher frequencies, contact impedance changes, current paths and source coupling differ, and thermal injury can dominate as stimulation efficiency falls. IEC 60479-2 specifically covers sinusoidal current above $100\thinspace\mathrm{Hz}$, extension methods up to $150\thinspace\mathrm{kHz}$, and impulses including capacitor discharges. [IEC 60479-2:2019 scope](https://webstore.iec.ch/en/publication/63392)
+**High-frequency exposure.** IEC TS 60479-2:2007 §§1 and 4 discuss conducted sinusoidal current above 100 Hz. Lower sensitivity to stimulation can coexist with a burn hazard. Contact impedance, source coupling and the current path affect the result. The [2019 scope](https://webstore.iec.ch/en/publication/63392) separately describes extension methods for pure sinusoids up to 150 kHz.
 
-**Frequency factors are endpoint-specific.** IEC TS 60479-2:2007 §3.1 uses the 50/60 Hz threshold for the same effect as the reference. For example, §§4.2.2 and 4.3.2 discuss let-go, whereas §4.3.3 identifies a gap for fibrillation in that edition. Do not use a let-go multiplier to extrapolate a cardiac threshold. IEC TS 60479-1:2005+A1:2016 §§3.2, 4, 5.5 and 6.2 distinguish the AC endpoints, nonlinear body impedance and DC response. In particular, the AC let-go threshold does not transfer directly to steady DC.
+**Frequency factors are endpoint-specific.** IEC TS 60479-2:2007 §3.1 uses the 50/60 Hz threshold for the same effect as the reference. For example, §§4.2.2 and 4.3.2 discuss let-go, whereas §4.3.3 identifies a gap for fibrillation in that edition. Do not use a let-go multiplier to extrapolate a cardiac threshold. IEC TS 60479-1:2005+AMD1:2016 §§3.2, 4, 5.5 and 6.2 distinguish the AC endpoints, nonlinear body impedance and DC response. In particular, the AC let-go threshold does not transfer directly to steady DC.
 
 ### 2.4 Skin and internal impedance
 
@@ -357,7 +367,7 @@ $$
 Z_b=Z_b(V,\omega,T,A,p,h,\text{path},\text{person}),
 $$
 
-where $A$ is contact area, $p$ pressure, and $h$ hydration. IEC 60479-1 explicitly identifies these dependencies and notes that the voltage–current relationship is nonlinear. [IEC 60479-1:2018](https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60479-1%7Bed1.0%7Den.pdf)
+where $A$ is contact area, $p$ pressure, and $h$ hydration. IEC TS 60479-1:2005+AMD1:2016 §4 describes how the impedance changes with contact conditions and touch voltage. A fixed RC fit applies only to the modeled conditions.
 
 ## Active exercise
 
@@ -597,7 +607,7 @@ At that instant 5% of the initial charge and 0.25% of the initial stored energy 
 | 470 µF through 1 kΩ | 470 ms | 1.41 s | No |
 | 470 µF through 10 kΩ (calculator default) | 4.7 s | 14.08 s | No |
 
-The [IEC 60479-2:2019 scope](https://webstore.iec.ch/en/publication/63392) covers specified conducted waveforms. Check waveform, path, timing and endpoint before applying any data. A bleeder discharging inside an enclosure does not itself establish human exposure. Do not extrapolate the short-impulse data to the long tails above.
+IEC TS 60479-2:2007 §1 covers single impulses of specified shapes lasting 0.1–10 ms. IEC 60479-2:2019 also addresses multiple successive impulses. Do not apply the single-pulse result to a pulse train. A bleeder discharging inside an enclosure does not itself establish human exposure. Do not extrapolate the short-impulse data to the long tails above.
 
 ### 3.5 Bleeder design with tolerance and fault analysis
 
@@ -967,7 +977,7 @@ A $1.0\thinspace\mu\mathrm F$ capacitor charged to $1.5\thinspace\mathrm{kV}$ is
 
 ## Standards and safety engineering
 
-13. IEC 62368-1:2023, *Audio/video, information and communication technology equipment — Part 1: Safety requirements*, Edition 4.0, corrected version 2025-08. [IEC record](https://webstore.iec.ch/en/publication/69308); [IEC preview via ANSI](https://webstore.ansi.org/preview-pages/IEC/preview_iec62368-1%7Bed4.0%7Db.pdf)
+13. IEC 62368-1:2023, *Audio/video, information and communication technology equipment — Part 1: Safety requirements*, Edition 4.0, May 2023 text for examples. Correction notice dated August 2025. [IEC record](https://webstore.iec.ch/en/publication/69308); [IEC preview via ANSI](https://webstore.ansi.org/preview-pages/IEC/preview_iec62368-1%7Bed4.0%7Db.pdf)
 14. IEC TR 62368-2, *Explanatory information related to IEC 62368-1*. Use the edition paired with the governing product standard; [IEC TR 62368-2:2025](https://webstore.iec.ch/en/publication/75042) (Edition 4.0) accompanies IEC 62368-1:2023.
 15. IEC 60479-1:2018, *Effects of current on human beings and livestock — Part 1: General aspects*. [IEC record](https://webstore.iec.ch/en/publication/62980); [IEC/VDE preview](https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60479-1%7Bed1.0%7Den.pdf)
 16. IEC 60479-2:2019, *Effects of current on human beings and livestock — Part 2: Special aspects*. Includes frequency extension and capacitor-discharge impulses. [IEC record](https://webstore.iec.ch/en/publication/63392)
@@ -999,10 +1009,10 @@ A $1.0\thinspace\mu\mathrm F$ capacitor charged to $1.5\thinspace\mathrm{kV}$ is
 
 | Document reviewed | Coverage and limits |
 |---|---|
-| IEC 62368-1:2023, Edition 4.0, May 2023 | §§5.2–5.3, Table 5, §§5.5.2.2 and 5.5.6, Table 29, §§5.6.6 and 5.7.1–5.7.5. The supplied copy does not identify the August 2025 correction. Confirm corrected Table 4 before any steady-state decision. |
+| IEC 62368-1:2023, Edition 4.0, May 2023 | §§5.2–5.3, Table 4 (DC row and note c), Table 5, §§5.5.2.2 and 5.5.6, Table 29, §§5.6.6 and 5.7.1–5.7.5. The supplied copy does not identify the August 2025 correction. Confirm corrected Table 4 before any steady-state decision. |
 | IEC TR 62368-2:2025, Edition 4.0 | Clean text accompanying the redline, commentary on §5.5.2.2, pp. 69–70. Explanatory guidance only. |
-| IEC TS 60479-1:2005 + AMD1:2016, Edition 4.1 | Consolidated final text, §§3.2, 4, 5.5 and 6.2. Historical support for the physiology discussion. The later 2018 standard is separately referenced below. |
-| IEC TS 60479-2:2007, Edition 3.0 | §§1, 3.1, 3.8–3.9, 4 and 11. Historical edition. The 2019 scope and §3.9 were checked separately. |
+| IEC TS 60479-1:2005 + AMD1:2016, Edition 4.1 | Consolidated final text, §§3.2, 4, 5.5 and 6.2. Teaching basis for body impedance and AC/DC effects. The later 2018 standard is separately referenced below. |
+| IEC TS 60479-2:2007, Edition 3.0 | §§1, 3.1, 3.8–3.9, 4 and 11. Teaching basis for frequency factors and single impulses. The 2019 scope and §3.9 were checked separately. |
 
 The bibliography below also includes earlier repository checks. Some historical article links could not be reopened. A catalogue or abstract check does not imply full-text review.
 
@@ -1010,7 +1020,7 @@ The bibliography below also includes earlier repository checks. Some historical 
 |---|---|---|
 | IEC 62368-1:2023, edition and corrected version | Verified | [IEC webstore](https://webstore.iec.ch/publication/69308): Edition 4.0, 2023-05-26, corrected version 2025-08 |
 | IEC 62368-1:2023, energy transfer and indicative class meanings | Verified | [IEC preview via ANSI](https://webstore.ansi.org/preview-pages/IEC/preview_iec62368-1%7Bed4.0%7Db.pdf), introduction. Consult the licensed scope for coverage and person-specific requirements. |
-| IEC 62368-1:2023, Table 4 correction | Verified | Same preview, foreword: the correction concerns Table 4. The changed values were not visible and are not given here |
+| IEC 62368-1:2023, Table 4 correction | Verified | Same preview, foreword: the correction concerns Table 4. Only the original DC example was evaluated. The corrected entries were unavailable |
 | IEC 60479-1:2018, dependence on magnitude and duration; impedance factors; animal and human evidence | Verified | [BSI summary](https://knowledge.bsigroup.com/products/effects-of-current-on-human-beings-and-livestock-general-aspects) of the same standard; edition and date from the [IEC webstore](https://webstore.iec.ch/en/publication/62980) |
 | IEC 60479-1:2018, nonlinear voltage–current relationship and impedance factors | Verified | [IEC preview via VDE](https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60479-1%7Bed1.0%7Den.pdf), Scope, p. 9 |
 | IEC 60479-2:2019 | Scope and §3.9 verified | [IEC record](https://webstore.iec.ch/en/publication/63392) and [IEC preview, printed p. 10](https://cdn.standards.iteh.ai/samples/102313/18ea5a5451cf4f3bad4023ded332d0be/IEC-60479-2-2019.pdf#page=12). The 5% definition agrees with the 2007 TS. |

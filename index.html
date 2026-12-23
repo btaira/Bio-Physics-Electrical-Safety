@@ -372,10 +372,16 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
       <div class="card class"><b>ES2</b><strong>Painful</strong><p>Painful, but not expected to cause injury.</p></div>
       <div class="card class"><b>ES3</b><strong>Can injure</strong><p>Requires protection appropriate to person and state.</p></div>
     </div>
-    <p class="fine">IEC 62368-1 gives these effects as an introduction to electrical energy source classes for AV and ICT equipment. Use the governing edition’s limits and measurement methods for the waveform and operating state. Determine access and safeguards separately for ordinary, instructed and skilled persons.</p>
+    <p class="fine">For AV and ICT equipment, assess the waveform and operating state first. Evaluate access and safeguards separately for ordinary, instructed and skilled persons.</p>
+    <div class="note warn"><b>Edition gap</b><p>The worked example uses the May 2023 text of IEC 62368-1. The August 2025 correction updates Table 4. The revised entries were unavailable for comparison. Check the governing edition before using any limit for compliance.</p></div>
+    <details><summary>Can a 72 V source meet an ES1 limit?</summary><div>
+      <p>Assume a steady 72 V DC source with 46 kΩ of series resistance. For this simulation, use the 2 kΩ measuring resistor permitted for DC by Table 4, note c.</p>
+      <p><b>46 kΩ</b> · 72 V / (46 kΩ + 2 kΩ) = 1.5 mA. The open-circuit voltage exceeds 60 V, but the measured current stays below 2 mA. This state meets the original ES1 current criterion.</p>
+      <p><b>22 kΩ</b> · With 22 kΩ instead, 72 V / (22 kΩ + 2 kΩ) = 3 mA. Both ES1 limits are exceeded in this state. Repeat the assessment for every required operating and fault condition before assigning a source class.</p>
+    </div></details>
     <details><summary>How faults affect ES1 classification</summary><div>
       <p>IEC 62368-1:2023 §5.2.1.1 distinguishes the failed element. An ES1 source stays within ES1 limits in normal and abnormal operation and after a single fault of an element that does not serve as a safeguard. A single fault of a basic or supplementary safeguard allows up to ES2 under that clause. Check further protection requirements in §5.3.</p>
-      <p>Use corrected Table 4 for steady state, Table 5 for a charged capacitor and §§5.2.2.4–5.2.2.5 for single or repetitive pulses. The August 2025 correction affects Table 4.</p>
+      <p>Use §5.2.2.2 and Table 4 for steady state (at least 2 s), §5.2.2.3 and Table 5 for a charged capacitor, and §§5.2.2.4–5.2.2.5 for single or repetitive pulses.</p>
     </div></details>
   </section>
 
@@ -446,7 +452,7 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
     <div class="card dalziel">
       <div class="faxis"><span>LOW f</span><i></i><mark>50–60 Hz<br>high sensitivity</mark><i></i><span>HIGH f</span></div>
       <p>Let-go current is the highest current at which a participant could still release a conductor under the test conditions. Dalziel’s experiments addressed <b>conducted contact current</b>, not general RF field exposure. Neuromuscular sensitivity is high around ordinary power frequencies (50–60 Hz); the let-go current generally rises at sufficiently higher frequencies. This does not make high frequency safe—thermal injury and changed coupling remain.</p>
-      <p>IEC TS 60479-2:2007 §§3.1 and 4 treat frequency effects separately for each endpoint. A let-go factor cannot predict fibrillation. The AC let-go threshold also does not transfer directly to steady DC (IEC TS 60479-1:2005+A1:2016 §6.2).</p>
+      <p>IEC TS 60479-2:2007 §§3.1 and 4 treat frequency effects separately for each endpoint. A let-go factor cannot predict fibrillation. The AC let-go threshold also does not transfer directly to steady DC (IEC TS 60479-1:2005+AMD1:2016 §6.2).</p>
     </div>
     <div class="note warn"><b>Do not conflate</b><p>Perception ≠ let-go ≠ respiratory interference ≠ fibrillation ≠ burn threshold.</p></div>
   </section>
@@ -455,6 +461,7 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
     <p class="tag">2.3 / IMPEDANCE LAB</p>
     <h3>Skin is a dispersive boundary layer.</h3>
     <p>The stratum corneum contributes a large parallel resistance-capacitance term. Internal tissue is comparatively conductive. Hydration, area, pressure, voltage, frequency, and individual state move the result.</p>
+    <p class="fine">IEC TS 60479-1:2005+AMD1:2016 §4 describes a nonlinear impedance. This lab holds the component values fixed as you vary frequency. It does not reproduce the population data in the later 2018 edition.</p>
     <svg class="circuit" viewBox="0 0 530 144" role="img" aria-label="Two identical skin contacts, each a resistor and capacitor in parallel. The internal resistance is in series between them.">
       <g stroke="#00695f" fill="none" stroke-linejoin="round" stroke-width="2.5">
         <path d="M10 76H48V47H79l6-9 10 18 10-18 10 18 6-9H152V76H205l10-11 20 22 20-22 20 22 20-22 20 22 10-11H378V47H409l6-9 10 18 10-18 10 18 6-9H482V76H520"/>
@@ -526,8 +533,9 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
       <p class="model-label wide" id="cap-explain" role="status"></p>
       <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>C</mi><msup><msub><mi>V</mi><mn>0</mn></msub><mrow><mtext> </mtext><mn>2</mn></mrow></msup><mo separator="true">,</mo><mspace width="1em"/><mi>i</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msub><mi>V</mi><mn>0</mn></msub><msub><mi>R</mi><mi mathvariant="normal">Σ</mi></msub></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><msub><mi>R</mi><mi mathvariant="normal">Σ</mi></msub><mi>C</mi></mrow></msup></mrow><annotation encoding="application/x-tex">E_0=\frac12C{V_0}^{\,2},\quad i(t)=\frac{V_0}{R_\Sigma}e^{-t/R_\Sigma C}</annotation></semantics></math></div>
     </div>
+    <p class="fine"><b>Single discharge only.</b> IEC TS 60479-2:2007 §1 covers single impulses of specified shapes lasting 0.1–10 ms. IEC 60479-2:2019 also addresses multiple successive impulses. Do not apply the single-pulse result to a pulse train.</p>
     <details><summary>Why shock duration is about three time constants</summary><div>
-      <p>After one time constant, an exponential current still has 36.8% of its initial value. IEC 60479-2:2019 §3.9 and IEC TS 60479-2:2007 §3.9 use the time to 5% of peak for a capacitor shock. This takes ln(20) × RC, about 3RC.</p>
+      <p>After one time constant, an exponential current still has 36.8% of its initial value. IEC TS 60479-2:2007 §§3.8–3.9 and 11.2 use the time to 5% of peak for a capacitor shock. This takes ln(20) × RC, about 3RC. IEC 60479-2:2019 §3.9 retains that definition.</p>
       <p>Try 1 µF and 3,000 Ω. The time constant is 3 ms and the current reaches 5% at 8.99 ms. A 470 µF capacitor through 1,000 Ω takes 1.41 s to reach 5%, well outside the short-impulse range. A discharge through a bleeder alone does not expose a person.</p>
     </div></details>
   </section>
@@ -689,14 +697,17 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
 
 <section class="references" aria-labelledby="refs">
   <h2 class="tag" id="refs">CORE SOURCES</h2>
+  <p class="fine">The examples use IEC 62368-1:2023 as published in May 2023, IEC TS 60479-1:2005+AMD1:2016 and IEC TS 60479-2:2007. The review covered selected provisions of IEC 60479-1:2018 and IEC 60479-2:2019. A full comparison with those editions remains open.</p>
   <ul>
     <li><a href="curriculum/The_Bio-Physics_of_Electrical_Safety.md">Full curriculum (Markdown)</a></li>
-    <li><a href="https://webstore.iec.ch/en/publication/69308" target="_blank" rel="noopener">IEC 62368-1:2023</a></li>
+    <li><a href="https://webstore.iec.ch/en/publication/69308" target="_blank" rel="noopener">IEC 62368-1:2023 (corrected listing)</a></li>
+    <li><a href="https://webstore.iec.ch/en/publication/25402" target="_blank" rel="noopener">IEC TS 60479-1 (2016 consolidated)</a></li>
+    <li><a href="https://webstore.iec.ch/en/publication/2222" target="_blank" rel="noopener">IEC TS 60479-2:2007</a></li>
     <li><a href="https://webstore.iec.ch/en/publication/59769" target="_blank" rel="noopener">IEC 61010-1 with Amendment 1</a></li>
-    <li><a href="https://webstore.iec.ch/en/publication/62980" target="_blank" rel="noopener">IEC 60479-1:2018</a></li>
+    <li><a href="https://webstore.iec.ch/en/publication/62980" target="_blank" rel="noopener">IEC 60479-1:2018 (later edition)</a></li>
     <li><a href="https://webstore.iec.ch/en/publication/75915" target="_blank" rel="noopener">IEC 61010-2-030:2023</a></li>
-    <li><a href="https://webstore.iec.ch/en/publication/63392" target="_blank" rel="noopener">IEC 60479-2:2019</a></li>
-    <li><a href="https://webstore.iec.ch/en/publication/2222" target="_blank" rel="noopener">IEC TS 60479-2:2007 (historical)</a></li>
+    <li><a href="https://webstore.iec.ch/en/publication/63392" target="_blank" rel="noopener">IEC 60479-2:2019 (later edition)</a></li>
+
     <li><a href="https://webstore.iec.ch/en/publication/75042" target="_blank" rel="noopener">IEC TR 62368-2:2025</a></li>
     <li><a href="https://pubmed.ncbi.nlm.nih.gov/20702740/" target="_blank" rel="noopener">Boinagrov et al., 2010</a></li>
     <li><a href="https://stacks.cdc.gov/view/cdc/234772/cdc_234772_DS1.pdf" target="_blank" rel="noopener">Penn State report for the US Bureau of Mines, 1982 (cites Dalziel)</a></li>
@@ -1463,7 +1474,7 @@ const Figures = (() => {
     $('cap-explain').textContent = v.v === 0 ? 'Zero initial voltage gives no discharge pulse.'
       : !active ? '' : 'Ideal RC decay. The time to 5% is ' +
         (t5 >= 0.0001 && t5 <= 0.01 ? 'within' : 'outside') +
-        ' the 0.1–10 ms duration range for IEC 60479-2 impulses. Duration alone cannot establish injury risk.';
+        ' the 0.1–10 ms duration range for single impulses in IEC TS 60479-2:2007. Duration alone cannot establish injury risk.';
     put('cap-vt', vt);
     put('cap-q', Calc.capCharge(v.c, v.v), 1e-3);
     $('cap-bar').style.width = (ok(vt) && v.v > 0 ? vt / v.v * 100 : 0) + '%';

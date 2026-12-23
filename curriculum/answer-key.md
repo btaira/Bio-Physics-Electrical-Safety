@@ -4,7 +4,8 @@
 
 **How to read these answers**
 
-- Every classification is **provisional**. It is a statement of what to test, not a result. Take all limits, measurement networks, and test conditions from the licensed table in the governing edition.
+- **Teaching editions.** The examples use IEC 62368-1:2023 as published in May 2023, IEC TS 60479-1:2005+AMD1:2016 and IEC TS 60479-2:2007. The review covered selected provisions of IEC 60479-1:2018 and IEC 60479-2:2019. A full comparison with those editions remains open.
+- **Edition gap.** The August 2025 correction updates Table 4. The revised entries were unavailable for comparison. Check the governing edition before using any limit for compliance. Treat all classifications as provisional.
 - The internal 60 V in 2 s target, 5 mA example and model impedances are teaching inputs. A connector can have a separate requirement with the same numbers under specific conditions. See Session 3, answer 5.
 - Numbers are computed from the module’s equations and rounded for display. Accept answers within about 1%.
 - Items marked **Added** are not in the curriculum text. They were written for this key.
@@ -12,6 +13,15 @@
 ---
 
 # Session 1
+
+## Steady DC check • May 2023 Table 4
+
+Assume a steady 72 V DC source with 46 kΩ of series resistance. For this simulation, use the 2 kΩ measuring resistor permitted for DC by Table 4, note c.
+
+1. 72 V / (46 kΩ + 2 kΩ) = 1.5 mA. The open-circuit voltage exceeds 60 V, but the measured current stays below 2 mA. This state meets the original ES1 current criterion.
+2. With 22 kΩ instead, 72 V / (22 kΩ + 2 kΩ) = 3 mA. Both ES1 limits are exceeded in this state. Repeat the assessment for every required operating and fault condition before assigning a source class.
+
+Award credit for distinguishing the open-circuit voltage from the current through the measuring load. The resistor represents a measurement option in Table 4, note c. It is not a universal body resistance. See §§5.2.1, 5.2.2.2 and 5.7. The August 2025 correction updates Table 4. The revised entries were unavailable for comparison. Check the governing edition before using any limit for compliance.
 
 ## Active exercise: seven-tuple inventory
 
@@ -350,6 +360,8 @@ One point for each distinct, explained reason, up to three:
 - Let-go, perception, and energy figures belong to other endpoints and cannot be substituted.
 
 **Duration check.** IEC TS 60479-2:2007 §3.9 and IEC 60479-2:2019 §3.9 use the time for current to fall to 5% of peak. For this exponential, $t_i=\tau_s\ln(20)=8.99\ \mathrm{ms}$, approximately $3\tau_s$. At that time the current is 25 mA. The duration is within 0.1–10 ms, but that fact alone establishes neither a cardiac probability nor a product safety classification.
+
+IEC TS 60479-2:2007 §1 covers single impulses of specified shapes lasting 0.1–10 ms. IEC 60479-2:2019 also addresses multiple successive impulses. Do not apply the single-pulse result to a pulse train.
 
 ## Question 4 (4 points)
 

@@ -273,6 +273,19 @@ test('links: correct IEC record, rel on new tabs, local targets exist', () => {
   for (const h of attr('href')) if (!/^(#|https:|data:)/.test(h)) assert.ok(existsSync(file(h)), h);
   assert.ok(!html.includes('answer-key'));
 });
+test('the historical DC example and edition warning stay together in all teaching materials', () => {
+  for (const source of [markup, ...['The_Bio-Physics_of_Electrical_Safety.md', 'answer-key.md']
+    .map(name => readFileSync(file('curriculum/' + name), 'utf8'))]) {
+    assert.match(source, /May 2023/);
+    assert.match(source, /August 2025 correction updates Table 4/);
+    for (const resistance of [46, 22]) {
+      const current = 72 / (resistance + 2);
+      assert.ok(source.includes(`72 V / (${resistance} kΩ + 2 kΩ) = ${current} mA`));
+    }
+    assert.match(source, /IEC TS 60479-2:2007 §1 covers single impulses/);
+    assert.match(source, /2019 also addresses multiple successive impulses/);
+  }
+});
 test('equations keep their TeX source', () => {
   const maths = markup.match(/<math\b/g).length;
   assert.equal(markup.match(/<annotation encoding="application\/x-tex">/g).length, maths);
