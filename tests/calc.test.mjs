@@ -196,7 +196,7 @@ test('every function returns null for bad values in any position', () => {
     rcThreshold: [1, 1, 1], rcChronaxie: [1], weissThreshold: [1, 1, 1], capEnergy: [1, 1], capCharge: [1, 1],
     peakCurrent: [1, 1], tau: [1, 1], residual: [1, 1, 1, 1], bodyEnergy: [1, 1, 1, 2], bleederMax: [1, 2, 1, 1, 0.1, 0.1],
     bleederPower: [1, 1], membrane: [1, 1, 2], membranePeakTime: [1, 2], bodyImpedance: [1, 1, 1, 1],
-    cornerFrequency: [1, 1], limitingResistor: [1, 1, { re: 1, im: 0 }],
+    cornerFrequency: [1, 1], faultSplit: [24, 4, 0.2, 1000], limitingResistor: [1, 1, { re: 1, im: 0 }],
   };
   assert.deepEqual(Object.keys(valid).sort(), [...Object.keys(Calc)].sort());
   for (const [name, args] of Object.entries(valid)) {
@@ -244,7 +244,13 @@ const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
 const attr = name => [...markup.matchAll(new RegExp(`\\s${name}="([^"]*)"`, 'g'))].map(m => m[1]);
 test('page loads nothing external', () => {
   assert.deepEqual(attr('src'), []);
-  assert.doesNotMatch(html, /<script[^>]*\ssrc=|@import|url\(|<(?:iframe|img|object|embed)\b/i);
+  const embedded = /url\("data:image\/jpeg;base64,([A-Za-z0-9+/=]+)"\)/g;
+  const photos = [...html.matchAll(embedded)];
+  assert.equal(photos.length, 1);
+  const jpeg = Buffer.from(photos[0][1], 'base64');
+  assert.equal(jpeg.readUInt16BE(0), 0xffd8);
+  assert.equal(jpeg.readUInt16BE(jpeg.length - 2), 0xffd9);
+  assert.doesNotMatch(html.replace(embedded, ''), /<script[^>]*\ssrc=|@import|url\(|<(?:iframe|img|object|embed)\b/i);
   for (const [tag] of markup.matchAll(/<link\b[^>]*>/g)) assert.match(tag, /href="data:/);
 });
 test('ids are unique and every reference resolves', () => {
@@ -262,7 +268,7 @@ test('every input has a label', () => {
 });
 test('links: correct IEC record, rel on new tabs, local targets exist', () => {
   assert.ok(html.includes('https://webstore.iec.ch/en/publication/69308'));
-  assert.ok(!html.includes('63372'));
+  assert.ok(!markup.includes('63372'));
   for (const [tag] of markup.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) assert.match(tag, /rel="noopener"/);
   for (const h of attr('href')) if (!/^(#|https:|data:)/.test(h)) assert.ok(existsSync(file(h)), h);
   assert.ok(!html.includes('answer-key'));
@@ -328,4 +334,49 @@ test('calculators: verdict and bad input', () => {
     assert.equal(out('cap-i'), '—');
     assert.match(out('cap-msg'), /greater than zero/);
   }
+});
+
+test('protective path and body share voltage, not the total current', () => {
+  const closed = Calc.faultSplit(24, 4, .2, 1000);
+  const open = Calc.faultSplit(24, 4, .2, 1000, true);
+  for (const s of [closed, open]) {
+    close(s.total, s.bond + s.body, 1e-12);
+    close(s.touch, s.body * 1000, 1e-12);
+    close(24, s.total * 4 + s.touch, 1e-12);
+  }
+  close(closed.touch, closed.bond * .2, 1e-12);
+  assert.equal(open.bond, 0);
+  assert.ok(open.body > closed.body && open.total < closed.total);
+  assert.equal(runApp()('bond-touch'), '1.143');
+  // Equal return paths expose the factor-of-two error in using total current.
+  assert.equal(Calc.faultSplit(12, 1, 2, 2).touch, 6);
+});
+
+test('bleeder power uses low R and the open fault uses one surviving 2R branch', () => {
+  const out = runApp({ 'bl-r': 1700 });
+  assert.equal(out('bl-hot'), '99.07');
+  assert.equal(out('bl-res'), '54.86');
+  assert.equal(out('bl-open'), '148.1');
+  assert.match(out('bl-verdict'), /One open branch misses/);
+  const redundant = runApp({ 'bl-r': 845 });
+  assert.equal(redundant('bl-open'), '54.22');
+  assert.match(redundant('bl-verdict'), /even with one branch open/);
+  const invalid = runApp({ 'bl-tolr': 100 });
+  assert.match(invalid('bl-msg'), /below 100%/);
+  assert.equal(invalid('bl-verdict'), '');
+  assert.equal(invalid('bl-hot'), '—');
+});
+
+test('switched 680 Ω survivor and summative discharge example', () => {
+  close(Calc.residual(400, 714, 564e-6, 2), 2.7869252572, 1e-9);
+  close(Calc.bleederPower(400, 646), 247.6780186, 1e-8);
+  close(Calc.bodyEnergy(1e-6, 1500, 1000, 3000), .375, 1e-12);
+  const pk = Calc.membranePeakTime(.003, .001);
+  close(pk, .0015 * Math.log(3), 1e-12);
+  close(.5 * Calc.membrane(pk, .003, .001), .5 / Math.sqrt(3), 1e-12);
+});
+
+test('series resistor rejects invalid complex impedances', () => {
+  for (const z of [{}, { re: -1, im: 0 }, { re: 1, im: NaN }])
+    assert.equal(Calc.limitingResistor(12, .005, z), null);
 });

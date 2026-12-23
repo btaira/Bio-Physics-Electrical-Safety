@@ -6,7 +6,7 @@
 
 Electrical injury is not determined by voltage alone. It is a coupled source–path–body problem in which source impedance, waveform, contact state, current path, exposure time, excitation dynamics, and safeguard reliability determine whether energy reaches susceptible tissue. This module connects the hazard-based safety engineering logic of IEC 62368-1 with classical electrophysiology, human shock data, and transient-circuit physics.
 
-IEC 62368-1 is used here as the organizing product-safety framework, not as a substitute for the complete standard or a certification analysis. The 2023 edition states that the standard classifies energy sources and prescribes safeguards, and models pain or injury as energy transfer from a source to a body part. It defines Class 1 as not painful (though potentially detectable), Class 2 as painful but not injurious, and Class 3 as capable of injury. It also distinguishes ordinary, instructed, and skilled persons. [IEC 62368-1:2023](https://webstore.iec.ch/en/publication/69308); class and person descriptions are in the [official preview, Introduction §§0.1–0.3](https://webstore.iec.ch/en/iec_catalog/product/preview/?id=L3B1Yi9wZGYvcHJldmlldy9pbmZvX2llYzYyMzY4LTF7ZWQ0LjB9Yi5wZGY%3D).
+IEC 62368-1 is used here as the organizing product-safety framework, not as a substitute for the complete standard or a certification analysis. The 2023 edition states that the standard classifies energy sources and prescribes safeguards, and models pain or injury as energy transfer from a source to a body part. It defines Class 1 as not painful (though potentially detectable), Class 2 as painful but not injurious, and Class 3 as capable of injury. It also distinguishes ordinary, instructed, and skilled persons. [IEC 62368-1:2023](https://webstore.iec.ch/en/publication/69308). See the [IEC introduction and class summary, preview via ANSI](https://webstore.ansi.org/preview-pages/IEC/preview_iec62368-1%7Bed4.0%7Db.pdf).
 
 > **Laboratory safety boundary.** No exercise in this module requires or permits intentional passage of current through a person. All demonstrations use circuit simulators, isolated instrument inputs, commercial physiological simulators, or passive tissue phantoms. Historical volunteer experiments are analyzed as data, not replicated.
 
@@ -28,10 +28,10 @@ By the end of the module, participants will be able to:
 
 ## Instructor preparation
 
-- Obtain licensed copies of the editions actually governing the product and jurisdiction. The current IEC webstore listing is IEC 62368-1:2023 (Edition 4.0), now supplied as a [corrected version dated 2025-08](https://webstore.iec.ch/en/publication/69308). Do not copy limits from an earlier edition into a compliance decision, and do not use a 2023 copy bought before the correction without checking it: the [corrected version’s foreword](https://webstore.iec.ch/en/iec_catalog/product/preview/?id=L3B1Yi9wZGYvcHJldmlldy9pbmZvX2llYzYyMzY4LTF7ZWQ0LjB9Yi5wZGY%3D) says the correction updates Table 4, the steady-state ES1/ES2 limits.
+- Obtain licensed copies of the editions actually governing the product and jurisdiction. The current IEC webstore listing is IEC 62368-1:2023 (Edition 4.0), now supplied as a [corrected version dated 2025-08](https://webstore.iec.ch/en/publication/69308). Do not copy limits from an earlier edition into a compliance decision, and do not use a 2023 copy bought before the correction without checking it: the [foreword in the corrected IEC preview via ANSI](https://webstore.ansi.org/preview-pages/IEC/preview_iec62368-1%7Bed4.0%7Db.pdf) says the correction updates Table 4, the steady-state ES1/ES2 limits.
 - Provide IEC 60479-1 and IEC 60479-2 figures under the institution’s license. IEC 60479-1 states that shock danger depends principally on magnitude and duration for a specified path, that body impedance is nonlinear and depends on path, voltage, duration, frequency, moisture, contact area, pressure, and temperature, and that its evidence includes animal and human data. [IEC 60479-1:2018 preview, Introduction and Scope](https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60479-1%7Bed1.0%7Den.pdf); [BSI summary](https://knowledge.bsigroup.com/products/effects-of-current-on-human-beings-and-livestock-general-aspects)
 - Prepare a SPICE notebook with a parameterized source, contact impedance, body impedance, membrane filter, bleeder, protective-earth path, and trip switch.
-- Use a 1–10 V isolated source and a saline/gel phantom for any physical impedance demonstration. Never connect a participant to a waveform generator, power supply, LCR meter, or oscilloscope ground.
+- Use simulation for all mains, stored-energy and fault scenarios. For a physical impedance demonstration, use only an isolated, current-limited, low-energy source with a passive phantom. Never connect any participant to the circuit.
 - Worked answers to every exercise, a model capstone, and marking notes are in the [instructor answer key](answer-key.md). It is readable by anyone who can open this repository, so change the values for graded use.
 
 ---
@@ -72,12 +72,14 @@ For electric shock, a minimal mathematical representation is
 $$
 V_s(t),\thickspace  Z_s(\omega,V,t)
 \quad\longrightarrow\quad
-Z_c(\omega,V,t)+Z_b(\omega,V,t)
+Z_b(\omega,V,t)
 \quad\longrightarrow\quad
 i_b(t),\thickspace J(\mathbf r,t),\thickspace E(\mathbf r,t).
 $$
 
-The source is not merely a nominal voltage. It is a Thevenin or Norton source with available current, stored energy, waveform, repetition, and fault persistence. The transfer mechanism includes accessibility, two simultaneous contact points, conductive paths, protective-earth topology, arcing, moisture, contact pressure, and contact duration. The biological target must be named: cutaneous receptors, flexor muscles, respiratory muscles, myocardium, neural tissue, or local tissue exposed to Joule heating.
+Here $Z_b$ includes both contacts and the internal path throughout the impedance model. Add external series impedances only once. The frequency-domain notation describes a linearized operating point. For breakdown, time-varying contact or arcing, solve the transient circuit with the appropriate device models.
+
+The source is not merely a nominal voltage. A linear source can be represented by a Thévenin or Norton equivalent with available current, stored energy, waveform, repetition, and fault persistence. The transfer mechanism includes accessibility, two simultaneous contact points, conductive paths, protective-earth topology, arcing, moisture, contact pressure, and contact duration. The biological target must be named: cutaneous receptors, flexor muscles, respiratory muscles, myocardium, neural tissue, or local tissue exposed to Joule heating.
 
 Useful injury descriptors include
 
@@ -99,13 +101,13 @@ $$
 \boxed{S}\thickspace\longrightarrow\thickspace\boxed{G}\thickspace\longrightarrow\thickspace\boxed{B},
 $$
 
-where $G$ reduces the likelihood that painful or injurious energy reaches the body. Class 1, 2, and 3 describe the source’s possible effects, while required safeguards depend on the person class and on normal, abnormal, and single-fault conditions. The standard’s scope is AV/ICT equipment rated not more than $600\thinspace\mathrm{V}$; the logic is broadly instructive, but its numerical requirements are not automatically transferable to medical, industrial-control, power-conversion, or installation standards. [IEC 62368-1:2023 preview, Scope](https://webstore.iec.ch/en/iec_catalog/product/preview/?id=L3B1Yi9wZGYvcHJldmlldy9pbmZvX2llYzYyMzY4LTF7ZWQ0LjB9Yi5wZGY%3D)
+where $G$ reduces the likelihood that painful or injurious energy reaches the body. Class 1, 2, and 3 describe the source’s possible effects, while required safeguards depend on the person class and on normal, abnormal, and single-fault conditions. The standard covers AV/ICT equipment and business and office machines rated not more than $600\thinspace\mathrm{V}$; the logic is broadly instructive, but its numerical requirements are not automatically transferable to medical, industrial-control, power-conversion, or installation standards. [IEC scope summary](https://www.iec.ch/blog/iec-masterclass-safety-audiovideo-and-ict-equipment)
 
 Use the following teaching interpretation, then return to the licensed normative tables:
 
 | Source class | Physiological meaning in the IEC introduction | Design question |
 |---|---|---|
-| Class 1 / ES1 | Detectable but not painful | Is it still ES1 in abnormal and specified single-fault states? |
+| Class 1 / ES1 | Potentially detectable, not painful | Is it still ES1 in abnormal and specified single-fault states? |
 | Class 2 / ES2 | Painful but not injurious | Who can access it, and what safeguard or instruction is allowed for that person? |
 | Class 3 / ES3 | Capable of injury | What independent or reinforced protection prevents transfer? |
 
@@ -120,7 +122,7 @@ Ask students to separate endpoints before calculating:
 - **Let-go failure:** tetanic flexor contraction prevents voluntary release; it is an escape endpoint, not a lethality threshold.
 - **Respiratory interference:** sustained contraction or neural effects impair breathing.
 - **Ventricular fibrillation:** disorganized cardiac activation; probability rises with relevant current, time, and thoracic path.
-- **Thermal injury:** local $J^2/\sigma$ heating, contact burns, arcs, or deep tissue damage.
+- **Thermal injury:** local $J^2/\sigma$ heating in isotropic ohmic tissue (conduction current density), contact burns, arcs, or deep tissue damage.
 - **Secondary injury:** fall, collision, ignition, or loss of control.
 
 The endpoint distinction is essential: the same waveform may be below a fibrillation boundary yet produce a violent startle, or may deliver locally destructive current density without large whole-body energy.
@@ -155,13 +157,13 @@ The scoring rule awards no credit for “high voltage” without a transfer path
 
 ### Figure 1A — Three-block model with IEC safeguard locations
 
-*Status: specification only, not yet drawn.*
+*Status: the web course has an interactive source–path–body diagram with a switchable safeguard. The expanded two-row plate below remains a proposal.*
 
 - **Layout:** two horizontal rows, identical source and body blocks aligned vertically.
 - **Top row:** red block “Energy source ($S$: $V_s(t)$, $Z_s$, $E_{stored}$)” → amber block “Transfer ($T$: contact, path, duration)” → anatomical outline with highlighted hand–thorax path.
 - **Bottom row:** same source → blue block “Safeguard ($G$)” → unhighlighted body.
 - **Overlay callouts:** (1) source attenuation/current limiting, (2) diversion to protective earth, (3) automatic disconnection, (4) insulation/enclosure envelope. Draw dotted leader lines at their physical insertion points.
-- **IEC inset:** a three-row strip: Class 1 “detectable/not painful,” Class 2 “painful/not injurious,” Class 3 “injury.” Include the note “Summary of informative introduction; use normative tables for classification.”
+- **IEC inset:** a three-row strip: Class 1 “potentially detectable/not painful,” Class 2 “painful/not injurious,” Class 3 “injury.” Include the note “Summary of informative introduction; use normative tables for classification.”
 - **Do not depict:** a single voltage threshold or a claim that one safeguard is sufficient in every fault state.
 
 ### Figure 1B — Energy-state fault tree
@@ -174,7 +176,7 @@ The scoring rule awards no credit for “high voltage” without a transfer path
 
 ## Five-minute retrieval check
 
-1. Why is $E_0=\tfrac12CV^2$ necessary but insufficient for shock classification?
+1. Why is $E_0=\tfrac12CV^2$ useful but insufficient for classifying a charged capacitor?
 2. Name the three blocks for a wet-hand contact with a damaged mains cord.
 3. Distinguish a source class from a safeguard performance claim.
 
@@ -283,7 +285,7 @@ The matched hyperbola therefore predicts a short-pulse threshold charge about 31
 
 > **Naming note.** This module labels the curves by form: *exponential RC* and *hyperbolic (Weiss)*. Attribution in the literature is mixed. [Rattay et al., 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3401985/) credit the exponential to Lapicque (1907) and the hyperbola to Weiss (1901); other authors credit Blair with the exponential and call the hyperbola Lapicque’s or Weiss–Lapicque. Check the equation, not the name, before comparing sources.
 
-That distinction is an excellent graduate-level modeling lesson: a fitted strength–duration curve is a boundary model, not a complete ion-channel mechanism. Modern analytical work likewise shows that classical Lapicque/Weiss predictions can diverge from detailed extracellular-stimulation models at short durations. [Boinagrov et al., *Journal of Neurophysiology*, 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2957463/)
+That distinction is an excellent graduate-level modeling lesson: a fitted strength–duration curve is a boundary model, not a complete ion-channel mechanism. Modern analytical work likewise shows that classical Lapicque/Weiss predictions can diverge from detailed extracellular-stimulation models at short durations. [Boinagrov et al., *Journal of Neurophysiology*, 2010](https://pubmed.ncbi.nlm.nih.gov/20702740/)
 
 ### 2.3 Dalziel’s human data and frequency sensitivity
 
@@ -292,7 +294,7 @@ Use historically precise language:
 - Dalziel’s early program investigated **conducted contact current**, not general exposure to a radiated high-frequency electromagnetic field.
 - “Let-go current” is the maximum current at which a subject can still release an energized conductor under the experimental protocol. It is not a no-effect limit and not a fibrillation threshold.
 - Dalziel and colleagues found greatest neuromuscular sensitivity in the ordinary power-frequency region; the current required for perception or let-go generally increases as frequency rises sufficiently above that region. Dalziel and Lagen’s own 1941 account, covering direct current to 10,000 cycles per second, concludes that subjects were most sensitive at the usual power frequencies. [Dalziel and Lagen, “Muscular Paralysis Caused by Electric Currents,” *Electronics*, vol. 14, no. 3, March 1941, pp. 22–23, scan](https://worldradiohistory.com/Archive-Electronics/40s/Electronics-1941-03.pdf)
-- Dalziel and Lee later reported lower-tail let-go values of approximately 9 mA for men and 6 mA for women at low (power) frequency: the highest currents that 99.5% of each group could release under the reported protocol. These are population/statistical findings, not universal individual constants. [Dalziel and Lee, 1968, IEEE record](https://doi.org/10.1109/TIGA.1968.4180929); [abstract](https://scilit.com/publications/7c7c74975b8126f8de9a3dd05f9a52d8)
+- The abstract of Dalziel and Lee reports lower-tail let-go values of approximately 9 mA for men and 6 mA for women at low (power) frequency: estimated levels for 99.5% release in the reported populations, not observed guarantees. These are population/statistical findings, not universal individual constants. [Dalziel and Lee, 1968, IEEE record](https://doi.org/10.1109/TIGA.1968.4180929); [abstract](https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/Research-Foundation/Reports/RFMarinaRiskReduction.pdf?rev=cae69fe5d5e44460bd2147e03a721615#page=117)
 - The foundational frequency paper is C. F. Dalziel, E. Ogden, and C. E. Abbott, “Effect of Frequency on Let-Go Currents,” *Transactions of the AIEE*, vol. 62, 1943, pp. 745–750 ([IEEE record](https://doi.org/10.1109/T-AIEE.1943.5058642)). A 1982 Pennsylvania State University report for the U.S. Bureau of Mines, archived by the CDC, lists this paper separately from Dalziel’s waveform, impulse, perception, and fibrillation papers. [Bureau of Mines report, Appendix I](https://stacks.cdc.gov/view/cdc/234772/cdc_234772_DS1.pdf)
 
 **Interpretive correction:** “less neuromuscular sensitivity at high frequency” does not mean “high frequency is safe.” At higher frequencies, contact impedance changes, current paths and source coupling differ, and thermal injury can dominate as stimulation efficiency falls. IEC 60479-2 specifically covers sinusoidal current above $100\thinspace\mathrm{Hz}$, extension methods up to $150\thinspace\mathrm{kHz}$, and impulses including capacitor discharges. [IEC 60479-2:2019 scope](https://webstore.iec.ch/en/publication/63392)
@@ -326,7 +328,7 @@ $$
 
 Thus increasing frequency bypasses part of the high DC skin resistance through capacitance, even while membrane excitation becomes less efficient at sufficiently high frequency. The two effects act in opposite directions and must not be collapsed into a slogan.
 
-The stratum corneum dominates much of skin impedance ([Bora and Dasgupta, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC8687402/); [Abe and Nishizawa, 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8604566/)). Common models use a series resistance with a parallel skin $RC$, while constant-phase elements often fit distributed biological impedance better than a single ideal capacitor. [Bora and Dasgupta, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC8687402/)
+The stratum corneum dominates much of skin impedance ([Bora and Dasgupta, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC8687402/); [Abe and Nishizawa, 2021](https://pubmed.ncbi.nlm.nih.gov/34849444/)). Common models use a series resistance with a parallel skin $RC$, while constant-phase elements often fit distributed biological impedance better than a single ideal capacitor. [Bora and Dasgupta, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC8687402/)
 
 For a constant-phase element,
 
@@ -349,7 +351,7 @@ where $A$ is contact area, $p$ pressure, and $h$ hydration. IEC 60479-1 explicit
 
 ## Active exercise
 
-Given $R_{sc}=100\thinspace\mathrm{k\Omega}$, $C_{sc}=20\thinspace\mathrm{nF}$, $R_{int}=1\thinspace\mathrm{k\Omega}$, and two identical contacts:
+Given $R_{sc}=100\thinspace\mathrm{k\Omega}$, $C_{sc}=20\thinspace\mathrm{nF}$, $R_{int}=1\thinspace\mathrm{k\Omega}$, and two identical contacts with $R_e=0$ at each contact, as in the web lab:
 
 1. Calculate $f_c$.
 2. Calculate $\lvert Z_b\rvert$ at $50\thinspace\mathrm{Hz}$, $1\thinspace\mathrm{kHz}$, and $10\thinspace\mathrm{kHz}$.
@@ -385,7 +387,7 @@ The numbers are deliberately pedagogical, not normative body-impedance values.
 
 ### Figure 2C — Skin versus internal-tissue impedance
 
-*Status: specification only, not yet drawn.*
+*Status: the web calculator includes the two-contact schematic with zero electrode series resistance. The comparative plots and extended model below remain proposed.*
 
 - **Left schematic:** contact 1 $R_e+(R_{sc}\parallel C_{sc})$, series $R_{int}$, contact 2 $R_e+(R_{sc}\parallel C_{sc})$.
 - **Right schematic:** a ladder or Cole/CPE model, labeled “better fit, greater identification burden.”
@@ -439,7 +441,7 @@ $$
 
 ### 3.2 Simple discharge
 
-For capacitor $C$ initially at $V_0$, discharging through total series resistance
+For capacitor $C$ initially at $V_0$, discharging through total series resistance (here $R_c$ counts both contacts and $R_b$ is the remaining body resistance, excluding those contacts)
 
 $$
 R_\Sigma=R_s+R_c+R_b,
@@ -478,13 +480,13 @@ W_k=\int_0^\infty i^2(t)R_k\thinspace dt
 =\frac{R_k}{R_\Sigma}\frac12CV_0^2.
 $$
 
-Hence the idealized body share is
+Hence the energy in the internal body resistance alone is
 
 $$
 W_b=\frac{R_b}{R_\Sigma}\frac12CV_0^2.
 $$
 
-This partition law fails when impedance varies with voltage, time, frequency, heating, contact breakdown, or arc formation; then solve the nonlinear network numerically.
+To include contact losses, add $R_c$ to the numerator as well. If the scenario gives only a lumped contact-plus-body resistance, use it once with $R_c=0$. This partition law fails when impedance varies with voltage, time, frequency, heating, contact breakdown, or arc formation; then solve the nonlinear network numerically.
 
 ### 3.3 Coupling discharge to tissue excitation
 
@@ -526,8 +528,8 @@ $$
 
 This derivation explains why neither peak current nor total energy alone predicts excitation:
 
-- If $\tau_s\ll\tau_m$, current is large but brief; the membrane integrates only limited charge before the pulse vanishes.
-- If $\tau_s\sim\tau_m$, coupling to the one-pole membrane response is efficient: for fixed $E_0$ and $R_\Sigma$, the peak $v_m$ is largest exactly at $\tau_s=\tau_m$.
+- If $\tau_s\ll\tau_m$, the drive is brief relative to the membrane time constant; the membrane integrates only limited charge before the pulse vanishes.
+- If $\tau_s\sim\tau_m$, coupling to the one-pole membrane response is efficient: for fixed $E_0$ and $R_\Sigma$ with fixed membrane parameters, the peak $v_m$ is largest exactly at $\tau_s=\tau_m$.
 - If $\tau_s\gg\tau_m$, the membrane follows the slowly decaying drive and the event approaches a quasi-steady exposure, increasing the relevance of sustained contraction and cardiac timing.
 
 The biological system is not literally one $RC$ pole, but this closed-form solution makes the source–tissue timescale interaction explicit.
@@ -570,7 +572,7 @@ $$
 
 so body energy already combines crest current and duration, and it can rank short impulses usefully when path, body resistance, and endpoint are held constant. The one-pole model of §3.3 supports that within limits: at equal $E_0$ and $R_\Sigma$, the peak $v_m$ at $\tau_s=0.1\tau_m$ or $10\tau_m$ is still 67% of its matched value, but at $0.01\tau_m$ or $100\tau_m$ it is only 26%. What does not follow is that *stored* energy ranks hazards across different source impedances, contact states, durations, or endpoints. That is the claim this section rejects. Dalziel’s formulas should not be used as present-day limits.
 
-IEC 60479-2 covers impulses from capacitor discharge; its published scope gives impulse durations from 0.1 ms up to and including 10 ms. Consult it rather than extending steady-state current boundaries into the millisecond domain by intuition, and check that the discharge falls inside that range: 470 µF through $1\thinspace\mathrm{k\Omega}$ has $\tau_s=0.47\thinspace\mathrm s$, which does not. Compare the shock duration as the standard defines it for a capacitor discharge, which is not necessarily $\tau_s$. [IEC 60479-2:2019](https://webstore.iec.ch/en/publication/63392)
+IEC 60479-2 is a basic safety publication for standards committees, not a product acceptance test. It covers impulses from capacitor discharge; its published scope gives impulse durations from 0.1 ms up to and including 10 ms. Consult it rather than extending steady-state current boundaries into the millisecond domain by intuition, and check that the discharge falls inside that range: 470 µF through $1\thinspace\mathrm{k\Omega}$ has $\tau_s=0.47\thinspace\mathrm s$, so even after 10 ms the current retains about 98% of its initial value. Do not apply the short-impulse values to this long tail. Compare the shock duration as the standard defines it for a capacitor discharge, which is not necessarily $\tau_s$. [IEC 60479-2:2019](https://webstore.iec.ch/en/publication/63392)
 
 ### 3.5 Bleeder design with tolerance and fault analysis
 
@@ -598,9 +600,11 @@ $$
 R_{min,thermal}\le R_d\le R_{max,discharge}.
 $$
 
+For positive upper capacitance tolerance $\delta_C$ and symmetric resistor tolerance $\delta_R<1$, the slowest discharge uses $C(1+\delta_C)$ and $R_d(1+\delta_R)$. Maximum continuous dissipation at fixed supply voltage uses $R_d(1-\delta_R)$. For the web example $R_d$ is the healthy equivalent of two parallel $2R_d$ branches. Opening one doubles that equivalent before tolerances.
+
 Then evaluate capacitor tolerance, resistor tolerance, maximum operating voltage, minimum ambient temperature if relevant, dielectric absorption/rebound, series/parallel resistor voltage ratings, creepage/clearance, open-circuit failure, and the measurement loading of the verification instrument. A single bleeder may be a functional discharge means but not an adequate independent safeguard if its open failure leaves an injurious source accessible.
 
-**When the window is empty.** A passive bleeder across a permanently energized link dissipates $P_d$ continuously, not only at switch-off. A large $C$, a high $V_0$, and a short $t_d$ can require tens of watts of standing loss (see the active exercise), so no $R_d$ may satisfy both bounds in practice. The usual trade-off is then a switched, or active, discharge: a resistor connected only when loss of supply or a stop command is detected. Standing loss nearly disappears, but the resistor must absorb the stored energy as a pulse, and the discharge now depends on detection, drive, a switch, and possibly an auxiliary supply. The mains X-capacitor case is a familiar small-scale example. [TI UCC25640x data sheet](https://www.ti.com/document-viewer/UCC256402/datasheet/GUID-F3E9B76E-5AAF-46F0-B230-6D43656BFE2F)
+**When the window is empty.** A passive bleeder across a permanently energized link dissipates $P_d$ continuously, not only at switch-off. A large $C$, a high $V_0$, and a short $t_d$ can require tens of watts of standing loss (see the active exercise), so no $R_d$ may satisfy both bounds in practice. The usual trade-off is then a switched, or active, discharge: a resistor connected only when loss of supply or a stop command is detected. Standing loss nearly disappears, but the resistor must absorb the stored energy as a pulse, and the discharge now depends on detection, drive, a switch, and possibly an auxiliary supply. The mains X-capacitor case is a familiar small-scale example. [TI UCC25640x data sheet](https://www.ti.com/lit/ds/symlink/ucc256402.pdf)
 
 The switched path needs its own single-fault evaluation. At minimum apply: switch stuck open; switch stuck closed (the resistor then dissipates continuously); resistor open; detection failure or delay; loss of auxiliary supply or controller; and reconnection of the source during discharge. The time budget must include detection delay. A switched path that fails silently also needs a means of revealing the fault. Take the discharge criteria, and the conditions under which a component may be relied upon without a simulated fault, from the licensed standard.
 
@@ -686,20 +690,20 @@ Examples: series impedance, current limiting, reduced capacitance, lower operati
 For a Thevenin source,
 
 $$
-I_b(\omega)=\frac{V_s(\omega)}{Z_s(\omega)+Z_c(\omega)+Z_b(\omega)}.
+I_b(\omega)=\frac{V_s(\omega)}{Z_s(\omega)+Z_b(\omega)}.
 $$
 
-A limiting resistor must satisfy shock/current constraints and its own fault-energy constraints. With $Z_b=R_b+jX_b$ now denoting the total contact-plus-body impedance of §2.4 and the source impedance neglected, the current condition is on the magnitude of the complex sum:
+A limiting resistor must satisfy shock/current constraints and its own fault-energy constraints. With $Z_b=R_b+jX_b$ denoting the total contact-plus-body impedance of §2.4 and the source impedance neglected, the current condition is on the magnitude of the complex sum:
 
 $$
 \left|R_{lim}+Z_b\right|\ge \frac{V_{max}}{I_{allow}},
 \qquad\text{so}\qquad
-R_{lim}\ge \sqrt{\left(\frac{V_{max}}{I_{allow}}\right)^2-X_b^2}-R_b
+R_{lim}\ge \max\left(0,\sqrt{\left(\frac{V_{max}}{I_{allow}}\right)^2-X_b^2}-R_b\right)
 $$
 
 when $\left|X_b\right| < V_{max}/I_{allow}$. (If $\left|X_b\right|$ alone reaches that ratio, this condition needs no resistor.) Use $V_{max}$ and $I_{allow}$ in the same convention, both peak or both rms.
 
-Do not subtract magnitudes. The shortcut $V_{max}/I_{allow}-\left|Z_b\right|$ is non-conservative whenever $X_b\ne 0$, because $\left|R_{lim}+Z_b\right| < R_{lim}+\left|Z_b\right|$: resistance and reactance add in quadrature, not directly. The simple bound that takes no credit for the body,
+Do not subtract magnitudes. The shortcut $V_{max}/I_{allow}-\left|Z_b\right|$ is non-conservative when the shortcut gives a positive resistance and $X_b\ne 0$, because $\left|R_{lim}+Z_b\right| < R_{lim}+\left|Z_b\right|$: resistance and reactance add in quadrature, not directly. The simple bound that takes no credit for the body,
 
 $$
 R_{lim}\ge \frac{V_{max}}{I_{allow}},
@@ -715,7 +719,7 @@ is always conservative for a passive body, since $R_b\ge 0$.
 | Exact complex condition | 76.2 kΩ | 5.00 mA |
 | No credit for the body | 80.0 kΩ | 4.78 mA |
 
-The assumed $Z_b$ must still be conservative for the applicable measurement network, waveform, and fault state. Here the exact condition saves only 3.8 kΩ over the simple bound, and broken skin would leave only about $R_{int}$ of credit, which is a good reason to take none. Check component voltage rating, pulse energy, short/open failure, contamination, and bypass paths. Two series resistors may improve open/short fault coverage only if spacing and common-cause failure are also controlled.
+The assumed $Z_b$ must still be conservative for the applicable measurement network, waveform, and fault state. Here the exact condition saves only 3.8 kΩ over the simple bound, and broken skin would leave only about $R_{int}$ of credit, which is a good reason to take none. Check component voltage rating, pulse energy, short/open failure, contamination, and bypass paths. For two series resistors, check the current, voltage stress and dissipation with either resistor shorted. Verify spacing and common-cause failures separately.
 
 ### 4.2 Divert
 
@@ -729,13 +733,15 @@ $$
 I_b=I_f\frac{Z_p}{Z_p+Z_b}
 $$
 
-for the simple parallel case. Making $Z_p\ll Z_b$ reduces body current, but the protective conductor voltage rise is
+for two branches returning to the same reference. The protective path carries $I_p=I_f-I_b$, so the loaded touch voltage between those nodes is
 
 $$
-V_{touch}=I_fZ_p,
+V_{touch}=I_pZ_p=I_bZ_b=I_f\frac{Z_pZ_b}{Z_p+Z_b}.
 $$
 
-so bonding impedance and clearing time remain safety variables. Diversion without disconnection can leave a sustained fault and thermal/fire hazard.
+Using $I_fZ_p$ as the loaded voltage is only an approximation when $|Z_p|\ll|Z_b|$. For a prospective (unloaded) voltage, remove the body branch and recalculate the source current. For a voltage source with series impedance $Z_s$, the loaded current is $I_f=V_s/(Z_s+(Z_p\parallel Z_b))$, where the parallel combination is evaluated first.
+
+**Web example.** A 24 V DC source has 4 Ω series resistance. A 0.2 Ω bond in parallel with a scenario 1 kΩ body gives about 1.14 V across the two paths and 1.14 mA through the body. An open bond leaves the 1 kΩ path alone, giving 23.9 V and 23.9 mA. Total current falls even as body current rises. These values describe the circuit before any trip and do not set limits. Check the complete fault loop, available fault current, protective-device operation and thermal stress.
 
 ### 4.3 Disconnect
 
@@ -744,11 +750,11 @@ Detect a hazardous state and interrupt the source rapidly enough that the curren
 An abstract requirement is
 
 $$
-\int_0^{t_{trip}} \Phi\left[i_b(t),t,\text{path},f\right]\thinspace dt
+\int_0^{T_{exposure}} \Phi\left[i_b(t),t,\text{path},f\right]\thinspace dt
 <\text{endpoint criterion},
 $$
 
-where $\Phi$ is endpoint-specific rather than universally $i^2t$. For conductor heating, $I^2t$ can be useful; for tissue excitation or fibrillation, use the relevant standard’s current–time/frequency treatment.
+where $T_{exposure}$ includes any post-opening current tail. This is only a schematic expression for an endpoint that permits such an integral. The weighting $\Phi$ is endpoint-specific rather than universally $i^2t$. For conductor heating, $I^2t$ can be useful; for tissue excitation or fibrillation, use the relevant standard’s current–time/frequency treatment.
 
 The total clearing time is
 
@@ -792,13 +798,13 @@ $$
 P_{both}=P_1P_2.
 $$
 
-But shared stress or design dependency adds common-cause probability:
+For the following separate model, let $P_{CCF}$ be the probability of a common event that defeats both safeguards. Given no such event, assume independent failures with conditional probabilities $P_1$ and $P_2$ over the same interval. By total probability,
 
 $$
-P_{haz}\approx P_{CCF}+(1-P_{CCF})P_1P_2.
+P_{both}= P_{CCF}+(1-P_{CCF})P_1P_2.
 $$
 
-This simple expression is not a compliance formula; it demonstrates why a common connector, power rail, firmware state, thermal environment, or contamination path can dominate nominal redundancy.
+This is the probability of losing both safeguards, not a probability of injury. Source presence and exposure still matter. It demonstrates why a common connector, power rail, firmware state, thermal environment, or contamination path can dominate nominal redundancy.
 
 Use a safeguard claim–evidence table:
 
@@ -811,6 +817,8 @@ Use a safeguard claim–evidence table:
 ### 4.7 Capstone design review
 
 **Scenario:** A benchtop experimental instrument contains $230\thinspace\mathrm{V_{rms}}$ mains, a $400\thinspace\mathrm{V}$, $470\thinspace\mu\mathrm F$ DC link, a metal enclosure, a user-accessible BNC connected through a programmable front end, and a service door. Cooling fans can draw conductive dust inward. The controller can remove gate drive but cannot de-energize the upstream rectifier.
+
+**Scope gate.** Identify the intended use before selecting a product standard. For test or measurement equipment review [IEC 61010-1 including Amendment 1](https://webstore.iec.ch/en/publication/59769) and, for circuits that test or measure external devices, [IEC 61010-2-030](https://webstore.iec.ch/en/publication/75915). A BNC connector alone does not determine scope. The ES labels in this exercise are provisional teaching analogies. Base acceptance on the applicable standards and national adoptions.
 
 Teams must present:
 
@@ -908,16 +916,16 @@ A $1.0\thinspace\mu\mathrm F$ capacitor charged to $1.5\thinspace\mathrm{kV}$ is
 
 ## Modern biophysics and impedance
 
-8. D. Boinagrov, J. Loudin, and D. Palanker, “Strength–Duration Relationship for Extracellular Neural Stimulation: Numerical and Analytical Models,” *Journal of Neurophysiology*, vol. 104, 2010, pp. 2236–2248. [Open full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC2957463/)
+8. D. Boinagrov, J. Loudin, and D. Palanker, “Strength–Duration Relationship for Extracellular Neural Stimulation: Numerical and Analytical Models,” *Journal of Neurophysiology*, vol. 104, 2010, pp. 2236–2248. [PubMed record](https://pubmed.ncbi.nlm.nih.gov/20702740/)
 9. R. Bähring and C. K. Bauer, “Easy Method to Examine Single Nerve Fiber Excitability and Conduction Parameters Using Intact Nonanesthetized Earthworms,” *Advances in Physiology Education*, vol. 38, no. 3, 2014, pp. 253–264. Useful account of Weiss–Lapicque definitions. [Open full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC4154267/)
 10. D. J. Bora and R. Dasgupta, “Various Skin Impedance Models Based on Physiological Stratification,” *IET Systems Biology*, vol. 14, no. 3, 2020, pp. 147–159. Comparison of $RC$, layered, Cole, and CPE representations. [Open full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC8687402/)
-11. Y. Abe and M. Nishizawa, “Electrical Aspects of Skin as a Pathway to Engineering Skin Devices,” *APL Bioengineering*, vol. 5, 2021, 041509. Review of stratum-corneum and tissue electrical behavior. [Open full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC8604566/)
+11. Y. Abe and M. Nishizawa, “Electrical Aspects of Skin as a Pathway to Engineering Skin Devices,” *APL Bioengineering*, vol. 5, 2021, 041509. Review of stratum-corneum and tissue electrical behavior. [PubMed record](https://pubmed.ncbi.nlm.nih.gov/34849444/)
 12. S. Grimnes and Ø. G. Martinsen, *Bioimpedance and Bioelectricity Basics*, 3rd ed., Academic Press, 2015.
 
 ## Standards and safety engineering
 
-13. IEC 62368-1:2023, *Audio/video, information and communication technology equipment — Part 1: Safety requirements*, Edition 4.0, corrected version 2025-08. [IEC record](https://webstore.iec.ch/en/publication/69308); [IEC preview](https://webstore.iec.ch/en/iec_catalog/product/preview/?id=L3B1Yi9wZGYvcHJldmlldy9pbmZvX2llYzYyMzY4LTF7ZWQ0LjB9Yi5wZGY%3D)
-14. IEC TR 62368-2, *Explanatory information related to IEC 62368-1*. Use the edition paired with the governing product standard; [IEC TR 62368-2:2025](https://webstore.ansi.org/standards/iec/iectr62368eden2025) (Edition 4.0) accompanies IEC 62368-1:2023.
+13. IEC 62368-1:2023, *Audio/video, information and communication technology equipment — Part 1: Safety requirements*, Edition 4.0, corrected version 2025-08. [IEC record](https://webstore.iec.ch/en/publication/69308); [IEC preview via ANSI](https://webstore.ansi.org/preview-pages/IEC/preview_iec62368-1%7Bed4.0%7Db.pdf)
+14. IEC TR 62368-2, *Explanatory information related to IEC 62368-1*. Use the edition paired with the governing product standard; [IEC TR 62368-2:2025](https://webstore.iec.ch/en/publication/75042) (Edition 4.0) accompanies IEC 62368-1:2023.
 15. IEC 60479-1:2018, *Effects of current on human beings and livestock — Part 1: General aspects*. [IEC record](https://webstore.iec.ch/en/publication/62980); [IEC/VDE preview](https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60479-1%7Bed1.0%7Den.pdf)
 16. IEC 60479-2:2019, *Effects of current on human beings and livestock — Part 2: Special aspects*. Includes frequency extension and capacitor-discharge impulses. [IEC record](https://webstore.iec.ch/en/publication/63392)
 17. IEC 61140:2016, *Protection against electric shock — Common aspects for installation and equipment*, Edition 4.0. [IEC record](https://webstore.iec.ch/en/publication/23997)
@@ -944,15 +952,15 @@ A $1.0\thinspace\mu\mathrm F$ capacitor charged to $1.5\thinspace\mathrm{kV}$ is
 
 ## Citation status
 
-Checked 2026-12-23. “Verified” means the cited fact was confirmed in the source itself or in a publisher, database, or official-preview record of it. “Verified from secondary source” means that only a later work citing it was seen. Neither means that the full text of a paywalled paper or standard was read.
+Review record, 2026-12-23. The latest pass confirmed the IEC catalogue records, the Table 4 correction and indicative class descriptions in the ANSI-hosted preview, and the impedance discussion in the VDE-hosted preview. Historical paper checks below include earlier repository findings. Some DOI, archive and abstract links could not be reopened. Treat historical numbers as attributed context only. “Verified” means the cited fact was confirmed in the source itself or in a publisher, database, or official-preview record of it. “Verified from secondary source” means that only a later work citing it was seen. Neither means that the full text of a paywalled paper or standard was read.
 
 | Source | Status | What was checked |
 |---|---|---|
 | IEC 62368-1:2023, edition and corrected version | Verified | [IEC webstore](https://webstore.iec.ch/publication/69308): Edition 4.0, 2023-05-26, corrected version 2025-08 |
-| IEC 62368-1:2023, class meanings, person types, energy-transfer model, safeguard types, 600 V scope | Verified | Preview text of the corrected version, read in a [reseller copy](https://www.technickenormy.cz/publicdoc/iec_previews/4311327.pdf); the IEC-hosted preview link was not opened in this check |
+| IEC 62368-1:2023, energy transfer and indicative class meanings | Verified | [IEC preview via ANSI](https://webstore.ansi.org/preview-pages/IEC/preview_iec62368-1%7Bed4.0%7Db.pdf), introduction. Consult the licensed scope for coverage and person-specific requirements. |
 | IEC 62368-1:2023, Table 4 correction | Verified | Same preview, foreword: the correction concerns Table 4. The changed values were not visible and are not given here |
 | IEC 60479-1:2018, dependence on magnitude and duration; impedance factors; animal and human evidence | Verified | [BSI summary](https://knowledge.bsigroup.com/products/effects-of-current-on-human-beings-and-livestock-general-aspects) of the same standard; edition and date from the [IEC webstore](https://webstore.iec.ch/en/publication/62980) |
-| IEC 60479-1:2018, nonlinear voltage–current relationship | Not verified | The cited VDE preview could not be opened in this check; confirm in the licensed text |
+| IEC 60479-1:2018, nonlinear voltage–current relationship and impedance factors | Verified | [IEC preview via VDE](https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60479-1%7Bed1.0%7Den.pdf), Scope, p. 9 |
 | IEC 60479-2:2019, scope and 0.1–10 ms impulse range | Verified | [IEC webstore abstract](https://webstore.iec.ch/publication/63392) |
 | Lapicque 1909, volume 67 | Verified from secondary source | [*Nature*, 1924](https://www.nature.com/articles/113427a0.pdf) |
 | Irnich 2010 | Verified from secondary source, incomplete | Article confirmed only through another work’s [reference list](https://www.biopac.com/wp-content/uploads/Long-Cockroach-Stim-Poster.pdf); publisher page not opened; volume and pages not given |
@@ -964,7 +972,7 @@ Checked 2026-12-23. “Verified” means the cited fact was confirmed in the sou
 | Dalziel, Ogden, and Abbott 1943 | Verified | [Database record](https://scilit.net/publications/60aca96e6d82ed4b94e975ddd5d9e769); plotted data not seen |
 | Dalziel 1953, energy as primary quantity | Verified from abstract | [Abstract](https://scilit.com/publications/2d7cea18314db4ea6eb30da5cf998c7b); formulas and limits not reviewed |
 | Dalziel 1956 | Verified | [Database record](https://scilit.com/publications/18e1de5d09f272e3a94a703c01d339be) |
-| Dalziel and Lee 1968, 9 mA and 6 mA at 99.5% | Verified from abstract | [Abstract](https://scilit.com/publications/7c7c74975b8126f8de9a3dd05f9a52d8); an unauthorized full-text link was removed |
+| Dalziel and Lee 1968, 9 mA and 6 mA at 99.5% | Verified from abstract | [Abstract](https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/Research-Foundation/Reports/RFMarinaRiskReduction.pdf?rev=cae69fe5d5e44460bd2147e03a721615#page=117); reproduced in the Fire Protection Research Foundation report |
 | Kouwenhoven et al. 1959 | Verified | [Database record](https://emf-portal.org/en/article/24977) |
 | 1982 Bureau of Mines report | Verified | [Report](https://stacks.cdc.gov/view/cdc/234772/cdc_234772_DS1.pdf), Appendix I. It is a contractor report archived by the CDC, not a CDC review |
 | Boinagrov et al. 2010; Bähring and Bauer 2014; Bora and Dasgupta 2020; Abe and Nishizawa 2021 | Verified | Open-access records; authors, volumes, and pages corrected where needed |

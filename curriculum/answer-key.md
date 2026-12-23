@@ -21,11 +21,11 @@ Only four of the seven listed items are sources. The enclosure, connectors, and 
 
 | Item | $S$ and provisional class | State | $T$ | $B$ | Endpoint | $G$ | Verification that decides |
 |---|---|---|---|---|---|---|---|
-| AC mains | Mains supply; treat as class 3 | Normal operation, damaged cord or basic insulation | Finger to live part, return through earth | Hand–foot path through the thorax | Let-go failure, ventricular fibrillation | Reinforced insulation, or basic insulation plus protective bond and disconnection | Accessibility probe, electric strength, bond impedance, clearing time |
+| AC mains | Mains supply; provisional ES3 for this exercise | Normal operation, damaged cord or basic insulation | Finger to live part, return through earth | Hand–foot path through the thorax | Let-go failure, ventricular fibrillation | Reinforced insulation, or basic insulation plus protective bond and disconnection | Accessibility probe, electric strength, bond impedance, clearing time |
 | Isolated 24 V rail | Isolated secondary; class 1 candidate | Single fault: primary-to-secondary insulation or regulator | Both poles, or one pole plus earth if isolation fails | Hand–hand, wet contact | Perception or reaction; local burn if a ring shorts the rail | Reinforced isolation, overvoltage and current limiting | Output voltage and current in normal, abnormal, and single-fault states, against the licensed limits |
 | 400 V DC link | 470 µF, 37.6 J, 0.188 C; class 3 candidate | After unplugging, bleeder open | Contact across link terminals through the service opening | Hand–hand path | Strong muscle reaction, fibrillation, contact burn | Bleeder plus interlocked internal enclosure | Residual voltage against time, with one bleeder branch opened |
 | Supercapacitor backup rail | Low voltage, very low source impedance, long hold-up; class set by voltage and by available power | Service, with input power removed | Tool or ring across terminals | Fingers, eyes | Contact burn, arc, ignition; shock is probably not the governing endpoint | Insulated terminals, fusing, discharge means, instruction | Short-circuit current, stored energy, residual voltage, fuse clearing |
-| Metal enclosure | Not a source. The source behind it is the mains or the DC link, class 3 candidate | Single fault: basic insulation fails (bond and disconnection must act), **or** protective earth opens (basic insulation must hold). Both together is a double fault: it is the hazardous case, and the reason a silent open earth must be detected | Hand on enclosure, other hand or feet earthed | Hand–hand or hand–foot path | Let-go failure, fibrillation, if both safeguards are lost | Protective bond plus disconnection, or reinforced insulation | Bond impedance, touch current with earth open, clearing time |
+| Metal enclosure | Not a source. The source behind it is the mains or the DC link, class 3 candidate | Single fault: basic insulation fails (bond and disconnection must act), **or** protective earth opens (basic insulation must hold). If independent, both together are a double fault. Also assess touch voltage during clearing with an intact bond and check for a shared cause | Hand on enclosure, other hand or feet earthed | Hand–hand or hand–foot path | Let-go failure, fibrillation, if touch voltage and duration are sufficient, including before clearing | Protective bond plus disconnection, or reinforced insulation | Bond impedance, touch current with earth open, clearing time |
 | User connectors | Any rail reachable at the pins, including a front end driven by a failed regulator | Normal use, miswire, single fault | Finger or cable shield to pin | Hand–hand path, or hand to earthed enclosure | Perception, pain, reaction; worse if a hazardous rail crosses over | Separation, series limiting, recessed contacts | Prescribed touch-current and voltage measurement at each pin, with limiter faults applied |
 | Service panel | Mains and DC link behind it | Service, panel open, interlock defeated | Tool or hand to live terminals | Hand–hand path | Fibrillation, arc burn | Tool-secured panel, interlock, second barrier, instruction to a skilled person | Probe access with panel open, residual voltage at the time access becomes possible |
 
@@ -152,9 +152,9 @@ Worst case is $C$ at +20% and every resistor at +5%. The first design fails beca
 
 - Two branches of 680 Ω, each with its own switch, driver, and loss-of-supply detection. Both are off in normal operation, so standing loss is near zero.
 - With one branch failed open, the survivor gives 0.8 V nominal and 2.8 V worst case at 2 s after connection. It reaches 60 V in 0.76 s worst case, which leaves 1.24 s for detection and switching.
-- Each resistor needs a pulse rating. It may absorb the whole stored energy alone: 37.6 J nominal, 45.1 J with $C$ at +20%, starting at 0.59 A and 235 W.
-- A switch stuck closed puts 235 W into that resistor continuously. That needs a thermal answer, such as a fusible or thermally protected branch, and the branch is then lost and must be reported as lost.
-- Failure must be revealed, for example by monitoring the discharge at each shutdown. Otherwise the first open branch is silent and the design is single-channel from then on.
+- Each resistor needs a pulse rating. It may absorb the whole stored energy alone: 37.6 J nominal, 45.1 J with $C$ at +20%, starting at 0.59 A and 235 W for 680 Ω nominal. At −5% resistance (646 Ω), allow for 0.619 A and 248 W initially. Maximum stored energy and initial power occur at different component extremes.
+- A switch stuck closed puts 235 W nominal (248 W at −5% resistance) into that resistor continuously. That needs a thermal answer, such as a fusible or thermally protected branch, and the branch is then lost and must be reported as lost.
+- Failure must be revealed, for example by sensing each branch current or resolving the decay rate over the tolerance range. A single voltage check at 2 s cannot distinguish healthy redundancy from a surviving branch that also meets the target. Otherwise the first open branch is silent and the design is single-channel from then on.
 - Keep a locked or interlocked internal barrier as a separate safeguard for the case where both branches fail. Then the residual voltage at 2 s is essentially 400 V.
 - Check common causes: a shared gate supply, a shared detector, a shared connector to the capacitor bank, or both resistors on one heatsink.
 
@@ -184,7 +184,7 @@ A passive answer (two 1.69 kΩ branches) also earns full marks if the 189 W is s
 | Duration | B > C > A |
 | Model membrane peak | A > C > B |
 
-**Expected conclusion.** No single order is “the hazard ranking.” A and B store equal energy, yet A’s model peak is about five times larger. C stores less than a third of B’s energy and has a model peak about 2.6 times larger. B delivers the most charge for the longest time, so it matters most where duration and cardiac timing govern. The question “which is most dangerous?” should be answered with “for which endpoint?” A and C would also stress skin at voltages where the constant-resistance model is doubtful.
+**Expected conclusion.** No single order is “the hazard ranking.” A and B store equal energy, yet A’s model peak is about five times larger. C stores less than a third of B’s energy and has a model peak about 2.6 times larger. B delivers the most charge for the longest time, but cardiac risk still depends on amplitude, path, waveform and timing. The question “which is most dangerous?” should be answered with “for which endpoint?” A and C would also stress skin at voltages where the constant-resistance model is doubtful.
 
 ---
 
@@ -192,19 +192,19 @@ A passive answer (two 1.69 kΩ branches) also earns full marks if the 189 W is s
 
 ## Capstone: model answer
 
-**Assumptions to state.** One team’s defensible design, not the only one. The 400 V link is assumed to come from a boost stage behind the rectifier. All classes are provisional.
+**Assumptions to state.** One team’s defensible design, not the only one. The 400 V link is assumed to come from a boost stage behind the rectifier. All classes are provisional. Accept scope-based reasoning under IEC 61010 where appropriate. Use the scope references in the curriculum before choosing limits.
 
 ### 1. Source inventory
 
 | Source | Normal | Abnormal | Single fault or service |
 |---|---|---|---|
-| 230 V rms mains (325 V peak) | Class 3 candidate, enclosed | Unchanged | Reaches the enclosure if basic insulation fails while the bond or its disconnection is also ineffective; accessible directly if the door safeguard fails |
+| 230 V rms mains (325 V peak) | Class 3 candidate, enclosed | Unchanged | Basic insulation failure drives a fault through the bond. Check touch voltage until clearing. A separate open bond plus insulation failure is a two-fault scenario unless one cause defeats both; accessible directly if the door safeguard fails |
 | 400 V, 470 µF DC link (37.6 J) | Class 3 candidate, enclosed | Overvoltage raises energy as $V^2$ | Remains charged after unplugging if the bleeder is open; stays energized if only gate drive is removed |
 | BNC front end | Class 1 candidate; depends on programmed maximum | Programmed or latched to maximum output | Could reach a hazardous rail through a failed output device or contaminated spacing |
 | Auxiliary supply | Class 1 candidate if isolated | Overload | Loss disables the controller, gate drive, and any powered interlock |
 | Bleeder and power devices | Hot surfaces (thermal source) | Fan stall raises temperature | Accessible in service |
 
-**Key point.** Removing gate drive is not disconnection. With a boost stage, the rectifier and boost diode still charge the link to about the mains peak, 325 V. The controller therefore cannot be credited with making the link safe. That needs an upstream contactor or the mains plug.
+**Key point.** Removing gate drive is not disconnection. With a boost stage, the rectifier and boost diode can replenish the link near the mains peak of 325 V under light load once it decays from 400 V. The controller therefore cannot be credited with making the link safe. Interrupt the upstream feed, prevent reconnection and verify stored energy and all other feeds independently.
 
 ### 2. Two transfer paths
 
@@ -232,16 +232,16 @@ Two independent switched 680 Ω branches as in Session 3, after the contactor op
 | One branch working, $C$ +20%, $R_d$ +5% | 2.8 V |
 | Both branches failed | 400 V, internal barrier still required |
 
-The survivor passes 60 V at 0.76 s worst case. Add detection delay and contactor opening time before comparing with any limit. If the contactor welds shut, no bleeder can discharge the link, because the source is still connected. With the link held at about 325 V, each switched-on 680 Ω branch also dissipates about 155 W continuously (311 W for both), so the discharge path needs its own thermal protection.
+The survivor passes 60 V at 0.76 s worst case. Add detection delay and contactor opening time before comparing with any limit. If the contactor welds shut, the source can replenish the link, so the isolated RC solution no longer applies. With the link held at about 325 V, each switched-on 680 Ω branch also dissipates about 155 W continuously (311 W for both), so the discharge path needs its own thermal protection.
 
 ### 5. A common-cause failure
 
 Conductive dust drawn in by the fans settles on the BNC isolation spacing *and* across the terminals of the limiting resistors. One event then defeats the envelope and the attenuator together.
 
-A numerical illustration: let each safeguard have a dangerous failure probability of $10^{-3}$ over some interval. If they are independent, both fail with probability $10^{-6}$. A common-cause probability of only $10^{-4}$ raises that to
+A numerical illustration: let each safeguard have a dangerous failure probability of $10^{-3}$ over some interval. If they are independent, both fail with probability $10^{-6}$. Now take those same channel probabilities conditional on no shared event and assume independence under that condition. A shared event that disables both with probability $10^{-4}$ raises the probability of losing both safeguards to
 
 $$
-P_{haz}\approx10^{-4}+(1-10^{-4})\times10^{-6}=1.01\times10^{-4},
+P_{both}=10^{-4}+(1-10^{-4})\times10^{-6}\approx1.01\times10^{-4},
 $$
 
 about 100 times worse. The probabilities are invented for illustration. The remedy is a cause-directed one, such as sealing, coating, or a relocated air path, not a third resistor in the same dust.
@@ -251,13 +251,13 @@ about 100 times worse. The probabilities are invented for illustration. The reme
 | Claim | Stimulus | Instrument | Observable | Acceptance source | Main uncertainty |
 |---|---|---|---|---|---|
 | Link discharges with one branch failed | Disconnect at maximum link voltage, one branch opened | Isolated high-voltage differential probe and oscilloscope | Voltage against time at the capacitor terminals | Licensed table for the edition in force | Probe accuracy, trigger time, actual $C$ of the sample |
-| Enclosure stays at acceptable touch voltage | Mains-to-chassis fault | Bond tester, current probe | Bond impedance, clearing time | Product standard and installation rules | Contact resistance, supply impedance |
+| Enclosure stays at acceptable touch voltage | Mains-to-chassis fault | Bond tester plus suitably rated differential voltage and current recording | Touch voltage waveform at defined points, bond impedance and clearing time | Product standard and installation rules | Contact resistance, supply impedance |
 | BNC is acceptable under fault | Limiter short, front end latched at maximum | Prescribed touch-current network | Current or voltage at pin and shield | Licensed limits, with the prescribed network | Network tolerance, frequency content |
 | Reinforced separation holds after contamination | Humidity and dust conditioning, then electric-strength test | Electric-strength tester, spacing gauge | No breakdown; measured creepage and clearance | Licensed tables, for the material group and pollution degree used | Conditioning repeatability, sample size |
 | Door open removes hazardous access | Open door in every operating state | Access probe, timer, voltage probe | Contactor opens; residual voltage at first possible access | Licensed table, person class | Time to reach the terminals |
 | Loss of controller power is protective | Remove auxiliary supply under load | Oscilloscope | Contactor drops out; discharge starts | Design safety requirement | Hold-up time variation |
 
-**Instrument loading.** A 10 MΩ meter on 470 µF has a 4700 s time constant, so it does not help the discharge. On a 1 µF capacitor the same meter has a 10 s time constant and pulls 1500 V down to about 1228 V in 2 s, enough to hide part of an open-bleeder fault.
+**Instrument loading.** A 10 MΩ meter on 470 µF has a 4700 s time constant, so it changes the voltage only about 0.043% in 2 s with no other discharge path. On a 1 µF capacitor the same meter has a 10 s time constant and pulls 1500 V down to about 1228 V in 2 s, enough to hide part of an open-bleeder fault.
 
 **Timing uncertainty.** For a 680 Ω survivor at worst-case tolerance, the voltage near 60 V falls at about 149 V per second. A 10 ms timing error is therefore worth about 1.5 V.
 
@@ -354,7 +354,7 @@ One point per family, for a specific safeguard with the variable it controls:
 | Family | Example | Variable |
 |---|---|---|
 | Attenuate | Lower capacitance, or two series resistors rated for the pulse; discharge resistor across the capacitor | Current, stored charge, energy |
-| Divert | Shorting bar or bonded grounding hook applied before access | Voltage across the body path |
+| Divert | Interlocked, pulse-rated shunt with controlled discharge impedance across the capacitor | Voltage across the body path |
 | Disconnect | Cover interlock that removes the charging supply and starts the discharge | Duration; recharge |
 | Envelope | Tool-secured cover plus a second insulating barrier over the terminals | Access |
 
@@ -368,7 +368,7 @@ One point each for two challenges with their consequence. Examples:
 - Interlock welded or defeated: the capacitor stays charged or recharges.
 - Interlock and discharge relay share one auxiliary supply: a single loss disables both.
 - Series limiting resistor shorted or bridged by contamination: with $R_b$ alone, the initial current rises from 0.50 A to 1.5 A.
-- Shorting device removed too early: dielectric absorption restores part of the voltage.
+- Discharge path removed too early: dielectric absorption restores part of the voltage.
 
 ## Mapping points to the rubric
 

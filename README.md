@@ -2,7 +2,7 @@
 
 A four-hour graduate intensive on energy-based electrical hazards: hazard models, electrophysiology, capacitor discharge and safeguard design. It is for engineering graduate students and product-safety engineers, and for the people who teach them.
 
-- `index.html`: the interactive page, with four sessions, four calculators and three live figures.
+- `index.html`: the interactive page, with four sessions, four calculators, three live plots, interactive transfer and bonding diagrams, and a two-contact schematic.
 - `curriculum/`: the full instructor text.
 
 **Safety boundary.** No intentional human-current demonstrations. Use simulation, isolated low-energy instrumentation, or passive phantoms.
@@ -57,17 +57,18 @@ node -e 'const fs=require("fs"),vm=require("vm"),h=fs.readFileSync("index.html",
 
 **Decisions**
 
-- One static file. The earlier app did not build from this repository and needed a server for content that never changes.
+- One static file. The four light session illustrations share one embedded JPEG so the page stays portable. They are decorative, not wiring or anatomical references. The earlier app did not build from this repository and needed a server for content that never changes.
 - MathML instead of a maths library, so there is no runtime dependency.
 - Strength–duration curves are named by form (exponential RC, hyperbolic Weiss), because sources disagree on which one is “Lapicque”.
 
-**Verified:** the calculator maths, against hand-worked values, physical identities and numerical integration; the IEC 62368-1:2023 link.
+**Verified** — The test suite checks calculations against worked values, physical identities and numerical integration, including bonding and the open-branch fault. The IEC 62368-1 Table 4 correction and IEC 60479-1 nonlinear impedance statement were checked in published previews.
 
-**Not verified:** some curriculum citations (see “Citation status” in the curriculum). The answer key's numbers were recomputed independently on 2026-12-23 but are not covered by the automated tests. Dalziel's frequency data has not been digitized from the original paper, so no curve is drawn for it.
+**Not verified:** some curriculum citations (see “Citation status” in the curriculum). The answer key's numbers were recomputed independently on 2026-12-23 and selected answers now have regression tests. Dalziel's frequency data has not been digitized from the original paper, so no curve is drawn for it.
 
-**Next:** build the remaining 10 figures specified in the curriculum, then check the unverified citations.
+**Next:** check original historical sources before plotting volunteer data. The curriculum lists additional proposed figures, including expanded versions of the web diagrams.
 
 **Changes**
 
+- v0.3.0 (2026-12-23) — Light illustrated sessions, interactive bonding example, separate thermal and discharge tolerance cases, clarified scope and common-cause assumptions.
 - v0.2.0: static page, corrected content, worked answers, bleeder calculator, figures 2A, 3B and 3D, tests.
 - v0.1.0: original curriculum and ChatGPT Sites app (commit `9e37e9e`).
