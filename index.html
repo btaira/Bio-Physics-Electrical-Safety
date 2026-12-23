@@ -373,6 +373,10 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
       <div class="card class"><b>ES3</b><strong>Can injure</strong><p>Requires protection appropriate to person and state.</p></div>
     </div>
     <p class="fine">IEC 62368-1 gives these effects as an introduction to electrical energy source classes for AV and ICT equipment. Use the governing edition’s limits and measurement methods for the waveform and operating state. Determine access and safeguards separately for ordinary, instructed and skilled persons.</p>
+    <details><summary>How faults affect ES1 classification</summary><div>
+      <p>IEC 62368-1:2023 §5.2.1.1 distinguishes the failed element. An ES1 source stays within ES1 limits in normal and abnormal operation and after a single fault of an element that does not serve as a safeguard. A single fault of a basic or supplementary safeguard allows up to ES2 under that clause. Check further protection requirements in §5.3.</p>
+      <p>Use corrected Table 4 for steady state, Table 5 for a charged capacitor and §§5.2.2.4–5.2.2.5 for single or repetitive pulses. The August 2025 correction affects Table 4.</p>
+    </div></details>
   </section>
 
   <section class="chapter exercise">
@@ -380,7 +384,11 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
     <h3>The unplugged DC link</h3>
     <p>A <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>470</mn><mtext> </mtext><mi>μ</mi><mi mathvariant="normal">F</mi></mrow><annotation encoding="application/x-tex">470\,\mu\mathrm F</annotation></semantics></math> capacitor is initially at <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>400</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">400\,\mathrm V</annotation></semantics></math> after power removal.</p>
     <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false">(</mo><mn>470</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>400</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>37.6</mn><mtext> </mtext><mi mathvariant="normal">J</mi></mrow><annotation encoding="application/x-tex">E_0=\frac12(470\times10^{-6})(400)^2=37.6\,\mathrm J</annotation></semantics></math></div>
-    <p>What else must you know to classify the source and select safeguards? Identify the contact state, source resistance, residual voltage versus time, body path, accessible person, and fault condition.</p>
+    <p>What is the capacitor’s initial class, and what voltage can a person actually reach after unplugging?</p>
+    <details><summary>Check the classification at 400 V</summary><div>
+      <p>Assume the capacitor is isolated from its supply and assessed directly at its terminals. IEC 62368-1:2023 §5.2.2.3 uses charging voltage and rated capacitance plus tolerance. At +20%, the capacitance is 564 µF. For 300 nF and above, Table 5 sets the ES1 and ES2 ceilings at 60 V and 120 V peak. The charged capacitor at 400 V is <b>ES3</b>.</p>
+      <p>Next identify the accessible terminals, time to contact, remaining feeds and failed safeguards. The voltage at an unplugged connector can differ from the voltage on the internal link.</p>
+    </div></details>
   </section>
 
   <div class="session-footer"><button class="btn js-only" type="button" data-complete="1">Mark session complete</button><a class="btn next" href="#session-2">Next session →</a></div>
@@ -438,6 +446,7 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
     <div class="card dalziel">
       <div class="faxis"><span>LOW f</span><i></i><mark>50–60 Hz<br>high sensitivity</mark><i></i><span>HIGH f</span></div>
       <p>Let-go current is the highest current at which a participant could still release a conductor under the test conditions. Dalziel’s experiments addressed <b>conducted contact current</b>, not general RF field exposure. Neuromuscular sensitivity is high around ordinary power frequencies (50–60 Hz); the let-go current generally rises at sufficiently higher frequencies. This does not make high frequency safe—thermal injury and changed coupling remain.</p>
+      <p>IEC TS 60479-2:2007 §§3.1 and 4 treat frequency effects separately for each endpoint. A let-go factor cannot predict fibrillation. The AC let-go threshold also does not transfer directly to steady DC (IEC TS 60479-1:2005+A1:2016 §6.2).</p>
     </div>
     <div class="note warn"><b>Do not conflate</b><p>Perception ≠ let-go ≠ respiratory interference ≠ fibrillation ≠ burn threshold.</p></div>
   </section>
@@ -468,6 +477,7 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
       </dl>
       <p class="msg wide" id="z-msg" role="status"></p>
       <p class="model-label wide">The two contacts are identical. The model neglects electrode series resistance and assumes 50 V directly across the network. This linear network ignores skin breakdown and voltage dependence, so real contact current can be much higher than shown.</p>
+      <p class="model-label wide">This model illustrates impedance. For a touch-current test, IEC 62368-1:2023 §5.7 specifies the applicable IEC 60990 network and measurement conditions. A 1 kΩ resistor alone cannot stand in for that network.</p>
       <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mi>b</mi></msub><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><msup><mrow><mo fence="true">(</mo><msubsup><mi>R</mi><mrow><mi>s</mi><mi>c</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo>+</mo><mi>j</mi><mi>ω</mi><msub><mi>C</mi><mrow><mi>s</mi><mi>c</mi></mrow></msub><mo fence="true">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msub><mi>R</mi><mrow><mi>i</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Z_b(\omega)=2\left(R_{sc}^{-1}+j\omega C_{sc}\right)^{-1}+R_{int}</annotation></semantics></math></div>
     </div>
   </section>
@@ -507,14 +517,19 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
         <div><dt>Stored energy</dt><dd><output id="cap-e">—</output> <small>J</small></dd></div>
         <div><dt>Initial current</dt><dd><output id="cap-i">—</output> <small>mA</small></dd></div>
         <div><dt>Time constant</dt><dd><output id="cap-tau">—</output> <small>s</small></dd></div>
+        <div><dt>Time to 5% of peak current</dt><dd><output id="cap-t5">—</output> <small>ms</small></dd></div>
         <div><dt>Voltage at elapsed time</dt><dd><output id="cap-vt">—</output> <small>V</small></dd></div>
         <div><dt>Total charge</dt><dd><output id="cap-q">—</output> <small>mC</small></dd></div>
       </dl>
       <p class="msg wide" id="cap-msg" role="status"></p>
       <div class="decay wide" aria-hidden="true"><i id="cap-bar"></i><span id="cap-from"></span><b id="cap-to"></b></div>
-      <p class="model-label wide">Model outputs for an ideal capacitor and a fixed resistance.</p>
+      <p class="model-label wide" id="cap-explain" role="status"></p>
       <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>C</mi><msup><msub><mi>V</mi><mn>0</mn></msub><mrow><mtext> </mtext><mn>2</mn></mrow></msup><mo separator="true">,</mo><mspace width="1em"/><mi>i</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msub><mi>V</mi><mn>0</mn></msub><msub><mi>R</mi><mi mathvariant="normal">Σ</mi></msub></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><msub><mi>R</mi><mi mathvariant="normal">Σ</mi></msub><mi>C</mi></mrow></msup></mrow><annotation encoding="application/x-tex">E_0=\frac12C{V_0}^{\,2},\quad i(t)=\frac{V_0}{R_\Sigma}e^{-t/R_\Sigma C}</annotation></semantics></math></div>
     </div>
+    <details><summary>Why shock duration is about three time constants</summary><div>
+      <p>After one time constant, an exponential current still has 36.8% of its initial value. IEC 60479-2:2019 §3.9 and IEC TS 60479-2:2007 §3.9 use the time to 5% of peak for a capacitor shock. This takes ln(20) × RC, about 3RC.</p>
+      <p>Try 1 µF and 3,000 Ω. The time constant is 3 ms and the current reaches 5% at 8.99 ms. A 470 µF capacitor through 1,000 Ω takes 1.41 s to reach 5%, well outside the short-impulse range. A discharge through a bleeder alone does not expose a person.</p>
+    </div></details>
   </section>
 
   <section class="chapter">
@@ -566,9 +581,14 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
       </dl>
       <p class="msg wide" id="bl-msg" role="status"></p>
       <p class="wide model-label" id="bl-verdict" role="status"></p>
-      <p class="model-label wide">Enter the equivalent resistance R of two identical parallel branches, each with nominal resistance 2R. The highest energized power occurs at minimum resistance. The slowest discharge occurs at maximum resistance and capacitance. With one branch open, resistance doubles. A single resistor that opens would leave the full initial voltage in this ideal circuit. The 60 V in 2 s target is a design example only.</p>
+      <p class="model-label wide">Enter the equivalent resistance R of two identical parallel branches, each with nominal resistance 2R. The highest energized power occurs at minimum resistance. The slowest discharge occurs at maximum resistance and capacitance. With one branch open, resistance doubles. A single resistor that opens would leave the full initial voltage in this ideal circuit. The verdict compares both states with your design target. The standard can use different limits for normal operation and a single fault.</p>
       <figure><div id="fig-3D"></div><figcaption><b>Figure 3D.</b> Residual voltage on a log scale for the values above: nominal, tolerance worst case, and one of two parallel bleeder branches open at that same worst case. The lines mark the design target and discharge time.</figcaption></figure>
     </div>
+    <details><summary>When does 60 V in 2 seconds apply?</summary><div>
+      <p>IEC 62368-1:2023 §5.5.2.2 applies when disconnecting a connector makes a capacitor voltage accessible. It does not automatically set the service access time for an internal DC link.</p>
+      <p><b>For this capacitance</b>, Table 5 gives 60 V in normal operation for an ordinary person and 120 V for an instructed person. Under single fault the limit is 120 V for both. Measure after 5 s for pluggable equipment type B and after 2 s for other connectors.</p>
+      <p>Disconnect at peak input capacitor charge with the switch in its least favourable position. The reference input is 100 MΩ ±5 MΩ in parallel with at most 25 pF. Check §5.5.6 and Table 29 for the discharge resistor fault exception. IEC TR 62368-2:2025 explains the test rationale. The high-tolerance simulation is a design check.</p>
+    </div></details>
   </section>
 
   <div class="session-footer"><button class="btn js-only" type="button" data-complete="3">Mark session complete</button><a class="btn next" href="#session-4">Next session →</a></div>
@@ -639,6 +659,10 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
       </div>
     </div>
     <p class="fine">Illustrative DC network before any protective device clears. With the bond intact, V<sub>touch</sub> = I<sub>bond</sub> R<sub>bond</sub> = I<sub>body</sub> R<sub>body</sub>. With the bond open, the body is the only return. Actual fault current depends on the source and the entire return path. Check clearing time and bond integrity separately.</p>
+    <details><summary>Would a 0.2 Ω protective bond pass?</summary><div>
+      <p>The 0.2 Ω return above is an example. The network shows loaded touch voltage. A bond test measures voltage drop from the main protective earthing terminal to the protected point under a specified test current.</p>
+      <p>If that entire 0.2 Ω were the tested bond, it would exceed the 0.1 Ω criterion for a protective current rating up to 25 A. Above 25 A, the criterion is a 2.5 V maximum drop under the applicable test. IEC 62368-1:2023 §5.6.6 defines the construction exceptions, currents and times. The 24 V source in the diagram is not a bond test supply.</p>
+    </div></details>
   </section>
 
   <section class="chapter">
@@ -672,6 +696,8 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
     <li><a href="https://webstore.iec.ch/en/publication/62980" target="_blank" rel="noopener">IEC 60479-1:2018</a></li>
     <li><a href="https://webstore.iec.ch/en/publication/75915" target="_blank" rel="noopener">IEC 61010-2-030:2023</a></li>
     <li><a href="https://webstore.iec.ch/en/publication/63392" target="_blank" rel="noopener">IEC 60479-2:2019</a></li>
+    <li><a href="https://webstore.iec.ch/en/publication/2222" target="_blank" rel="noopener">IEC TS 60479-2:2007 (historical)</a></li>
+    <li><a href="https://webstore.iec.ch/en/publication/75042" target="_blank" rel="noopener">IEC TR 62368-2:2025</a></li>
     <li><a href="https://pubmed.ncbi.nlm.nih.gov/20702740/" target="_blank" rel="noopener">Boinagrov et al., 2010</a></li>
     <li><a href="https://stacks.cdc.gov/view/cdc/234772/cdc_234772_DS1.pdf" target="_blank" rel="noopener">Penn State report for the US Bureau of Mines, 1982 (cites Dalziel)</a></li>
   </ul>
@@ -696,6 +722,8 @@ const Calc = (() => {
     capCharge: (C, V) => pos(C) && nonneg(V) ? C * V : null,
     peakCurrent: (V, R) => pos(R) && nonneg(V) ? V / R : null,
     tau: (R, C) => pos(R, C) ? R * C : null,
+    // Time from a positive peak to 5% of that peak, IEC 60479-2 §3.9.
+    timeToFivePercent: (R, C) => pos(R, C) ? R * C * Math.log(20) : null,
     residual: (V0, R, C, t) => pos(R, C) && nonneg(V0, t) ? V0 * Math.exp(-t / (R * C)) : null,
     bodyEnergy: (C, V, Rb, Rtotal) => pos(C, Rtotal) && nonneg(V, Rb) && Rb <= Rtotal ? 0.5 * C * V * V * Rb / Rtotal : null,
     /* Largest bleeder that reaches Vt by td. tolC, tolR are fractions, e.g. 0.2 */
@@ -1428,6 +1456,14 @@ const Figures = (() => {
     put('cap-e', Calc.capEnergy(v.c, v.v));
     put('cap-i', Calc.peakCurrent(v.v, v.r), 1e-3);
     put('cap-tau', Calc.tau(v.r, v.c));
+    const t5 = Calc.timeToFivePercent(v.r, v.c);
+    const active = ok(v.v) && v.v > 0 && ok(t5) && t5 > 0 && ok(t5 * 1000);
+    if (v.v === 0) $('cap-t5').textContent = 'N/A';
+    else put('cap-t5', active ? t5 : null, 1e-3);
+    $('cap-explain').textContent = v.v === 0 ? 'Zero initial voltage gives no discharge pulse.'
+      : !active ? '' : 'Ideal RC decay. The time to 5% is ' +
+        (t5 >= 0.0001 && t5 <= 0.01 ? 'within' : 'outside') +
+        ' the 0.1–10 ms duration range for IEC 60479-2 impulses. Duration alone cannot establish injury risk.';
     put('cap-vt', vt);
     put('cap-q', Calc.capCharge(v.c, v.v), 1e-3);
     $('cap-bar').style.width = (ok(vt) && v.v > 0 ? vt / v.v * 100 : 0) + '%';

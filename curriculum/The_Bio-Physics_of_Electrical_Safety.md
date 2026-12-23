@@ -107,11 +107,17 @@ Use the following teaching interpretation, then return to the licensed normative
 
 | Source class | Physiological meaning in the IEC introduction | Design question |
 |---|---|---|
-| Class 1 / ES1 | Potentially detectable, not painful | Is it still ES1 in abnormal and specified single-fault states? |
+| Class 1 / ES1 | Potentially detectable, not painful | Which fault was applied, and did the failed element serve as a safeguard? |
 | Class 2 / ES2 | Painful but not injurious | Who can access it, and what safeguard or instruction is allowed for that person? |
 | Class 3 / ES3 | Capable of injury | What independent or reinforced protection prevents transfer? |
 
 Do not equate “extra-low voltage,” “limited current,” or “low stored energy” with an automatic ES classification. Classification uses the applicable waveform, duration, source impedance, operating state, and prescribed measurement network.
+
+**Apply the electrical rules separately from the effect descriptions.** IEC 62368-1:2023, §§5.2.1–5.2.2, distinguishes the following cases.
+
+- For the voltage/current route, either quantity can keep a source within the applicable boundary. Both must exceed the lower boundary to move beyond it. Check the prescribed quantities in each state. For ES1, normal and abnormal operation and a fault of an element that is not a safeguard must stay within ES1. A single fault of a basic or supplementary safeguard permits up to ES2 under §5.2.1.1. Apply any additional circuit-specific requirements of §5.3.
+- For steady state (persistence of at least 2 s), use §5.2.2.2 and the corrected Table 4. A charged capacitor has its own route under §5.2.2.3 and Table 5. Single and repetitive pulses have separate rules in §§5.2.2.4–5.2.2.5. The 2 s steady-state definition is separate from the connector test in §5.5.2.2.
+- Evaluate access separately under §5.3 and Annex V. For example, §5.3.1 requires double or reinforced protection between an accessible ES1 or ES2 circuit and a mains-connected ES3 source. Under §5.3.2.2, the appropriate probe must not touch bare internal ES3 parts. Above 420 V peak, check the additional air-gap requirement. Use maximum working conditions, including tolerances.
 
 ### 1.3 Hazard taxonomy
 
@@ -138,6 +144,8 @@ E_0=\frac12CV_0^2
 $$
 
 This calculation establishes an available-energy scale, not the energy absorbed by a person. The hazard model must add capacitor ESR, series resistance, lead inductance, contact state, body path, residual voltage versus time, and accessibility. The class cannot be assigned from $37.6\thinspace\mathrm J$ alone.
+
+**Worked classification.** Assume an in-scope product and direct access to the isolated capacitor terminals at the stated instant. For Table 5, use the charging voltage and rated capacitance including positive tolerance. At +20%, 470 µF becomes 564 µF. This exceeds the 300 nF breakpoint by a wide margin. In this range the ES1 and ES2 ceilings are 60 V and 120 V peak. At 400 V the charged capacitor is ES3. The enclosure can prevent access without changing the initial source class. If a rectifier still feeds the link, evaluate the sustained source as well.
 
 ## Active exercise
 
@@ -298,6 +306,8 @@ Use historically precise language:
 - The foundational frequency paper is C. F. Dalziel, E. Ogden, and C. E. Abbott, “Effect of Frequency on Let-Go Currents,” *Transactions of the AIEE*, vol. 62, 1943, pp. 745–750 ([IEEE record](https://doi.org/10.1109/T-AIEE.1943.5058642)). A 1982 Pennsylvania State University report for the U.S. Bureau of Mines, archived by the CDC, lists this paper separately from Dalziel’s waveform, impulse, perception, and fibrillation papers. [Bureau of Mines report, Appendix I](https://stacks.cdc.gov/view/cdc/234772/cdc_234772_DS1.pdf)
 
 **Interpretive correction:** “less neuromuscular sensitivity at high frequency” does not mean “high frequency is safe.” At higher frequencies, contact impedance changes, current paths and source coupling differ, and thermal injury can dominate as stimulation efficiency falls. IEC 60479-2 specifically covers sinusoidal current above $100\thinspace\mathrm{Hz}$, extension methods up to $150\thinspace\mathrm{kHz}$, and impulses including capacitor discharges. [IEC 60479-2:2019 scope](https://webstore.iec.ch/en/publication/63392)
+
+**Frequency factors are endpoint-specific.** IEC TS 60479-2:2007 §3.1 uses the 50/60 Hz threshold for the same effect as the reference. For example, §§4.2.2 and 4.3.2 discuss let-go, whereas §4.3.3 identifies a gap for fibrillation in that edition. Do not use a let-go multiplier to extrapolate a cardiac threshold. IEC TS 60479-1:2005+A1:2016 §§3.2, 4, 5.5 and 6.2 distinguish the AC endpoints, nonlinear body impedance and DC response. In particular, the AC let-go threshold does not transfer directly to steady DC.
 
 ### 2.4 Skin and internal impedance
 
@@ -572,7 +582,22 @@ $$
 
 so body energy already combines crest current and duration, and it can rank short impulses usefully when path, body resistance, and endpoint are held constant. The one-pole model of §3.3 supports that within limits: at equal $E_0$ and $R_\Sigma$, the peak $v_m$ at $\tau_s=0.1\tau_m$ or $10\tau_m$ is still 67% of its matched value, but at $0.01\tau_m$ or $100\tau_m$ it is only 26%. What does not follow is that *stored* energy ranks hazards across different source impedances, contact states, durations, or endpoints. That is the claim this section rejects. Dalziel’s formulas should not be used as present-day limits.
 
-IEC 60479-2 is a basic safety publication for standards committees, not a product acceptance test. It covers impulses from capacitor discharge; its published scope gives impulse durations from 0.1 ms up to and including 10 ms. Consult it rather than extending steady-state current boundaries into the millisecond domain by intuition, and check that the discharge falls inside that range: 470 µF through $1\thinspace\mathrm{k\Omega}$ has $\tau_s=0.47\thinspace\mathrm s$, so even after 10 ms the current retains about 98% of its initial value. Do not apply the short-impulse values to this long tail. Compare the shock duration as the standard defines it for a capacitor discharge, which is not necessarily $\tau_s$. [IEC 60479-2:2019](https://webstore.iec.ch/en/publication/63392)
+**Which duration belongs on the impulse chart?** [IEC TS 60479-2:2007](https://webstore.iec.ch/en/publication/2222) §§3.8–3.9 and 11.2, and [IEC 60479-2:2019 §3.9](https://cdn.standards.iteh.ai/samples/102313/18ea5a5451cf4f3bad4023ded332d0be/IEC-60479-2-2019.pdf#page=12), distinguish the RC time constant from the duration of a capacitor shock. For a positive exponential current, solve for the first fall to 5% of peak:
+
+$$
+\frac{i(t_i)}{I_0}=e^{-t_i/\tau_s}=0.05,
+\qquad t_i=\ln(20)\,\tau_s\approx 3\tau_s.
+$$
+
+At that instant 5% of the initial charge and 0.25% of the initial stored energy remain. The exponential time constant alone marks 36.8% of peak current. The 5% rule describes the waveform. It does not specify a safe residual voltage, a trip time or an IEC 62368-1 pulse duration.
+
+| Ideal discharge path | Time constant | Time to 5% | Within the 0.1–10 ms impulse duration range? |
+|---|---:|---:|---|
+| 1 µF through 3 kΩ (assessment) | 3 ms | 8.99 ms | Yes, by duration alone |
+| 470 µF through 1 kΩ | 470 ms | 1.41 s | No |
+| 470 µF through 10 kΩ (calculator default) | 4.7 s | 14.08 s | No |
+
+The [IEC 60479-2:2019 scope](https://webstore.iec.ch/en/publication/63392) covers specified conducted waveforms. Check waveform, path, timing and endpoint before applying any data. A bleeder discharging inside an enclosure does not itself establish human exposure. Do not extrapolate the short-impulse data to the long tails above.
 
 ### 3.5 Bleeder design with tolerance and fault analysis
 
@@ -607,6 +632,18 @@ Then evaluate capacitor tolerance, resistor tolerance, maximum operating voltage
 **When the window is empty.** A passive bleeder across a permanently energized link dissipates $P_d$ continuously, not only at switch-off. A large $C$, a high $V_0$, and a short $t_d$ can require tens of watts of standing loss (see the active exercise), so no $R_d$ may satisfy both bounds in practice. The usual trade-off is then a switched, or active, discharge: a resistor connected only when loss of supply or a stop command is detected. Standing loss nearly disappears, but the resistor must absorb the stored energy as a pulse, and the discharge now depends on detection, drive, a switch, and possibly an auxiliary supply. The mains X-capacitor case is a familiar small-scale example. [TI UCC25640x data sheet](https://www.ti.com/lit/ds/symlink/ucc256402.pdf)
 
 The switched path needs its own single-fault evaluation. At minimum apply: switch stuck open; switch stuck closed (the resistor then dissipates continuously); resistor open; detection failure or delay; loss of auxiliary supply or controller; and reconnection of the source during discharge. The time budget must include detection delay. A switched path that fails silently also needs a means of revealing the fault. Take the discharge criteria, and the conditions under which a component may be relied upon without a simulated fault, from the licensed standard.
+
+### Connector discharge and service access
+
+IEC 62368-1:2023 §5.5.2.2 applies when removing a connector exposes a capacitor voltage. Establish the actual terminal pair and effective capacitance. Do not assume that an internal DC link appears across the disconnected pins.
+
+- **Timing.** Start at connector disconnection with the input capacitor at peak charge. Use the least favourable switch position. The specified interval is 5 s for pluggable equipment type B and 2 s for other connectors.
+- **Acceptance.** In normal operation, apply Table 5 ES1 for an ordinary person and ES2 for an instructed person. In single fault, apply ES2 for both. For the large-capacitance row used here, this means 60 V for the first case and 120 V for the ES2 cases. Other capacitances can change the limits.
+- **Measurement.** The reference instrument presents 100 MΩ ±5 MΩ in parallel with at most 25 pF. An alternative method must give a similar result. Include probe loading, trigger error and switch position in the record.
+- **Component faults.** A discharge resistor or group meeting §5.5.6 is exempt from the simulated single fault of that resistor or group under §5.5.2.2. Table 29 identifies G.10.2 conditioning and G.10.6 overload testing for this application. Verify the evidence before claiming the exception. For IC discharge functions, review the alternatives in §5.5.2.2 and G.16. Opening a branch remains a useful design stress case.
+- **Tolerance.** Use rated capacitance plus tolerance for source classification under §5.2.2.3. IEC TR 62368-2:2025, commentary on §5.5.2.2, separately explains the 2 s connector measurement without adding X-capacitor tolerance. The lab sweeps high C and high R for design margin. This sweep does not replace the prescribed measurement.
+
+For the internal service example, evaluate the time to first access, continuing feeds, interlock behaviour, residual energy and the barrier after a fault. Derive the acceptance criteria from the governing product standard.
 
 ## Active exercise
 
@@ -742,6 +779,12 @@ $$
 Using $I_fZ_p$ as the loaded voltage is only an approximation when $|Z_p|\ll|Z_b|$. For a prospective (unloaded) voltage, remove the body branch and recalculate the source current. For a voltage source with series impedance $Z_s$, the loaded current is $I_f=V_s/(Z_s+(Z_p\parallel Z_b))$, where the parallel combination is evaluated first.
 
 **Web example.** A 24 V DC source has 4 Ω series resistance. A 0.2 Ω bond in parallel with a scenario 1 kΩ body gives about 1.14 V across the two paths and 1.14 mA through the body. An open bond leaves the 1 kΩ path alone, giving 23.9 V and 23.9 mA. Total current falls even as body current rises. These values describe the circuit before any trip and do not set limits. Check the complete fault loop, available fault current, protective-device operation and thermal stress.
+
+**Keep three measurements distinct.** The web model gives loaded voltage across a body resistance. Prospective touch voltage is measured without that body load. A protective bond test instead measures the drop along the specified bonding path under a prescribed test current.
+
+For IEC 62368-1:2023 §5.6.6, check the construction route before deciding whether a test is needed. For the mains case in §5.6.6.2(a), a protective current rating up to 25 A calls for twice that rating for 2 min with test voltage at most 12 V. Measure from the main protective earthing terminal to the protected point, excluding the external earthing conductor. Section 5.6.6.3 limits resistance to 0.1 Ω up to 25 A and voltage drop to 2.5 V above 25 A. The higher-current, DC and external-source test routes have their own conditions. The lab’s 0.2 Ω branch illustrates current division and would exceed the 0.1 Ω criterion if it represented the tested bond in the first case.
+
+For touch current, §§5.7.1–5.7.5 distinguish earthed and unearthed parts, supply and fault conditions, and the applicable IEC 60990:2016 network. Section 5.7.2.1 calls for peak indication on the specified network outputs and allows RMS indication for a sinusoid. The two-contact skin model is not a measurement network.
 
 ### 4.3 Disconnect
 
@@ -952,7 +995,16 @@ A $1.0\thinspace\mu\mathrm F$ capacitor charged to $1.5\thinspace\mathrm{kV}$ is
 
 ## Citation status
 
-Review record, 2026-12-23. The latest pass confirmed the IEC catalogue records, the Table 4 correction and indicative class descriptions in the ANSI-hosted preview, and the impedance discussion in the VDE-hosted preview. Historical paper checks below include earlier repository findings. Some DOI, archive and abstract links could not be reopened. Treat historical numbers as attributed context only. “Verified” means the cited fact was confirmed in the source itself or in a publisher, database, or official-preview record of it. “Verified from secondary source” means that only a later work citing it was seen. Neither means that the full text of a paywalled paper or standard was read.
+**Clause review • 2026-12-23.** The following checks use the supplied documents. Only the indicated topics were checked. No standards PDFs are distributed with the course.
+
+| Document reviewed | Coverage and limits |
+|---|---|
+| IEC 62368-1:2023, Edition 4.0, May 2023 | §§5.2–5.3, Table 5, §§5.5.2.2 and 5.5.6, Table 29, §§5.6.6 and 5.7.1–5.7.5. The supplied copy does not identify the August 2025 correction. Confirm corrected Table 4 before any steady-state decision. |
+| IEC TR 62368-2:2025, Edition 4.0 | Clean text accompanying the redline, commentary on §5.5.2.2, pp. 69–70. Explanatory guidance only. |
+| IEC TS 60479-1:2005 + AMD1:2016, Edition 4.1 | Consolidated final text, §§3.2, 4, 5.5 and 6.2. Historical support for the physiology discussion. The later 2018 standard is separately referenced below. |
+| IEC TS 60479-2:2007, Edition 3.0 | §§1, 3.1, 3.8–3.9, 4 and 11. Historical edition. The 2019 scope and §3.9 were checked separately. |
+
+The bibliography below also includes earlier repository checks. Some historical article links could not be reopened. A catalogue or abstract check does not imply full-text review.
 
 | Source | Status | What was checked |
 |---|---|---|
@@ -961,7 +1013,7 @@ Review record, 2026-12-23. The latest pass confirmed the IEC catalogue records, 
 | IEC 62368-1:2023, Table 4 correction | Verified | Same preview, foreword: the correction concerns Table 4. The changed values were not visible and are not given here |
 | IEC 60479-1:2018, dependence on magnitude and duration; impedance factors; animal and human evidence | Verified | [BSI summary](https://knowledge.bsigroup.com/products/effects-of-current-on-human-beings-and-livestock-general-aspects) of the same standard; edition and date from the [IEC webstore](https://webstore.iec.ch/en/publication/62980) |
 | IEC 60479-1:2018, nonlinear voltage–current relationship and impedance factors | Verified | [IEC preview via VDE](https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60479-1%7Bed1.0%7Den.pdf), Scope, p. 9 |
-| IEC 60479-2:2019, scope and 0.1–10 ms impulse range | Verified | [IEC webstore abstract](https://webstore.iec.ch/publication/63392) |
+| IEC 60479-2:2019 | Scope and §3.9 verified | [IEC record](https://webstore.iec.ch/en/publication/63392) and [IEC preview, printed p. 10](https://cdn.standards.iteh.ai/samples/102313/18ea5a5451cf4f3bad4023ded332d0be/IEC-60479-2-2019.pdf#page=12). The 5% definition agrees with the 2007 TS. |
 | Lapicque 1909, volume 67 | Verified from secondary source | [*Nature*, 1924](https://www.nature.com/articles/113427a0.pdf) |
 | Irnich 2010 | Verified from secondary source, incomplete | Article confirmed only through another work’s [reference list](https://www.biopac.com/wp-content/uploads/Long-Cockroach-Stim-Poster.pdf); publisher page not opened; volume and pages not given |
 | Weiss 1901 | Verified from secondary source, one discrepancy | Volume 35 agrees across sources. Pages are 413–446 in [one reference list](https://www.thieme-connect.com/products/ejournals/linkout/10.1055/s-2007-977727/id/22) and 413–464 in [another](https://doi.org/10.1007%2Fs00422-007-0189-6); original not seen |

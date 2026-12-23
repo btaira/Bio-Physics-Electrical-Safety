@@ -194,7 +194,7 @@ test('limiting resistor holds the current through |R + Z|', () => {
 test('every function returns null for bad values in any position', () => {
   const valid = {
     rcThreshold: [1, 1, 1], rcChronaxie: [1], weissThreshold: [1, 1, 1], capEnergy: [1, 1], capCharge: [1, 1],
-    peakCurrent: [1, 1], tau: [1, 1], residual: [1, 1, 1, 1], bodyEnergy: [1, 1, 1, 2], bleederMax: [1, 2, 1, 1, 0.1, 0.1],
+    peakCurrent: [1, 1], tau: [1, 1], timeToFivePercent: [1, 1], residual: [1, 1, 1, 1], bodyEnergy: [1, 1, 1, 2], bleederMax: [1, 2, 1, 1, 0.1, 0.1],
     bleederPower: [1, 1], membrane: [1, 1, 2], membranePeakTime: [1, 2], bodyImpedance: [1, 1, 1, 1],
     cornerFrequency: [1, 1], faultSplit: [24, 4, 0.2, 1000], limitingResistor: [1, 1, { re: 1, im: 0 }],
   };
@@ -379,4 +379,27 @@ test('switched 680 Ω survivor and summative discharge example', () => {
 test('series resistor rejects invalid complex impedances', () => {
   for (const z of [{}, { re: -1, im: 0 }, { re: 1, im: NaN }])
     assert.equal(Calc.limitingResistor(12, .005, z), null);
+});
+
+test('IEC 60479-2 §3.9 uses 5% of peak current, independently of elapsed time', () => {
+  const t = Calc.timeToFivePercent(3000, 1e-6);
+  close(t, 0.00898719682066, 1e-10);
+  close(Calc.residual(1500, 3000, 1e-6, t) / 3000, .025, 1e-11);
+  assert.equal(Calc.timeToFivePercent(0, 1), null);
+  assert.equal(Calc.timeToFivePercent(1, 0), null);
+  const assessment = runApp({'cap-c': 1, 'cap-r': 3000, 'cap-v': 1500, 'cap-t': 0});
+  assert.equal(assessment('cap-t5'), '8.987');
+  assert.match(assessment('cap-explain'), /within/);
+  assert.match(runApp()('cap-explain'), /outside/);
+  assert.equal(runApp({'cap-v': 0})('cap-t5'), 'N/A');
+  assert.equal(runApp({'cap-c': ''})('cap-t5'), '—');
+});
+
+test('connector comparison and design verdict use distinct criteria', () => {
+  const example = runApp({'bl-r': 1700});
+  assert.ok(+example('bl-res') < 60);
+  assert.ok(+example('bl-open') > 120);
+  const margin = runApp({'bl-r': 1300});
+  assert.ok(+margin('bl-open') > 60 && +margin('bl-open') < 120);
+  assert.match(margin('bl-verdict'), /One open branch misses/);
 });

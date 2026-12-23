@@ -5,7 +5,7 @@
 **How to read these answers**
 
 - Every classification is **provisional**. It is a statement of what to test, not a result. Take all limits, measurement networks, and test conditions from the licensed table in the governing edition.
-- 60 V in 2 s, 5 mA, and all impedance values are teaching figures, not normative limits.
+- The internal 60 V in 2 s target, 5 mA example and model impedances are teaching inputs. A connector can have a separate requirement with the same numbers under specific conditions. See Session 3, answer 5.
 - Numbers are computed from the module’s equations and rounded for display. Accept answers within about 1%.
 - Items marked **Added** are not in the curriculum text. They were written for this key.
 
@@ -23,7 +23,7 @@ Only four of the seven listed items are sources. The enclosure, connectors, and 
 |---|---|---|---|---|---|---|---|
 | AC mains | Mains supply; provisional ES3 for this exercise | Normal operation, damaged cord or basic insulation | Finger to live part, return through earth | Hand–foot path through the thorax | Let-go failure, ventricular fibrillation | Reinforced insulation, or basic insulation plus protective bond and disconnection | Accessibility probe, electric strength, bond impedance, clearing time |
 | Isolated 24 V rail | Isolated secondary; class 1 candidate | Single fault: primary-to-secondary insulation or regulator | Both poles, or one pole plus earth if isolation fails | Hand–hand, wet contact | Perception or reaction; local burn if a ring shorts the rail | Reinforced isolation, overvoltage and current limiting | Output voltage and current in normal, abnormal, and single-fault states, against the licensed limits |
-| 400 V DC link | 470 µF, 37.6 J, 0.188 C; class 3 candidate | After unplugging, bleeder open | Contact across link terminals through the service opening | Hand–hand path | Strong muscle reaction, fibrillation, contact burn | Bleeder plus interlocked internal enclosure | Residual voltage against time, with one bleeder branch opened |
+| 400 V DC link | 470 µF, 37.6 J, 0.188 C; initially ES3 under IEC 62368-1 Table 5 at the isolated capacitor terminals | After unplugging, bleeder open | Contact across link terminals through the service opening | Hand–hand path | Strong muscle reaction, fibrillation, contact burn | Bleeder plus interlocked internal enclosure | Residual voltage against time, with one bleeder branch opened |
 | Supercapacitor backup rail | Low voltage, very low source impedance, long hold-up; class set by voltage and by available power | Service, with input power removed | Tool or ring across terminals | Fingers, eyes | Contact burn, arc, ignition; shock is probably not the governing endpoint | Insulated terminals, fusing, discharge means, instruction | Short-circuit current, stored energy, residual voltage, fuse clearing |
 | Metal enclosure | Not a source. The source behind it is the mains or the DC link, class 3 candidate | Single fault: basic insulation fails (bond and disconnection must act), **or** protective earth opens (basic insulation must hold). If independent, both together are a double fault. Also assess touch voltage during clearing with an intact bond and check for a shared cause | Hand on enclosure, other hand or feet earthed | Hand–hand or hand–foot path | Let-go failure, fibrillation, if touch voltage and duration are sufficient, including before clearing | Protective bond plus disconnection, or reinforced insulation | Bond impedance, touch current with earth open, clearing time |
 | User connectors | Any rail reachable at the pins, including a front end driven by a failed regulator | Normal use, miswire, single fault | Finger or cable shield to pin | Hand–hand path, or hand to earthed enclosure | Perception, pain, reaction; worse if a hazardous rail crosses over | Separation, series limiting, recessed contacts | Prescribed touch-current and voltage measurement at each pin, with limiter faults applied |
@@ -33,7 +33,7 @@ Only four of the seven listed items are sources. The enclosure, connectors, and 
 
 ## Retrieval check
 
-1. **Why is $E_0=\tfrac12CV^2$ necessary but insufficient?** It bounds the energy the source can deliver, so it shows whether a stored-energy hazard is credible. It does not give the current, the time course, the body’s share of the energy, the path, or whether the part is accessible. Shock classification depends on voltage or current, waveform, duration, state, and the prescribed measurement network.
+1. **Why is $E_0=\tfrac12CV^2$ useful but insufficient?** Stored energy bounds the energy available from an isolated capacitor. For classification under IEC 62368-1:2023 §5.2.2.3, use charging voltage and rated capacitance plus tolerance. At 564 µF and 400 V the source exceeds Table 5’s ES2 ceiling of 120 V and is ES3. Contact path, exposure time and accessibility determine separate questions about injury and safeguards.
 2. **Three blocks for a wet hand on a damaged mains cord.** Source: the mains supply, with low impedance and unlimited duration until something disconnects it. Transfer: broken insulation, a wet low-resistance contact, and a return path through earth. Body part: name it, for example forearm flexors (let-go) and heart (fibrillation) on a hand–foot path. “The person” is not a sufficient answer.
 3. **Source class versus safeguard claim.** A source class describes what the source could do to a body, in stated conditions, with no credit for protection in the way. A safeguard claim says that a named barrier or function prevents or limits transfer, under stated faults, with evidence. An ES3 source stays ES3 behind good insulation.
 
@@ -160,7 +160,11 @@ Worst case is $C$ at +20% and every resistor at +5%. The first design fails beca
 
 A passive answer (two 1.69 kΩ branches) also earns full marks if the 189 W is stated and defended.
 
-**5. Why the target is a design example.** The 60 V and 2 s were chosen to make the arithmetic concrete. Compliance needs the licensed standard’s own limit for this capacitance, voltage, and accessibility; the conditions for when the clock starts; the person class; the specified measurement network; the single-fault conditions; and a measurement on the product. A calculation shows that a design is plausible. It does not show that it conforms.
+**5. Why the target is a design example.** The exercise gives an internal DC link. It does not say that unplugging exposes that capacitor voltage at the connector. Require students to identify the access mechanism before selecting the limit.
+
+For comparison, assume the same capacitance and voltage appear directly at an in-scope connector other than the type B case. IEC 62368-1:2023 §5.5.2.2 and Table 5 then give 60 V at 2 s for ordinary-person access in normal operation and 120 V at 2 s under single fault. An instructed person has the ES2 limit in both cases. Use 5 s for pluggable equipment type B. Check §5.5.6 before assuming a resistor fault is required.
+
+**Why the distinction matters.** At high tolerance, the default 2.20 kΩ equivalent leaves 86.2 V intact and 186 V with one branch open. These exceed 60 V and 120 V respectively. Two 3.40 kΩ branches give 54.9 V intact but 148.1 V with one open. The latter still exceeds 120 V. These are model comparisons. The course deliberately holds both states to its own 60 V design target.
 
 ## Concept check: rank three capacitors
 
@@ -257,7 +261,7 @@ about 100 times worse. The probabilities are invented for illustration. The reme
 | Door open removes hazardous access | Open door in every operating state | Access probe, timer, voltage probe | Contactor opens; residual voltage at first possible access | Licensed table, person class | Time to reach the terminals |
 | Loss of controller power is protective | Remove auxiliary supply under load | Oscilloscope | Contactor drops out; discharge starts | Design safety requirement | Hold-up time variation |
 
-**Instrument loading.** A 10 MΩ meter on 470 µF has a 4700 s time constant, so it changes the voltage only about 0.043% in 2 s with no other discharge path. On a 1 µF capacitor the same meter has a 10 s time constant and pulls 1500 V down to about 1228 V in 2 s, enough to hide part of an open-bleeder fault.
+**Instrument loading.** A 10 MΩ meter on 470 µF has a 4700 s time constant, so it changes the voltage only about 0.043% in 2 s with no other discharge path. On a 1 µF capacitor the same meter has a 10 s time constant and pulls 1500 V down to about 1228 V in 2 s, enough to hide part of an open-bleeder fault. For an applicable IEC 62368-1 §5.5.2.2 connector measurement, the reference input is 100 MΩ ±5 MΩ in parallel with no more than 25 pF. The 10 MΩ example illustrates loading only.
 
 **Timing uncertainty.** For a 680 Ω survivor at worst-case tolerance, the voltage near 60 V falls at about 149 V per second. A 10 ms timing error is therefore worth about 1.5 V.
 
@@ -345,7 +349,7 @@ One point for each distinct, explained reason, up to three:
 - Skin and contact are nonlinear and may break down at 500 V to 1500 V, so the current itself is uncertain.
 - Let-go, perception, and energy figures belong to other endpoints and cannot be substituted.
 
-A complete answer says where to look instead: impulse data in IEC 60479-2, checking that the waveform lies within its scope. Use the standard’s own definition of shock duration for a capacitor discharge, which is not necessarily $\tau_s$.
+**Duration check.** IEC TS 60479-2:2007 §3.9 and IEC 60479-2:2019 §3.9 use the time for current to fall to 5% of peak. For this exponential, $t_i=\tau_s\ln(20)=8.99\ \mathrm{ms}$, approximately $3\tau_s$. At that time the current is 25 mA. The duration is within 0.1–10 ms, but that fact alone establishes neither a cardiac probability nor a product safety classification.
 
 ## Question 4 (4 points)
 

@@ -61,14 +61,15 @@ node -e 'const fs=require("fs"),vm=require("vm"),h=fs.readFileSync("index.html",
 - MathML instead of a maths library, so there is no runtime dependency.
 - Strength–duration curves are named by form (exponential RC, hyperbolic Weiss), because sources disagree on which one is “Lapicque”.
 
-**Verified** — The test suite checks calculations against worked values, physical identities and numerical integration, including bonding and the open-branch fault. The IEC 62368-1 Table 4 correction and IEC 60479-1 nonlinear impedance statement were checked in published previews.
+**Verified** — The test suite checks calculations against worked values, physical identities and numerical integration, including bonding and the open-branch fault. The IEC 62368-1 Table 4 correction and IEC 60479-1 nonlinear impedance statement were checked in published previews. The curriculum records the specific clauses reviewed in four supplied IEC documents, including the historical editions of IEC TS 60479. The 2019 capacitor shock-duration definition was checked separately.
 
-**Not verified:** some curriculum citations (see “Citation status” in the curriculum). The answer key's numbers were recomputed independently on 2026-12-23 and selected answers now have regression tests. Dalziel's frequency data has not been digitized from the original paper, so no curve is drawn for it.
+**Not verified:** some curriculum citations (see “Citation status” in the curriculum). The answer key's numbers were recomputed independently on 2026-12-23 and selected answers now have regression tests. Dalziel's frequency data has not been digitized from the original paper, so no curve is drawn for it. The original May 2023 IEC 62368-1 file does not establish the corrected Table 4 values. Full later editions of IEC 60479 and product-specific national deviations were outside this check.
 
 **Next:** check original historical sources before plotting volunteer data. The curriculum lists additional proposed figures, including expanded versions of the web diagrams.
 
 **Changes**
 
+- v0.3.1 (2026-12-23) — Verified selected IEC clauses, distinguished connector discharge from internal access, added the 5% current time and corrected the assessment duration.
 - v0.3.0 (2026-12-23) — Light illustrated sessions, interactive bonding example, separate thermal and discharge tolerance cases, clarified scope and common-cause assumptions.
 - v0.2.0: static page, corrected content, worked answers, bleeder calculator, figures 2A, 3B and 3D, tests.
 - v0.1.0: original curriculum and ChatGPT Sites app (commit `9e37e9e`).
