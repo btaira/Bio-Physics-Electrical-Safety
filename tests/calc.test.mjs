@@ -196,6 +196,7 @@ test('every function returns null for bad values in any position', () => {
     rcThreshold: [1, 1, 1], rcChronaxie: [1], weissThreshold: [1, 1, 1], capEnergy: [1, 1], capCharge: [1, 1],
     peakCurrent: [1, 1], tau: [1, 1], timeToFivePercent: [1, 1], residual: [1, 1, 1, 1], bodyEnergy: [1, 1, 1, 2], bleederMax: [1, 2, 1, 1, 0.1, 0.1],
     bleederPower: [1, 1], membrane: [1, 1, 2], membranePeakTime: [1, 2], bodyImpedance: [1, 1, 1, 1],
+    storedEnergyLimit: [400], capClass: [1, 1], es1Current: [50],
     cornerFrequency: [1, 1], faultSplit: [24, 4, 0.2, 1000], limitingResistor: [1, 1, { re: 1, im: 0 }],
   };
   assert.deepEqual(Object.keys(valid).sort(), [...Object.keys(Calc)].sort());
@@ -420,7 +421,7 @@ test('connector comparison and design verdict use distinct criteria', () => {
 /* ---- The curriculum and the page carry the same lessons ---- */
 const curriculum = readFileSync(file('curriculum/The_Bio-Physics_of_Electrical_Safety.md'), 'utf8');
 const lessons = [...curriculum.matchAll(/^# Session (\d) — (.+)\n([\s\S]*?)(?=^---$)/gm)].map(([, n, title, body]) => {
-  const rows = [...body.matchAll(/^\| (\d\.\d) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$/gm)].map(m => m.slice(1).map(x => x.trim()));
+  const rows = [...body.matchAll(/^\| (\d\.\d) \| ([^|]+) \| ([^|]+) \|$/gm)].map(m => m.slice(1).map(x => x.trim()));
   const sections = body.split(/^### /m).slice(1).map(p => {
     const [, id, name, text] = p.match(/^(\d\.\d) (.+)\n([\s\S]*)$/);
     return { id, name, text };
@@ -430,20 +431,10 @@ const lessons = [...curriculum.matchAll(/^# Session (\d) — (.+)\n([\s\S]*?)(?=
 const decode = s => s.replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(d)).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const inner = s => decode(s.replace(/<[^>]+>/g, '')).trim();
 
-test('each overview lists exactly the sections that follow, in order and on time', () => {
+test('each overview lists exactly the sections that follow, in order', () => {
   assert.equal(lessons.length, 4);
   for (const { n, rows, sections } of lessons) {
-    assert.deepEqual(rows.map(r => [r[0], r[2]]), sections.map(s => [s.id, s.name]), `curriculum session ${n}`);
-    let clock = 0;
-    for (const [id, minutes] of rows) {
-      if (minutes === 'After class') continue;
-      const [from, to] = minutes.split('–').map(Number);
-      assert.equal(from, clock, `${id} starts when the previous section ends`);
-      assert.ok(to > from, id);
-      clock = to;
-    }
-    assert.equal(clock, 60, `session ${n} fills 60 minutes`);
-
+    assert.deepEqual(rows.map(r => [r[0], r[1]]), sections.map(s => [s.id, s.name]), `curriculum session ${n}`);
     const region = html.match(new RegExp(`<!-- lesson:${n} -->[\\s\\S]*<!-- /lesson:${n} -->`))[0];
     const table = [...region.split('</tbody>')[0].matchAll(/<tr><td>([\s\S]*?)<\/td><\/tr>/g)].map(m => m[1].split('</td><td>').map(inner));
     assert.deepEqual(table, rows, `page overview, session ${n}`);
@@ -468,4 +459,40 @@ test('the page carries the full text of every curriculum section', () => {
     assert.equal(letters(decode(shown.replace(/<[^>]+>/g, ''))), written, `section ${s.id}: run "npm run build"`);
   }
   assert.doesNotMatch(markup, /Instructor\./);
+});
+
+test('the site gives no session or section timing', () => {
+  // Durations inside the lessons (a 2 min bond test, a 2 s discharge) are engineering, so look only at labels
+  const labels = [...html.matchAll(/<p class="(?:tag|eyebrow)">[\s\S]*?<\/p>|<div class="course-meta">[\s\S]*?<\/div>/g)].map(m => m[0]).join(' ');
+  assert.ok(labels.length > 500);
+  assert.doesNotMatch(labels, /\d\s*(?:min|minutes|hours?)\b/i);
+  assert.doesNotMatch(html, /<th>Minutes/);
+});
+
+test('limits: stored energy, capacitor class and ES1 current', () => {
+  assert.deepEqual([0, 99.9, 100, 399, 400, 1500].map(Calc.storedEnergyLimit), [100, 100, 1, 1, 0.25, 0.25]);
+  assert.equal(Calc.storedEnergyLimit(-1), null);
+  assert.deepEqual([60, 60.1, 120, 120.1].map(V => Calc.capClass(470e-6, V)), [1, 2, 2, 3]);
+  assert.equal(Calc.capClass(300e-9, 400), 3);
+  assert.equal(Calc.capClass(299e-9, 400), null);
+  close(Calc.es1Current(0), 2e-3); close(Calc.es1Current(50), 0.5e-3); close(Calc.es1Current(1000), 0.5e-3);
+  close(Calc.es1Current(1e4), 5e-3); close(Calc.es1Current(1e5), 50e-3); close(Calc.es1Current(1e6), 50e-3);
+});
+
+test('calculators judge against a named limit and say why', () => {
+  assert.match(runApp()('cap-judge'), /above 0\.25 J.*150\.4 times the threshold.*reflex.*over the 120 V.*ES3: capable of injury/);
+  assert.match(runApp({ 'cap-v': 48, 'cap-c': 32600 })('cap-judge'), /above 100 J.*under the threshold.*within the 60 V ES1/);
+  assert.match(runApp()('z-judge'), /within the 0\.5 mA ES1 limit/);
+  assert.match(runApp({ 'z-f': 10000 })('z-judge'), /over the 5 mA ES1 limit/);
+  assert.match(runApp()('bl-verdict'), /over the 120 V ES2 ceiling/);
+});
+
+test('the 37.6 J case and the limits table use consistent numbers', () => {
+  const E = Calc.capEnergy(470e-6, 400);
+  close(E / Calc.storedEnergyLimit(400), 150.4, 1e-9);
+  close(2 * E / 48 ** 2, 32.64e-3, 1e-3);
+  close(Calc.capEnergy(470e-6, Calc.residual(400, 2200, 470e-6, 1)), 5.434, 1e-3);
+  close(0.4 / Math.sqrt(6), 0.1633, 1e-3);
+  close(Calc.faultSplit(230, 4, 0.2, 1000, false).touch, 10.95, 1e-3);
+  close(Calc.faultSplit(230, 4, 0.2, 1000, true).body, 0.2291, 1e-3);
 });

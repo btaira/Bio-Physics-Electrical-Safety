@@ -1,13 +1,13 @@
 # The Bio-Physics of Electrical Safety
 
-A four-hour graduate intensive on energy-based electrical hazards: hazard models, electrophysiology, capacitor discharge and safeguard design. It is for engineering graduate students and product-safety engineers, and for the people who teach them.
+A graduate intensive in four sessions on energy-based electrical hazards: hazard models, electrophysiology, capacitor discharge and safeguard design. It is for engineering graduate students and product-safety engineers, and for the people who teach them.
 
 - `index.html`: the course site. It carries the full lesson text, with four calculators, three live plots and interactive diagrams.
 - `curriculum/`: the same lessons in Markdown, plus instructor notes, answer key and sources. The site’s lessons are generated from it.
 
 **Safety boundary.** No intentional human-current demonstrations. Use simulation, isolated low-energy instrumentation, or passive phantoms.
 
-**Limits.** This is teaching material, not a compliance tool. The calculators evaluate idealized models. They do not classify energy sources, set limits, or show that a product is safe. Use the governing edition of each standard for that. The 60 V in 2 s bleeder target is a design example.
+**Limits.** This is teaching material, not a compliance tool. The calculators evaluate idealized models and compare the results with published limits. That comparison is for learning: it does not classify a real energy source or show that a product is safe. Use the governing edition of each standard for that. The 60 V in 2 s bleeder target is a design example.
 
 **Teaching editions.** The examples use IEC 62368-1:2023 as published in May 2023, IEC TS 60479-1:2005+AMD1:2016 and IEC TS 60479-2:2007.
 
@@ -47,7 +47,8 @@ npm run build
 node --test
 ```
 
-- Each session has an overview table. Every row must match a section heading below it, in number, title and order. The build stops if they differ, and a test checks that the minutes add up to 60.
+- Each session has an overview table. Every row must match a section heading below it, in number, title and order. The build stops if they differ, and a test checks the published page too.
+- Every judgment (“safe,” “too high,” “misses”) states the value, the limit, its source and why crossing it matters. The limits are collected in Section 1.3.
 - Write equations as `$...$` or `$$...$$`. The build converts them to MathML.
 - A blockquote that starts with `**Instructor.**` stays in the Markdown and off the site.
 - `<!-- site:NAME -->` places an interactive part. The parts themselves are in `index.html` between `widget:NAME` comments, so edit them there. Anything else between the `lesson:N` comments is overwritten.
@@ -81,6 +82,7 @@ node -e 'const fs=require("fs"),vm=require("vm"),h=fs.readFileSync("index.html",
 
 **Changes**
 
+- v0.5.0 (2026-12-24) — Every judgment now has a limit, a source and a reason, including why 37.6 J at 400 V is unsafe. Added a limits table and limit checks in the calculators. Removed all timing.
 - v0.4.0 (2026-12-24) — Rewrote the curriculum so every timed section contains the material to teach, matched each overview to its sections, and put the full lessons on the site.
 - v0.3.2 (2026-12-23) — Based the lessons on the supplied IEC editions, added a steady DC example and documented the correction and pulse-train gaps.
 - v0.3.1 (2026-12-23) — Verified selected IEC clauses, distinguished connector discharge from internal access, added the 5% current time and corrected the assessment duration.

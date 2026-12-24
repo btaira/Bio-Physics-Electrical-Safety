@@ -125,7 +125,8 @@ details>div{padding:5px 22px 20px;border-top:1px solid var(--line);color:var(--t
 .lesson{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:0 56px;padding-inline:var(--gutter);border-bottom:1px solid var(--line)}
 .lesson:focus{outline:none}
 .lesson{scroll-margin-top:68px}
-.overview td:nth-child(-n+2),.overview th:nth-child(-n+2){min-width:0;white-space:nowrap}
+.judge{border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:0;font-size:16px;line-height:1.5}.judge:empty{display:none}
+.overview td:first-child,.overview th:first-child{min-width:0;white-space:nowrap}
 .lesson .chapter{padding-inline:0}
 .lesson .chapter:last-child{border-bottom:0}
 .lesson .exercise{background:none}
@@ -368,7 +369,7 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
 <h1 class="vh title">The Bio-Physics of Electrical Safety</h1>
 <header class="topbar">
   <a class="brand" href="#session-1"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#00675f"/><path d="M5 22h8l5-13 5 22 4-13 3 4h5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Bio<span>Physics</span><b>Electrical Safety Lab</b></a>
-  <div class="course-meta">Graduate intensive <i></i> 4 hours</div>
+  <div class="course-meta">Graduate intensive <i></i> 4 sessions</div>
   <div class="progress js-only" id="progress" role="progressbar" aria-label="Sessions complete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>0%</span> complete</div>
 </header>
 <div class="shell">
@@ -387,7 +388,7 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
 <!-- ============ SESSION 1 ============ -->
 <section class="session" id="session-1" aria-labelledby="title-1">
   <div class="hero">
-    <p class="eyebrow"><span>SESSION 01</span><i></i>FOUNDATIONS / 60 MIN</p>
+    <p class="eyebrow"><span>SESSION 01</span><i></i>FOUNDATIONS</p>
     <h2 id="title-1" tabindex="-1">Energy models &amp; <em>hazard classification</em></h2>
     <p class="thesis">A 400 V DC link can stay charged after you unplug it. Trace how energy could reach a person and where a safeguard could interrupt the path.</p>
     <div class="actions"><a class="explore" href="#lesson-1">Explore the model <span aria-hidden="true">↓</span></a></div>
@@ -404,7 +405,7 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
 </ol></nav>
 <div class="lesson-body">
 <section class="chapter prose overview" aria-labelledby="overview-1">
-<p class="tag">Session 1 · 60 minutes</p>
+<p class="tag">Session 1</p>
 <h3 id="overview-1">What this session covers</h3>
 <p>Replace the question “Is this voltage dangerous?” with a better one: what source can transfer what energy, by what mechanism, to which body part, and under which operating and fault conditions?</p>
 <p><strong>By the end you can:</strong></p>
@@ -414,45 +415,88 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
 <li>classify a simple source and explain why its class is not the same as its risk in use.</li>
 </ul>
 
-<div class="table"><table><thead><tr><th>Section</th><th>Minutes</th><th>Topic</th><th>Format</th></tr></thead><tbody>
-<tr><td>1.1</td><td>0–7</td><td><a href="#s1-1">The unplugged DC link</a></td><td>Opening case</td></tr>
-<tr><td>1.2</td><td>7–18</td><td><a href="#s1-2">The three-block model</a></td><td>Lesson</td></tr>
-<tr><td>1.3</td><td>18–33</td><td><a href="#s1-3">Injury endpoints and source classes</a></td><td>Lesson</td></tr>
-<tr><td>1.4</td><td>33–44</td><td><a href="#s1-4">How path and state change the hazard</a></td><td>Three contact scenarios</td></tr>
-<tr><td>1.5</td><td>44–55</td><td><a href="#s1-5">Build an energy inventory</a></td><td>Exercise</td></tr>
-<tr><td>1.6</td><td>55–60</td><td><a href="#s1-6">Check your understanding</a></td><td>Three questions</td></tr>
+<div class="table"><table><thead><tr><th>Section</th><th>Topic</th><th>Format</th></tr></thead><tbody>
+<tr><td>1.1</td><td><a href="#s1-1">The unplugged DC link</a></td><td>Opening case</td></tr>
+<tr><td>1.2</td><td><a href="#s1-2">The three-block model</a></td><td>Lesson</td></tr>
+<tr><td>1.3</td><td><a href="#s1-3">Injury endpoints and source classes</a></td><td>Lesson</td></tr>
+<tr><td>1.4</td><td><a href="#s1-4">How path and state change the hazard</a></td><td>Three contact scenarios</td></tr>
+<tr><td>1.5</td><td><a href="#s1-5">Build an energy inventory</a></td><td>Exercise</td></tr>
+<tr><td>1.6</td><td><a href="#s1-6">Check your understanding</a></td><td>Three questions</td></tr>
 </tbody></table></div>
 </section>
 <section class="chapter prose" id="s1-1" tabindex="-1" aria-labelledby="hs1-1">
-<p class="tag">1.1 · 0–7 min · Opening case</p>
+<p class="tag">1.1 · Opening case</p>
 <h3 id="hs1-1">The unplugged DC link</h3>
 <p>A technician switches off a power supply, pulls the mains plug and opens the service cover. The indicator light is out. Inside, a 470 µF capacitor on the DC link was charged to 400 V a moment ago.</p>
 <p><strong>Predict before you read on.</strong> Is the unit safe to touch now that it is unplugged?</p>
-<p>It is not safe to assume so. Unplugging removes the supply, not the energy already stored. The capacitor holds</p>
+<p>It is not. Unplugging removes the supply, not the energy already stored. The capacitor holds</p>
 <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>C</mi><msubsup><mi>V</mi><mn>0</mn><mrow><mspace width="0.17em"></mspace><mn>2</mn></mrow></msubsup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false">(</mo><mn>470</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>400</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>37.6</mn><mtext> </mtext><mi mathvariant="normal">J</mi></mrow><annotation encoding="application/x-tex">E_0=\frac12CV_0^2=\frac12(470\times10^{-6})(400)^2=37.6\thinspace\mathrm J</annotation></semantics></math></div>
-<p>and keeps it until something discharges it. Whether anything does depends on one component: the bleeder resistor across the capacitor.</p>
+<p>and keeps it until something discharges it.</p>
+<p><strong>Is 37.6 J safe or unsafe?</strong> A number of joules is neither until you compare it with a limit, and the limit depends on the voltage. At 400 V, 37.6 J is unsafe to touch:</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>Time after unplugging</th>
+<th>Limit and source</th>
+<th>This capacitor</th>
+<th>Why the limit matters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>0.25 J</strong> stored, at 400 V or more (NFPA 70E, Article 360)</td>
+<td>37.6 J: <strong>150 times the limit</strong></td>
+<td>Around here a shock starts to cause a violent reflex: a jerk, a fall, a hand thrown into something</td>
+</tr>
+<tr>
+<td><strong>About 10 J</strong>, for shocks from about 400 V up (US national-laboratory classification)</td>
+<td>37.6 J: <strong>3.8 times the limit</strong></td>
+<td>Muscle contraction alone can injure. The same paper puts the lowest probable fibrillation energy at 25 to 50 J, if the shock lands at the wrong moment in the heartbeat</td>
+</tr>
+<tr>
+<td><strong>120 V</strong> on a capacitor of 300 nF or more, the ES2 ceiling (IEC 62368-1 Table 5)</td>
+<td>400 V: <strong>3.3 times the limit</strong></td>
+<td>Above ES2 the source is ES3: capable of injury</td>
+</tr>
+<tr>
+<td><strong>100 J</strong> for a contact burn from a short circuit (US national-laboratory guidance)</td>
+<td>37.6 J: under</td>
+<td>Skin burns from a shorting tool or ring become the main concern above this. Sparks can still injure eyes</td>
+</tr>
+</tbody></table></div>
+<p>Sources: <a href="https://www-group.slac.stanford.edu/esh/eshmanual/references/electricalReqHazEnergyThresholds.pdf" target="_blank" rel="noopener">NFPA 70E thresholds as summarized by SLAC</a>; <a href="https://www.osti.gov/servlets/purl/956350" target="_blank" rel="noopener">hazard classification paper, 2009</a>; <a href="https://www.jlab.org/sites/default/files/training/Capactitor%20Safety%20KD%20Final.pdf" target="_blank" rel="noopener">Jefferson Lab capacitor safety</a>; IEC 62368-1:2023 §5.2.2.3.</p>
+<p><strong>Why voltage decides.</strong> The same 37.6 J held at 48 V (in a 32.6 mF bank) passes both electrical tests: 48 V is under the 60 V ES1 ceiling, and below 100 V the stored-energy threshold is 100 J. Skin is not what makes 48 V acceptable. A large contact could still pass about 19 mA, which would be felt strongly, but the standard accepts up to 60 V DC as class 1. At 400 V the body offers much less resistance: IEC TS 60479-1 gives a median hand-to-hand body impedance of about 950 Ω at that voltage, so nearly all the energy can be delivered, in about a second and a half.</p>
+<p><strong>What would make it safe to touch?</strong> Bring the voltage under 60 V. The energy left is then 0.85 J, against a threshold of 100 J at that voltage. Whether that happens depends on one component, the bleeder resistor across the capacitor:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>After unplugging</th>
 <th class="num-col">2200 Ω bleeder working</th>
+<th>Against the limits</th>
 <th class="num-col">Bleeder open</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>0 s</td>
-<td class="num-col">400 V</td>
-<td class="num-col">400 V</td>
+<td class="num-col">400 V, 37.6 J</td>
+<td>Over: 120 V and 0.25 J</td>
+<td class="num-col">400 V, 37.6 J</td>
 </tr>
 <tr>
 <td>1 s</td>
-<td class="num-col">152 V</td>
-<td class="num-col">400 V</td>
+<td class="num-col">152 V, 5.4 J</td>
+<td>Over: 120 V and 1 J</td>
+<td class="num-col">400 V, 37.6 J</td>
+</tr>
+<tr>
+<td>2 s</td>
+<td class="num-col">57.8 V, 0.79 J</td>
+<td>Under: 60 V and 100 J</td>
+<td class="num-col">400 V, 37.6 J</td>
 </tr>
 <tr>
 <td>10 s</td>
 <td class="num-col">0.03 V</td>
-<td class="num-col">400 V</td>
+<td>Under</td>
+<td class="num-col">400 V, 37.6 J</td>
 </tr>
 </tbody></table></div>
 <p>The right-hand column is the ideal case with no leakage. A real capacitor sags slowly, but nobody can count on that. The dead indicator light proves only that the light has lost its supply.</p>
@@ -460,13 +504,13 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
 <ol>
 <li><strong>Removing power is not removing energy.</strong> Ask what is still stored.</li>
 <li><strong>A single failed part can turn a safe procedure into a dangerous one,</strong> with nothing visible to warn you.</li>
-<li><strong>37.6 J describes the source, not the injury.</strong> You still need to know who touches what, for how long, and through which path.</li>
+<li><strong>A number needs a limit.</strong> 37.6 J is 150 times the threshold at 400 V and well under it at 48 V. State the value, the limit and the reason, every time.</li>
 </ol>
 <p class="key"><strong>Key point.</strong> An electrical hazard exists where energy, a path and a person can meet. Unplugging breaks only one of the possible feeds.</p>
 <p class="back"><a href="#lesson-1">Back to session overview</a></p>
 </section>
 <section class="chapter prose" id="s1-2" tabindex="-1" aria-labelledby="hs1-2">
-<p class="tag">1.2 · 7–18 min · Lesson</p>
+<p class="tag">1.2 · Lesson</p>
 <h3 id="hs1-2">The three-block model</h3>
 <p>Every electrical injury needs three things at once. Name all three before calculating anything.</p>
 <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>energy source </mtext><mi>S</mi><mtext>  </mtext><mo>⟶</mo><mtext>  </mtext><mtext>transfer mechanism </mtext><mi>T</mi><mtext>  </mtext><mo>⟶</mo><mtext>  </mtext><mtext>body part </mtext><mi>B</mi></mrow><annotation encoding="application/x-tex">\text{energy source }S
@@ -538,60 +582,141 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 <p class="back"><a href="#lesson-1">Back to session overview</a></p>
 </section>
 <section class="chapter prose" id="s1-3" tabindex="-1" aria-labelledby="hs1-3">
-<p class="tag">1.3 · 18–33 min · Lesson</p>
+<p class="tag">1.3 · Lesson</p>
 <h3 id="hs1-3">Injury endpoints and source classes</h3>
-<p><strong>Seven ways current causes harm.</strong> An <em>endpoint</em> is the specific effect you are trying to prevent. Choose it before looking up any limit, because each has its own evidence and its own numbers.</p>
+<p><strong>Six ways current causes harm.</strong> An <em>endpoint</em> is the specific effect you are trying to prevent. Choose it before looking up any limit, because each has its own evidence and its own numbers.</p>
 <div class="table"><table>
 <thead>
 <tr>
 <th>Endpoint</th>
 <th>What happens</th>
+<th>Where it starts (hand to feet, 50/60 Hz)</th>
 <th>Why it matters</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Perception</td>
-<td>Current excites sensory nerves and is felt as a tingle</td>
-<td>Not harmful in itself, but shows that current is flowing</td>
-</tr>
-<tr>
-<td>Startle and pain</td>
-<td>A sudden painful contraction or jerk</td>
-<td>The person may fall, or drop or strike something</td>
+<td>Perception and startle</td>
+<td>A tingle, or a sudden jerk</td>
+<td>0.5 mA</td>
+<td>Harmless in itself, but the person may fall or drop something</td>
 </tr>
 <tr>
 <td>Let-go failure</td>
 <td>Forearm muscles contract and the hand cannot open</td>
+<td>5 mA covers everyone; about 10 mA for adult men</td>
 <td>Exposure continues, so everything else gets worse</td>
 </tr>
 <tr>
 <td>Breathing interference</td>
 <td>Chest muscles stay contracted while current flows</td>
+<td>No agreed threshold (IEC TS 60479-1 §5.6). Treat anything over the 5 mA let-go level as a concern</td>
 <td>Suffocation if the current is not interrupted</td>
 </tr>
 <tr>
 <td>Ventricular fibrillation</td>
 <td>The heart’s rhythm becomes disorganized and it stops pumping</td>
+<td>About 40 mA beyond 3 s, 50 mA at 1 s, 400 mA at 0.1 s, 500 mA at 0.01 s</td>
 <td>Fatal within minutes without defibrillation</td>
 </tr>
 <tr>
-<td>Thermal injury</td>
-<td>Tissue heats where current is concentrated; arcs burn the skin</td>
+<td>Skin burns</td>
+<td>Tissue heats where current is concentrated</td>
+<td>Marks from 20 mA/mm²; charring possible above 50 mA/mm²</td>
 <td>Deep damage can hide under a small surface mark</td>
 </tr>
 <tr>
 <td>Secondary injury</td>
 <td>A fall, collision, fire or loss of control</td>
+<td>Any current that startles, so 0.5 mA</td>
 <td>Can follow a shock that did no direct harm</td>
 </tr>
 </tbody></table></div>
+<p>The current values are from IEC TS 60479-1:2005+AMD1:2016 §§5.2, 5.4, 5.7 and Figure 20. The fibrillation values are read from the lower curve, below which fibrillation is not expected.</p>
 <p>Three mechanisms explain most of the table:</p>
 <ul>
 <li><strong>Why the hand cannot let go.</strong> Current in the forearm stimulates both the muscles that close the hand and those that open it. The closing muscles are stronger, so the grip tightens. Alternating current repeats the stimulus every cycle and holds the contraction. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2763825/" target="_blank" rel="noopener">Fish and Geddes, 2009</a></li>
 <li><strong>Why duration matters to the heart.</strong> Part of each heartbeat, largely during the T wave of the ECG, is a <em>vulnerable period</em> in which a stimulus is most likely to trigger fibrillation. An alternating-current shock longer than one heartbeat is certain to stimulate during it. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2763825/" target="_blank" rel="noopener">Fish and Geddes, 2009</a></li>
 <li><strong>Why burns are local.</strong> Heating per unit volume is <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>J</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">J^2/\sigma</annotation></semantics></math> in simple conductive tissue. Halve the contact area at the same current and the heating per unit volume at the contact rises fourfold.</li>
 </ul>
-<p>The endpoints do not line up on a single scale. A current too small to disturb the heart can still throw someone off a ladder. A contact burn can destroy tissue without much energy reaching the rest of the body.</p>
+<p>The endpoints do not line up on a single scale. One milliampere is forty times below the fibrillation curve, yet it is twice the startle threshold and can make someone on a ladder fall. In the other direction, 400 mA through a 5 mm² contact is 80 mA/mm², enough to char skin, even on a path that never crosses the heart.</p>
+<p><strong>The limits this course judges against.</strong> Whenever the course says safe, unsafe, painful or acceptable, it is comparing a value with one of these.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Limit</th>
+<th>What crossing it means</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Steady DC, ES1</td>
+<td>60 V or 2 mA</td>
+<td>Can be painful, and can startle (ES2)</td>
+<td>IEC 62368-1 Table 4</td>
+</tr>
+<tr>
+<td>Steady DC, ES2</td>
+<td>120 V or 25 mA</td>
+<td>Can injure (ES3)</td>
+<td>IEC 62368-1 Table 4</td>
+</tr>
+<tr>
+<td>Steady AC up to 1 kHz, ES1</td>
+<td>30 V or 0.5 mA rms</td>
+<td>Can be painful, and can startle (ES2)</td>
+<td>IEC 62368-1 Table 4</td>
+</tr>
+<tr>
+<td>Steady AC up to 1 kHz, ES2</td>
+<td>50 V or 5 mA rms</td>
+<td>Some people cannot let go; ES3</td>
+<td>IEC 62368-1 Table 4</td>
+</tr>
+<tr>
+<td>Charged capacitor of 300 nF or more</td>
+<td>ES1 60 V, ES2 120 V</td>
+<td>Above 120 V: can injure (ES3)</td>
+<td>IEC 62368-1 Table 5</td>
+</tr>
+<tr>
+<td>Stored energy in a capacitor</td>
+<td>100 J below 100 V; 1 J from 100 V; 0.25 J from 400 V</td>
+<td>Controls are needed: burns at low voltage, reflex and shock at high voltage</td>
+<td>NFPA 70E, Article 360</td>
+</tr>
+<tr>
+<td>Fibrillation, 50/60 Hz</td>
+<td>500 mA at 0.01 s; 400 mA at 0.1 s; 50 mA at 1 s; 40 mA beyond 3 s</td>
+<td>Fibrillation becomes possible</td>
+<td>IEC TS 60479-1 Figure 20</td>
+</tr>
+<tr>
+<td>Fibrillation, DC</td>
+<td>About 500 mA for very short shocks; about 150 mA beyond 2 s</td>
+<td>Fibrillation becomes possible</td>
+<td>IEC TS 60479-1 Figure 22</td>
+</tr>
+<tr>
+<td>Single short impulse, pain</td>
+<td>50 to 100 × 10⁻⁶ A²s</td>
+<td>Painful</td>
+<td>IEC TS 60479-2 §11.3</td>
+</tr>
+<tr>
+<td>Single impulse of 4 to 10 ms, fibrillation</td>
+<td>500 mA rms (curve C1)</td>
+<td>Fibrillation becomes possible; about 50% likely at three times this</td>
+<td>IEC TS 60479-2 Figure 20</td>
+</tr>
+<tr>
+<td>Metal surface, brief touch</td>
+<td>70 °C under 1 s; 60 °C for 1 to 10 s</td>
+<td>Above the class 1 touch temperature: pain, then burns</td>
+<td>IEC 62368-1 Table 37</td>
+</tr>
+</tbody></table></div>
+<p><strong>How to use the table.</strong> For the ES rows, a source stays in the class if <em>either</em> the voltage <em>or</em> the current is within the limit. The IEC 60479 rows describe effects on people, for a left-hand-to-feet path. The IEC 62368-1 rows are product requirements, which include margin. Being under a limit means “not expected to cause this effect under these conditions,” not “harmless.” Stored-energy thresholds are from <a href="https://www-group.slac.stanford.edu/esh/eshmanual/references/electricalReqHazEnergyThresholds.pdf" target="_blank" rel="noopener">NFPA 70E, summarized by SLAC</a>.</p>
 <p><strong>Three classes of source.</strong> IEC 62368-1 sorts electrical sources (ES) by what they could do to a person:</p>
 <div class="table"><table>
 <thead>
@@ -670,13 +795,13 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 <li><strong>Access.</strong> Assess it separately under §5.3 and Annex V. For example, §5.3.1 requires double or reinforced protection between an accessible ES1 or ES2 circuit and a mains-connected ES3 source. Under §5.3.2.2 the appropriate probe must not touch bare internal ES3 parts, and above 420 V peak there is an additional air-gap requirement.</li>
 <li><strong>Conditions.</strong> Use maximum working conditions, including tolerances.</li>
 </ul>
-</details><p class="key"><strong>Key point.</strong> Name the endpoint, then classify the source by its own waveform, then judge the safeguard separately. “Low voltage,” “limited current” and “low energy” are not classifications.</p>
+</details><p class="key"><strong>Key point.</strong> Name the endpoint, find its limit, then compare. “Low voltage,” “limited current” and “low energy” mean nothing without the number they are being compared with.</p>
 <p class="back"><a href="#lesson-1">Back to session overview</a></p>
 </section>
 <section class="chapter prose" id="s1-4" tabindex="-1" aria-labelledby="hs1-4">
-<p class="tag">1.4 · 33–44 min · Three contact scenarios</p>
+<p class="tag">1.4 · Three contact scenarios</p>
 <h3 id="hs1-4">How path and state change the hazard</h3>
-<p>The same source can be harmless, painful or lethal depending on two things: the <em>path</em> the current takes and the <em>state</em> of the equipment. Take the 400 V link from Section 1.1 and change one thing at a time.</p>
+<p>The same source can be under every limit, painful or potentially lethal depending on two things: the <em>path</em> the current takes and the <em>state</em> of the equipment. Take the 400 V link from Section 1.1 and change one thing at a time.</p>
 <p><strong>Three contact scenarios (path).</strong></p>
 <div class="table"><table>
 <thead>
@@ -689,7 +814,7 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 <tbody><tr>
 <td><strong>A. Two fingers of one hand</strong> across the terminals</td>
 <td>Yes, through the hand</td>
-<td>Skin and hand: deep local burn, violent jerk. Little current crosses the chest</td>
+<td>Skin and hand. 400 mA through a 5 mm² contact is 80 mA/mm², over the 50 mA/mm² charring level. Little current crosses the chest</td>
 </tr>
 <tr>
 <td><strong>B. One hand on each terminal</strong></td>
@@ -703,60 +828,93 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 </tr>
 </tbody></table></div>
 <p>Scenario C is the one that catches people. A link that floats on the schematic may be earthed by a filter capacitor, a scope probe or a fault. While the unit is plugged in, a link fed directly by a mains rectifier is not floating at all: its return path runs through the supply’s earthed conductor. Prove the isolation; do not assume it.</p>
-<p>The path matters because it decides how much of the current passes near the heart. IEC 60479-1 handles this with a <em>heart-current factor</em>, which compares each path with the reference path from left hand to feet. Hand-to-feet paths drive more of the current through the heart than foot-to-foot paths. <a href="https://link.springer.com/article/10.1007/s11517-020-02284-9" target="_blank" rel="noopener">Medical &amp; Biological Engineering &amp; Computing, 2020</a></p>
+<p>The path matters because it decides how much of the current passes near the heart. IEC 60479-1 handles this with a <em>heart-current factor</em>, which compares each path with the reference path from left hand to feet. In IEC TS 60479-1 Table 12 the left-hand-to-feet path has a factor of 1.0 and hand to hand 0.4, so 225 mA hand to hand carries about the same fibrillation risk as 90 mA from left hand to feet. The factors are rough estimates, and <a href="https://link.springer.com/article/10.1007/s11517-020-02284-9" target="_blank" rel="noopener">later modeling</a> questions some of them.</p>
 <p><strong>The same contact, different skin.</strong> Now hold scenario B fixed and change only the skin, using the simple model from Session 2 with two contacts and 1 kΩ inside the body:</p>
 <div class="table"><table>
 <thead>
 <tr>
 <th>Skin at each contact</th>
 <th class="num-col">Total resistance</th>
-<th class="num-col">Current at 400 V DC</th>
+<th class="num-col">Starting current at 400 V DC</th>
+<th>Against the limits</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Dry, 100 kΩ</td>
 <td class="num-col">201 kΩ</td>
 <td class="num-col">2.0 mA</td>
+<td>At the 2 mA DC startle threshold</td>
 </tr>
 <tr>
 <td>Damp, 10 kΩ</td>
 <td class="num-col">21 kΩ</td>
 <td class="num-col">19 mA</td>
+<td>Over 2 mA, under the 25 mA ES2 limit: painful</td>
 </tr>
 <tr>
 <td>Broken down or cut, about 0</td>
 <td class="num-col">1 kΩ</td>
 <td class="num-col">400 mA</td>
+<td>Over the 150 mA DC fibrillation level for long shocks, even after the 0.4 hand-to-hand factor (160 mA)</td>
 </tr>
 </tbody></table></div>
-<p>These are model values, not predictions for a person. They show a spread of two hundred to one from the skin alone. High voltage also breaks skin down during the shock, so the first row should never be used as protection.</p>
+<p><strong>Which row is realistic at 400 V?</strong> The last one. IEC TS 60479-1 Table 1 gives a hand-to-hand impedance of about 950 Ω for half the population at 400 V, and 700 Ω for the lowest 5%, even with dry hands and a large contact area. High voltage breaks the skin down. The first row is what an ohmmeter would suggest, and it is wrong by a factor of two hundred.</p>
+<p><strong>So is the shock survivable?</strong> The current dies away as the capacitor empties. IEC TS 60479-2 converts a capacitor shock lasting three time constants to an equivalent rms current of <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mi mathvariant="normal">/</mi><msqrt><mn>6</mn></msqrt></mrow><annotation encoding="application/x-tex">I_0/\sqrt6</annotation></semantics></math>.</span> For 400 mA and a 0.47 s time constant, that is about 163 mA for 1.4 s. The fibrillation curves are for left hand to feet. At 1.4 s they start at roughly 45 mA for AC, which IEC TS 60479-2 §11.4.2 points to for capacitor shocks longer than 10 ms, and 150 mA for DC.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th class="num-col">Equivalent current</th>
+<th>Against 45 mA (AC curve)</th>
+<th>Against 150 mA (DC curve)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Left hand to feet</td>
+<td class="num-col">163 mA</td>
+<td>Over</td>
+<td>Over</td>
+</tr>
+<tr>
+<td>Hand to hand (× 0.4)</td>
+<td class="num-col">65 mA</td>
+<td>Over</td>
+<td>Under</td>
+</tr>
+</tbody></table></div>
+<p>Fibrillation is possible on either path, so treat the link as potentially lethal. That is a judgment about risk, not a prediction for one person.</p>
 <p><strong>The same equipment, different states.</strong> Finally hold the contact fixed and change the equipment:</p>
 <div class="table"><table>
 <thead>
 <tr>
 <th>State</th>
 <th class="num-col">Voltage at the link</th>
+<th>Against the 60 V and 120 V limits</th>
 <th>What stands between the source and a person</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Running, cover closed</td>
 <td class="num-col">400 V, sustained</td>
+<td>Over both</td>
 <td>Enclosure</td>
 </tr>
 <tr>
 <td>Unplugged 10 s, bleeder working</td>
-<td class="num-col">about 0 V</td>
+<td class="num-col">0.03 V</td>
+<td>Under both</td>
 <td>Nothing, and nothing shows that the bleeder worked. Measure before touching</td>
 </tr>
 <tr>
 <td>Unplugged 10 s, bleeder open</td>
 <td class="num-col">400 V, stored</td>
+<td>Over both</td>
 <td>Nothing</td>
 </tr>
 <tr>
 <td>Cover open, still plugged in</td>
 <td class="num-col">400 V, sustained</td>
+<td>Over both</td>
 <td>Nothing, unless an interlock removes the feed</td>
 </tr>
 </tbody></table></div>
@@ -765,7 +923,7 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 <p class="back"><a href="#lesson-1">Back to session overview</a></p>
 </section>
 <section class="chapter prose exercise" id="s1-5" tabindex="-1" aria-labelledby="hs1-5">
-<p class="tag">1.5 · 44–55 min · Exercise</p>
+<p class="tag">1.5 · Exercise</p>
 <h3 id="hs1-5">Build an energy inventory</h3>
 <p><strong>Your task.</strong> A product contains AC mains, an isolated 24 V rail, a 400 V DC link, a supercapacitor backup rail, a metal enclosure, user connectors and a service panel. For each source, write one line with seven entries:</p>
 <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>S</mi><mo separator="true">,</mo><mtext>  </mtext><mtext>state</mtext><mo separator="true">,</mo><mtext>  </mtext><mi>T</mi><mo separator="true">,</mo><mtext>  </mtext><mi>B</mi><mo separator="true">,</mo><mtext>  </mtext><mtext>endpoint</mtext><mo separator="true">,</mo><mtext>  </mtext><mi>G</mi><mo separator="true">,</mo><mtext>  </mtext><mtext>verification</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(S,\thickspace\text{state},\thickspace T,\thickspace B,\thickspace\text{endpoint},\thickspace G,\thickspace\text{verification})</annotation></semantics></math></div>
@@ -786,7 +944,7 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 </tr>
 </thead>
 <tbody><tr>
-<td>AC mains, ES3</td>
+<td>AC mains, ES3 (230 V against a 50 V ES2 limit)</td>
 <td>Damaged cord or failed basic insulation</td>
 <td>Finger to live part, return through earth; hand to foot</td>
 <td>Let-go failure, fibrillation</td>
@@ -794,7 +952,7 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 <td>Access probe, electric strength, bond resistance, clearing time</td>
 </tr>
 <tr>
-<td>Isolated 24 V rail, ES1 candidate</td>
+<td>Isolated 24 V rail, ES1 candidate (24 V against 60 V)</td>
 <td>Isolation or regulator failure</td>
 <td>Both poles, or one pole and earth; hand to hand</td>
 <td>Perception; local burn if a ring shorts the rail</td>
@@ -802,7 +960,7 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 <td>Voltage and current in normal, abnormal and fault states</td>
 </tr>
 <tr>
-<td>400 V DC link, ES3</td>
+<td>400 V DC link, ES3 (400 V against 120 V; 37.6 J against 0.25 J)</td>
 <td>Unplugged, bleeder open</td>
 <td>Across the terminals; hand to hand</td>
 <td>Fibrillation, contact burn</td>
@@ -810,20 +968,20 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 <td>Residual voltage against time with one branch open</td>
 </tr>
 <tr>
-<td>Supercapacitor rail, class set by voltage and available power</td>
+<td>Supercapacitor rail, class set by voltage and energy (below 100 V, compare with 100 J)</td>
 <td>Service, with input power removed</td>
 <td>Tool or ring across the terminals; fingers, eyes</td>
-<td>Burn, arc, ignition; shock is probably not the main concern</td>
+<td>Burn, arc, ignition; shock is not the main concern below 60 V</td>
 <td>Insulated terminals, fuse, discharge means</td>
 <td>Short-circuit current, stored energy, fuse clearing</td>
 </tr>
 </tbody></table></div>
 <p>For the transfer points: the enclosure becomes live if basic insulation fails, so bonding and disconnection must act. The connectors carry whatever a failed regulator puts on them. The panel exposes the mains and the DC link during service.</p>
-</details><p><strong>How it is marked.</strong> A line that says only “high voltage” earns nothing. Every line needs a path and an endpoint, and every class is provisional until it is tested.</p>
+</details><p><strong>How it is marked.</strong> A line that says only “high voltage” earns nothing. Every line needs a path, an endpoint and the limit you compared with. Every class is provisional until it is tested.</p>
 <p class="back"><a href="#lesson-1">Back to session overview</a></p>
 </section>
 <section class="chapter prose exercise" id="s1-6" tabindex="-1" aria-labelledby="hs1-6">
-<p class="tag">1.6 · 55–60 min · Three questions</p>
+<p class="tag">1.6 · Three questions</p>
 <h3 id="hs1-6">Check your understanding</h3>
 <p>Answer from memory, then open the answers.</p>
 <ol>
@@ -833,7 +991,7 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 </ol>
 <details>
 <summary>Answers</summary><ol>
-<li>It gives the most energy the capacitor can release. The standard classifies a charged capacitor by its voltage and its capacitance including tolerance, not by joules. Injury also depends on path, time and access, none of which appear in the formula.</li>
+<li>It gives the most energy the capacitor can release, which you can compare with the stored-energy threshold for its voltage. The product standard classifies a charged capacitor by its voltage and its capacitance including tolerance, not by joules. Injury also depends on path, time and access, none of which appear in the formula.</li>
 <li><strong>Source:</strong> the mains, which has low impedance and lasts until something disconnects it. <strong>Transfer:</strong> broken insulation, a wet low-resistance contact and a return path through earth. <strong>Body part:</strong> a named one, such as the forearm muscles or the heart on a hand-to-foot path.</li>
 <li>The class says what the source could do with nothing in the way. A safeguard claim says that a named barrier or function prevents the transfer, under stated faults, with evidence.</li>
 </ol>
@@ -849,7 +1007,7 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 <!-- ============ SESSION 2 ============ -->
 <section class="session" id="session-2" aria-labelledby="title-2">
   <div class="hero">
-    <p class="eyebrow"><span>SESSION 02</span><i></i>ELECTROPHYSIOLOGY / 60 MIN</p>
+    <p class="eyebrow"><span>SESSION 02</span><i></i>ELECTROPHYSIOLOGY</p>
     <h2 id="title-2" tabindex="-1">Excitable tissue &amp; <em>body impedance</em></h2>
     <p class="thesis">See how pulse width changes a model nerve’s response, then explore why contact current changes with frequency.</p>
     <div class="actions"><a class="explore" href="#lesson-2">Compare thresholds <span aria-hidden="true">↓</span></a></div>
@@ -866,7 +1024,7 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 </ol></nav>
 <div class="lesson-body">
 <section class="chapter prose overview" aria-labelledby="overview-2">
-<p class="tag">Session 2 · 60 minutes</p>
+<p class="tag">Session 2</p>
 <h3 id="overview-2">What this session covers</h3>
 <p>Two things decide what a given voltage does to a person: how easily current gets through the body, and how strongly nerve and muscle respond to that current. Both change with time and frequency. This session builds a simple model of each.</p>
 <p><strong>By the end you can:</strong></p>
@@ -876,17 +1034,17 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 <li>calculate the impedance of a two-contact body model at any frequency.</li>
 </ul>
 
-<div class="table"><table><thead><tr><th>Section</th><th>Minutes</th><th>Topic</th><th>Format</th></tr></thead><tbody>
-<tr><td>2.1</td><td>0–10</td><td><a href="#s2-1">The membrane as a leaky capacitor</a></td><td>Lesson</td></tr>
-<tr><td>2.2</td><td>10–22</td><td><a href="#s2-2">Strength–duration laws</a></td><td>Lesson with calculator</td></tr>
-<tr><td>2.3</td><td>22–36</td><td><a href="#s2-3">Let-go current and frequency</a></td><td>Reading the evidence</td></tr>
-<tr><td>2.4</td><td>36–48</td><td><a href="#s2-4">Skin and internal impedance</a></td><td>Lesson with calculator</td></tr>
-<tr><td>2.5</td><td>48–57</td><td><a href="#s2-5">How sensitive is body impedance?</a></td><td>Exercise</td></tr>
-<tr><td>2.6</td><td>57–60</td><td><a href="#s2-6">Check your understanding</a></td><td>One question</td></tr>
+<div class="table"><table><thead><tr><th>Section</th><th>Topic</th><th>Format</th></tr></thead><tbody>
+<tr><td>2.1</td><td><a href="#s2-1">The membrane as a leaky capacitor</a></td><td>Lesson</td></tr>
+<tr><td>2.2</td><td><a href="#s2-2">Strength–duration laws</a></td><td>Lesson with calculator</td></tr>
+<tr><td>2.3</td><td><a href="#s2-3">Let-go current and frequency</a></td><td>Reading the evidence</td></tr>
+<tr><td>2.4</td><td><a href="#s2-4">Skin and internal impedance</a></td><td>Lesson with calculator</td></tr>
+<tr><td>2.5</td><td><a href="#s2-5">How sensitive is body impedance?</a></td><td>Exercise</td></tr>
+<tr><td>2.6</td><td><a href="#s2-6">Check your understanding</a></td><td>One question</td></tr>
 </tbody></table></div>
 </section>
 <section class="chapter prose" id="s2-1" tabindex="-1" aria-labelledby="hs2-1">
-<p class="tag">2.1 · 0–10 min · Lesson</p>
+<p class="tag">2.1 · Lesson</p>
 <h3 id="hs2-1">The membrane as a leaky capacitor</h3>
 <p>A nerve or muscle cell is wrapped in a thin membrane that keeps a small voltage across itself. When an outside current shifts that voltage far enough, the cell “fires”: a nerve sends a signal, a muscle contracts. Reaching that point is what we mean by <em>excitation</em>.</p>
 <p>Electrically, a patch of membrane behaves like a capacitor with a leak across it. The insulating layer stores charge (<span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">C_m</annotation></semantics></math>).</span> Channels through it let charge escape (<span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">R_m</annotation></semantics></math>).</span> Picture filling a bucket that has a hole in it: fill quickly and the level rises; fill slowly and the hole keeps up.</p>
@@ -922,7 +1080,7 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 <p class="back"><a href="#lesson-2">Back to session overview</a></p>
 </section>
 <section class="chapter prose" id="s2-2" tabindex="-1" aria-labelledby="hs2-2">
-<p class="tag">2.2 · 10–22 min · Lesson with calculator</p>
+<p class="tag">2.2 · Lesson with calculator</p>
 <h3 id="hs2-2">Strength–duration laws</h3>
 <p><strong>The question.</strong> How much current does it take to excite the tissue with a pulse of length <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math>?</p>
 <p><strong>From the membrane model.</strong> Excitation happens when <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">v_m</annotation></semantics></math> reaches a threshold <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>t</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{th}</annotation></semantics></math> at the end of the pulse. Solving for the current gives the <em>exponential</em> law:</p>
@@ -1006,7 +1164,7 @@ T\ll\tau_m:\quad I_{th}\thinspace T\rightarrow I_{rh}\tau_m</annotation></semant
 <p class="back"><a href="#lesson-2">Back to session overview</a></p>
 </section>
 <section class="chapter prose" id="s2-3" tabindex="-1" aria-labelledby="hs2-3">
-<p class="tag">2.3 · 22–36 min · Reading the evidence</p>
+<p class="tag">2.3 · Reading the evidence</p>
 <h3 id="hs2-3">Let-go current and frequency</h3>
 <p><strong>What was measured.</strong> From the 1940s, Charles Dalziel measured <em>let-go current</em>: the highest current at which a volunteer gripping a conductor could still release it. Later work with Lee summarized the lower end of the range at power frequency. The estimated levels at which 99.5% of the group could still let go were about <strong>9 mA for men and 6 mA for women</strong>. <a href="https://doi.org/10.1109/TIGA.1968.4180929" target="_blank" rel="noopener">Dalziel and Lee, 1968</a>; <a href="https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/Research-Foundation/Reports/RFMarinaRiskReduction.pdf?rev=cae69fe5d5e44460bd2147e03a721615#page=117" target="_blank" rel="noopener">abstract</a></p>
 <p><strong>How to read those numbers.</strong></p>
@@ -1019,7 +1177,7 @@ T\ll\tau_m:\quad I_{th}\thinspace T\rightarrow I_{rh}\tau_m</annotation></semant
 </thead>
 <tbody><tr>
 <td>An estimated 99.5% of the tested groups could release at these levels</td>
-<td>That any one person is safe at 6 mA</td>
+<td>That any one person can let go at 6 mA. IEC TS 60479-1 uses 5 mA to cover the whole population</td>
 </tr>
 <tr>
 <td>Results for the adults tested, under the contact conditions of the study</td>
@@ -1027,7 +1185,7 @@ T\ll\tau_m:\quad I_{th}\thinspace T\rightarrow I_{rh}\tau_m</annotation></semant
 </tr>
 <tr>
 <td>When escape fails</td>
-<td>When the heart fibrillates; that is a different endpoint with different evidence</td>
+<td>When the heart fibrillates. That curve starts far higher, at 50 mA for 1 s</td>
 </tr>
 <tr>
 <td>Current conducted through a contact</td>
@@ -1038,7 +1196,7 @@ T\ll\tau_m:\quad I_{th}\thinspace T\rightarrow I_{rh}\tau_m</annotation></semant
 <!-- widget:dalziel -->
 <div class="faxis"><span>LOW f</span><i></i><mark>50–60 Hz<br>high sensitivity</mark><i></i><span>HIGH f</span></div>
 <!-- /widget:dalziel -->
-<p><strong>Why high frequency is not safe.</strong> Three things go wrong with that conclusion:</p>
+<p><strong>Why “high frequency is safe” is wrong.</strong> Three things go wrong with that conclusion:</p>
 <ol>
 <li><strong>More current flows.</strong> Section 2.4 shows that skin impedance falls as frequency rises.</li>
 <li><strong>Heating does not care about frequency in the same way.</strong> When nerves stop responding, there is less warning while tissue is still being heated, so burns can become the governing injury.</li>
@@ -1050,7 +1208,7 @@ T\ll\tau_m:\quad I_{th}\thinspace T\rightarrow I_{rh}\tau_m</annotation></semant
 <p class="back"><a href="#lesson-2">Back to session overview</a></p>
 </section>
 <section class="chapter prose" id="s2-4" tabindex="-1" aria-labelledby="hs2-4">
-<p class="tag">2.4 · 36–48 min · Lesson with calculator</p>
+<p class="tag">2.4 · Lesson with calculator</p>
 <h3 id="hs2-4">Skin and internal impedance</h3>
 <p><strong>The body in three pieces.</strong> Current entering one hand and leaving the other crosses skin, then internal tissue, then skin again:</p>
 <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mi>b</mi></msub><mo>=</mo><msub><mi>Z</mi><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>t</mi><mi>a</mi><mi>c</mi><mi>t</mi><mtext> </mtext><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>R</mi><mrow><mi>i</mi><mi>n</mi><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>Z</mi><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>t</mi><mi>a</mi><mi>c</mi><mi>t</mi><mtext> </mtext><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Z_b=Z_{contact\thinspace1}+R_{int}+Z_{contact\thinspace2}</annotation></semantics></math></div>
@@ -1075,24 +1233,30 @@ f_c=\frac{1}{2\pi R_{sc}C_{sc}}</annotation></semantics></math></div>
 <th class="num-col">Frequency</th>
 <th class="num-col">Body impedance</th>
 <th class="num-col">Current at 50 V rms</th>
+<th>Against the ES1 current limit</th>
 </tr>
 </thead>
 <tbody><tr>
 <td class="num-col">50 Hz</td>
 <td class="num-col">170 kΩ</td>
 <td class="num-col">0.29 mA</td>
+<td>Under 0.5 mA, for this small dry contact only</td>
 </tr>
 <tr>
 <td class="num-col">1 kHz</td>
 <td class="num-col">16.0 kΩ</td>
 <td class="num-col">3.1 mA</td>
+<td>Over: six times 0.5 mA</td>
 </tr>
 <tr>
 <td class="num-col">10 kHz</td>
 <td class="num-col">1.9 kΩ</td>
 <td class="num-col">26.5 mA</td>
+<td>Over: five times 5 mA</td>
 </tr>
 </tbody></table></div>
+<p>The ES1 limit for a sinusoid rises with frequency above 1 kHz, to 5 mA at 10 kHz, because nerves respond less (IEC 62368-1 Table 4). The current through this body model rises faster than the limit does, so the source gets worse, not better. <strong>Do not read the first row as “50 V is harmless.”</strong> The model’s 170 kΩ fits only a very small, dry contact. With a large dry contact, IEC TS 60479-1 Table 1 gives about 2500 Ω at 50 V for half the population. That passes 20 mA, four times the 5 mA let-go level.</p>
+<p>This comparison uses the simple model for teaching. A real classification uses the prescribed measuring network.</p>
 <p>The same 50 V drives ninety times more current at 10 kHz than at 50 Hz in this model. Remember the order: add real and imaginary parts first, take the magnitude last.</p>
 <!-- widget:lab-z -->
 <svg class="circuit" viewBox="0 0 530 144" role="img" aria-label="Two identical skin contacts, each a resistor and capacitor in parallel. The internal resistance is in series between them.">
@@ -1116,6 +1280,7 @@ f_c=\frac{1}{2\pi R_{sc}C_{sc}}</annotation></semantics></math></div>
         <div><dt>Current at 50 V rms (DC at 0 Hz)</dt><dd><output id="z-i">—</output> <small>mA</small></dd></div>
       </dl>
       <p class="msg wide" id="z-msg" role="status"></p>
+      <p class="judge wide" id="z-judge" role="status"></p>
       <p class="model-label wide">The two contacts are identical. The model neglects electrode series resistance and assumes 50 V directly across the network. This linear network ignores skin breakdown and voltage dependence, so real contact current can be much higher than shown.</p>
       <p class="model-label wide">This model illustrates impedance. For a touch-current test, IEC 62368-1:2023 §5.7 specifies the applicable IEC 60990 network and measurement conditions. A 1 kΩ resistor alone cannot stand in for that network.</p>
     </div>
@@ -1135,11 +1300,11 @@ f_c=\frac{1}{2\pi R_{sc}C_{sc}}</annotation></semantics></math></div>
 <p>Measured skin rarely behaves like one ideal capacitor, because its layers have a spread of properties. A <em>constant-phase element</em> often fits better:</p>
 <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mrow><mi>C</mi><mi>P</mi><mi>E</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>j</mi><mi>ω</mi><msup><mo stretchy="false">)</mo><mi>α</mi></msup></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Z_{CPE}=\frac{1}{Q(j\omega)^\alpha},\qquad 0&lt;\alpha\le1</annotation></semantics></math></div>
 <p>Here <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math> is a fitting coefficient, not charge, and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=1</annotation></semantics></math> gives back an ideal capacitor. Use it when measured magnitude and phase call for it. Do not add parameters your data cannot identify.</p>
-</details><p class="key"><strong>Key point.</strong> Dry skin is the body’s main electrical barrier, and it is unreliable: water, damage, voltage and frequency all reduce it. Never count on it as a safeguard.</p>
+</details><p class="key"><strong>Key point.</strong> Dry skin is the body’s main electrical barrier, and it is unreliable: water, damage, voltage and frequency all reduce it. At 400 V, IEC’s median figure is under 1 kΩ. Never count on skin as a safeguard.</p>
 <p class="back"><a href="#lesson-2">Back to session overview</a></p>
 </section>
 <section class="chapter prose exercise" id="s2-5" tabindex="-1" aria-labelledby="hs2-5">
-<p class="tag">2.5 · 48–57 min · Exercise</p>
+<p class="tag">2.5 · Exercise</p>
 <h3 id="hs2-5">How sensitive is body impedance?</h3>
 <p><strong>Your task.</strong> Use two identical contacts with <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>s</mi><mi>c</mi></mrow></msub><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">C_{sc}=20</annotation></semantics></math> nF</span>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>i</mi><mi>n</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R_{int}=1</annotation></semantics></math> kΩ and <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>e</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R_e=0</annotation></semantics></math>.</span></p>
 <ol>
@@ -1175,12 +1340,12 @@ f_c=\frac{1}{2\pi R_{sc}C_{sc}}</annotation></semantics></math></div>
 <td class="num-col">1.94 kΩ</td>
 </tr>
 </tbody></table></div>
-<p><strong>Where wetting matters.</strong> At 50 Hz it cuts impedance by a factor of eight. At 10 kHz it makes almost no difference, because current already bypasses the skin resistance through the capacitance. The wet value is even slightly higher at 10 kHz. That is real behavior of this model with <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>s</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">C_{sc}</annotation></semantics></math> held fixed; a real wet contact usually has a larger area and capacitance too.</p>
+<p><strong>Where wetting matters.</strong> At 50 Hz it cuts impedance by a factor of eight. At 50 V that takes the model’s current from 0.29 mA, under the 0.5 mA startle threshold, to 2.4 mA, nearly five times that threshold. Both assume a small contact. A large one could pass 20 mA (Section 2.4). At 10 kHz it makes almost no difference, because current already bypasses the skin resistance through the capacitance. The wet value is even slightly higher at 10 kHz. That is real behavior of this model with <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>s</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">C_{sc}</annotation></semantics></math> held fixed; a real wet contact usually has a larger area and capacitance too.</p>
 <p><strong>Why this does not predict let-go.</strong> These ratios say how much current <em>flows</em>. Let-go depends on how much is <em>needed</em> at that frequency, and that threshold also rises. You need the ratio of the two, for the same path, contact and population. The circuit contains no nerve or muscle.</p>
 </details><p class="back"><a href="#lesson-2">Back to session overview</a></p>
 </section>
 <section class="chapter prose exercise" id="s2-6" tabindex="-1" aria-labelledby="hs2-6">
-<p class="tag">2.6 · 57–60 min · One question</p>
+<p class="tag">2.6 · One question</p>
 <h3 id="hs2-6">Check your understanding</h3>
 <p>The frequency of a 50 V source rises from 50 Hz to 10 kHz. Name one effect that increases the hazard and one that decreases it. What would you need to know to combine them?</p>
 <details>
@@ -1197,7 +1362,7 @@ f_c=\frac{1}{2\pi R_{sc}C_{sc}}</annotation></semantics></math></div>
 <!-- ============ SESSION 3 ============ -->
 <section class="session" id="session-3" aria-labelledby="title-3">
   <div class="hero">
-    <p class="eyebrow"><span>SESSION 03</span><i></i>TRANSIENTS / 60 MIN</p>
+    <p class="eyebrow"><span>SESSION 03</span><i></i>TRANSIENTS</p>
     <h2 id="title-3" tabindex="-1">Capacitor <em>discharge dynamics</em></h2>
     <p class="thesis">Two capacitors can store the same energy and deliver very different pulses. Follow the discharge and test a bleeder under fault conditions.</p>
     <div class="actions"><a class="explore" href="#lesson-3">Calculate discharge <span aria-hidden="true">↓</span></a></div>
@@ -1214,7 +1379,7 @@ f_c=\frac{1}{2\pi R_{sc}C_{sc}}</annotation></semantics></math></div>
 </ol></nav>
 <div class="lesson-body">
 <section class="chapter prose overview" aria-labelledby="overview-3">
-<p class="tag">Session 3 · 60 minutes</p>
+<p class="tag">Session 3</p>
 <h3 id="overview-3">What this session covers</h3>
 <p>A charged capacitor is a source with a built-in clock: its current starts high and dies away. This session follows the energy from storage, through the body model, to a design that removes it before anyone can touch it.</p>
 <p><strong>By the end you can:</strong></p>
@@ -1224,17 +1389,17 @@ f_c=\frac{1}{2\pi R_{sc}C_{sc}}</annotation></semantics></math></div>
 <li>design a bleeder that still works at worst-case tolerance and after a fault.</li>
 </ul>
 
-<div class="table"><table><thead><tr><th>Section</th><th>Minutes</th><th>Topic</th><th>Format</th></tr></thead><tbody>
-<tr><td>3.1</td><td>0–5</td><td><a href="#s3-1">How a capacitor stores energy</a></td><td>Lesson</td></tr>
-<tr><td>3.2</td><td>5–17</td><td><a href="#s3-2">The discharge: current, charge and energy</a></td><td>Lesson with calculator</td></tr>
-<tr><td>3.3</td><td>17–29</td><td><a href="#s3-3">How tissue filters the pulse</a></td><td>Lesson with explorer</td></tr>
-<tr><td>3.4</td><td>29–40</td><td><a href="#s3-4">Where the ideal model breaks down</a></td><td>Model audit</td></tr>
-<tr><td>3.5</td><td>40–57</td><td><a href="#s3-5">Design a bleeder that survives a fault</a></td><td>Lesson and exercise</td></tr>
-<tr><td>3.6</td><td>57–60</td><td><a href="#s3-6">Check your understanding</a></td><td>Rank three capacitors</td></tr>
+<div class="table"><table><thead><tr><th>Section</th><th>Topic</th><th>Format</th></tr></thead><tbody>
+<tr><td>3.1</td><td><a href="#s3-1">How a capacitor stores energy</a></td><td>Lesson</td></tr>
+<tr><td>3.2</td><td><a href="#s3-2">The discharge: current, charge and energy</a></td><td>Lesson with calculator</td></tr>
+<tr><td>3.3</td><td><a href="#s3-3">How tissue filters the pulse</a></td><td>Lesson with explorer</td></tr>
+<tr><td>3.4</td><td><a href="#s3-4">Where the ideal model breaks down</a></td><td>Model audit</td></tr>
+<tr><td>3.5</td><td><a href="#s3-5">Design a bleeder that survives a fault</a></td><td>Lesson and exercise</td></tr>
+<tr><td>3.6</td><td><a href="#s3-6">Check your understanding</a></td><td>Rank three capacitors</td></tr>
 </tbody></table></div>
 </section>
 <section class="chapter prose" id="s3-1" tabindex="-1" aria-labelledby="hs3-1">
-<p class="tag">3.1 · 0–5 min · Lesson</p>
+<p class="tag">3.1 · Lesson</p>
 <h3 id="hs3-1">How a capacitor stores energy</h3>
 <p>Charging a capacitor means moving charge from one plate to the other. The first bit of charge moves easily. Each further bit must be pushed against the voltage already there, so it costs more. Adding up the work from zero to <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math>:</span></p>
 <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>Q</mi></msubsup><mfrac><mi>q</mi><mi>C</mi></mfrac><mtext> </mtext><mi>d</mi><mi>q</mi><mo>=</mo><mfrac><msup><mi>Q</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>C</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>C</mi><msup><mi>V</mi><mrow><mspace width="0.17em"></mspace><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">W=\int_0^Q\frac{q}{C}\thinspace dq=\frac{Q^2}{2C}=\frac12CV^2</annotation></semantics></math></div>
@@ -1245,24 +1410,40 @@ f_c=\frac{1}{2\pi R_{sc}C_{sc}}</annotation></semantics></math></div>
 <th class="num-col">Voltage</th>
 <th class="num-col">Stored energy</th>
 <th class="num-col">Compared with 400 V</th>
+<th class="num-col">Stored-energy threshold at that voltage</th>
+<th class="num-col">Compared with the threshold</th>
 </tr>
 </thead>
 <tbody><tr>
+<td class="num-col">60 V</td>
+<td class="num-col">0.85 J</td>
+<td class="num-col">2%</td>
+<td class="num-col">100 J</td>
+<td class="num-col">Under</td>
+</tr>
+<tr>
 <td class="num-col">200 V</td>
 <td class="num-col">9.4 J</td>
 <td class="num-col">one quarter</td>
+<td class="num-col">1 J</td>
+<td class="num-col">9 times it</td>
 </tr>
 <tr>
 <td class="num-col">400 V</td>
 <td class="num-col">37.6 J</td>
 <td class="num-col">—</td>
+<td class="num-col">0.25 J</td>
+<td class="num-col">150 times it</td>
 </tr>
 <tr>
 <td class="num-col">440 V (+10%)</td>
 <td class="num-col">45.5 J</td>
 <td class="num-col">+21%</td>
+<td class="num-col">0.25 J</td>
+<td class="num-col">182 times it</td>
 </tr>
 </tbody></table></div>
+<p>The threshold itself falls as voltage rises, because higher voltage breaks through skin and drives the energy into the body faster. So voltage hurts twice: it raises the energy and lowers the amount you can tolerate.</p>
 <p>Two consequences for design:</p>
 <ul>
 <li><strong>Check the highest voltage, not the nominal.</strong> A 10% overvoltage adds 21% to the energy.</li>
@@ -1272,7 +1453,7 @@ f_c=\frac{1}{2\pi R_{sc}C_{sc}}</annotation></semantics></math></div>
 <p class="back"><a href="#lesson-3">Back to session overview</a></p>
 </section>
 <section class="chapter prose" id="s3-2" tabindex="-1" aria-labelledby="hs3-2">
-<p class="tag">3.2 · 5–17 min · Lesson with calculator</p>
+<p class="tag">3.2 · Lesson with calculator</p>
 <h3 id="hs3-2">The discharge: current, charge and energy</h3>
 <p><strong>The circuit.</strong> Connect a capacitor charged to <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">V_0</annotation></semantics></math> across a total resistance</p>
 <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi mathvariant="normal">Σ</mi></msub><mo>=</mo><msub><mi>R</mi><mi>s</mi></msub><mo>+</mo><msub><mi>R</mi><mi>c</mi></msub><mo>+</mo><msub><mi>R</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">R_\Sigma=R_s+R_c+R_b</annotation></semantics></math></div>
@@ -1319,6 +1500,7 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <li>Charge: <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>×</mo><mn>400</mn><mo>=</mo><mn>0.040</mn></mrow><annotation encoding="application/x-tex">100\times10^{-6}\times400=0.040</annotation></semantics></math> C</span></li>
 <li>Energy: 1.33 J in the source resistance, <strong>5.33 J in the skin contacts</strong> and 1.33 J inside the body</li>
 </ul>
+<p><strong>Judge it.</strong> 8.0 J at 400 V is 32 times the 0.25 J threshold, and 400 V is over the 120 V ES2 ceiling, so this is an ES3 source. The peak of 133 mA is over the 2 mA DC startle threshold but under the 500 mA fibrillation level for very short shocks. The shock lasts 0.9 s, so check it as a long one: its equivalent rms current is <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>133</mn><mi mathvariant="normal">/</mi><msqrt><mn>6</mn></msqrt><mo>=</mo><mn>54</mn></mrow><annotation encoding="application/x-tex">133/\sqrt6=54</annotation></semantics></math> mA</span>. From left hand to feet that is at the 50 mA AC curve for 1 s, so fibrillation cannot be ruled out. Hand to hand, the 0.4 factor brings it to 22 mA, under the curve but still over the 5 mA let-go level.</p>
 <p>Two thirds of the energy heats a thin layer at the contacts. That is why burns appear there. To get the total body share, add the contact and internal parts. If a problem gives one lumped value for the body and its contacts, use it once and set <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>c</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R_c=0</annotation></semantics></math>.</span></p>
 <!-- widget:lab-cap -->
 <div class="lab js-only" id="lab-cap" role="group" aria-label="Capacitor discharge calculator">
@@ -1337,6 +1519,7 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
         <div><dt>Total charge</dt><dd><output id="cap-q">—</output> <small>mC</small></dd></div>
       </dl>
       <p class="msg wide" id="cap-msg" role="status"></p>
+      <p class="judge wide" id="cap-judge" role="status"></p>
       <div class="decay wide" aria-hidden="true"><i id="cap-bar"></i><span id="cap-from"></span><b id="cap-to"></b></div>
       <p class="model-label wide" id="cap-explain" role="status"></p>
     </div>
@@ -1373,11 +1556,43 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 </tr>
 </tbody></table></div>
 <p>IEC TS 60479-2:2007 §1 covers single impulses of specified shapes lasting 0.1–10 ms. IEC 60479-2:2019 also addresses multiple successive impulses. Do not apply the single-pulse result to a pulse train, and do not stretch the short-impulse data to cover the long discharges in the table. The 5% rule describes the waveform. It is not a safe voltage, a trip time or an IEC 62368-1 limit. A bleeder discharging inside an enclosure does not itself mean that anyone was exposed.</p>
+<p><strong>Judging a short capacitor shock.</strong> For a single discharge lasting up to 10 ms, IEC TS 60479-2 §11 uses the <em>specific fibrillating energy</em>, the integral of current squared:</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>e</mi></msub><mo>=</mo><mo>∫</mo><msup><mi>i</mi><mn>2</mn></msup><mtext> </mtext><mi>d</mi><mi>t</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mi>I</mi><mn>0</mn><mn>2</mn></msubsup><msub><mi>τ</mi><mi>s</mi></msub><mo>=</mo><mfrac><msub><mi>E</mi><mn>0</mn></msub><msub><mi>R</mi><mi mathvariant="normal">Σ</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">F_e=\int i^2\thinspace dt=\frac12I_0^2\tau_s=\frac{E_0}{R_\Sigma}</annotation></semantics></math></div>
+<p>Compare it with two levels. Pain starts at about 50 to 100 × 10⁻⁶ A²s. Fibrillation becomes possible at about 500 mA rms for pulses of 4 to 10 ms (curve C1 in Figure 20), which is 1000 × 10⁻⁶ A²s at 4 ms. A 50% chance takes roughly ten times more, but judge against C1, where the risk begins, not against even odds. IEC’s own example, 1 µF through 1000 Ω, shows the scale:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th class="num-col">Charging voltage</th>
+<th class="num-col">Stored energy</th>
+<th class="num-col"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">F_e</annotation></semantics></math></th>
+<th>Effect given by IEC</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="num-col">100 V</td>
+<td class="num-col">5 mJ</td>
+<td class="num-col">5 × 10⁻⁶ A²s</td>
+<td>Disagreeable</td>
+</tr>
+<tr>
+<td class="num-col">1,000 V</td>
+<td class="num-col">0.5 J</td>
+<td class="num-col">500 × 10⁻⁶ A²s</td>
+<td>Painful</td>
+</tr>
+<tr>
+<td class="num-col">10,000 V</td>
+<td class="num-col">50 J</td>
+<td class="num-col">50,000 × 10⁻⁶ A²s</td>
+<td>Fibrillation likely</td>
+</tr>
+</tbody></table></div>
+<p>“Painful” still matters. At 0.5 J and 1000 V the shock is over the 0.25 J threshold, because the reflex can injure even when the heart is not at risk.</p>
 <p class="key"><strong>Key point.</strong> Four numbers describe a discharge: peak current <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>0</mn></msub><mi mathvariant="normal">/</mi><msub><mi>R</mi><mi mathvariant="normal">Σ</mi></msub></mrow><annotation encoding="application/x-tex">V_0/R_\Sigma</annotation></semantics></math>,</span> time constant <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi mathvariant="normal">Σ</mi></msub><mi>C</mi></mrow><annotation encoding="application/x-tex">R_\Sigma C</annotation></semantics></math>,</span> charge <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msub><mi>V</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">CV_0</annotation></semantics></math> and energy <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>C</mi><msubsup><mi>V</mi><mn>0</mn><mrow><mspace width="0.17em"></mspace><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">\tfrac12CV_0^2</annotation></semantics></math>.</span> Calculate all four.</p>
 <p class="back"><a href="#lesson-3">Back to session overview</a></p>
 </section>
 <section class="chapter prose" id="s3-3" tabindex="-1" aria-labelledby="hs3-3">
-<p class="tag">3.3 · 17–29 min · Lesson with explorer</p>
+<p class="tag">3.3 · Lesson with explorer</p>
 <h3 id="hs3-3">How tissue filters the pulse</h3>
 <p><strong>Two clocks.</strong> The source has a time constant <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\tau_s</annotation></semantics></math>.</span> The membrane from Session 2 has its own, <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\tau_m</annotation></semantics></math>.</span> What the tissue feels depends on how they compare.</p>
 <p>Feed the decaying current <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><msub><mi>τ</mi><mi>s</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">I_0e^{-t/\tau_s}</annotation></semantics></math> into the membrane equation:</p>
@@ -1397,7 +1612,7 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 </thead>
 <tbody><tr>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>s</mi></msub><mo>≪</mo><msub><mi>τ</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\tau_s\ll\tau_m</annotation></semantics></math></td>
-<td>The pulse ends before the membrane has charged. High current, weak response</td>
+<td>The pulse ends before the membrane has charged. At one tenth of <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\tau_m</annotation></semantics></math> the peak is 8% of the steady response</td>
 </tr>
 <tr>
 <td><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>s</mi></msub><mo>≈</mo><msub><mi>τ</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\tau_s\approx\tau_m</annotation></semantics></math></td>
@@ -1452,8 +1667,24 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <td class="num-col">0.109 A</td>
 <td class="num-col">0.045 A</td>
 </tr>
+<tr>
+<td>Stored-energy threshold at that voltage</td>
+<td class="num-col">0.25 J: under</td>
+<td class="num-col">1 J: under</td>
+</tr>
+<tr>
+<td><span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">F_e</annotation></semantics></math>,</span> against 50 to 100 × 10⁻⁶ A²s for pain</td>
+<td class="num-col">50 × 10⁻⁶: at the pain level</td>
+<td class="num-col">Shock lasts 0.12 s, too long for this measure</td>
+</tr>
+<tr>
+<td>IEC 62368-1 Table 5</td>
+<td class="num-col">Over ES2: <strong>ES3</strong></td>
+<td class="num-col">Between 60 V and 120 V: <strong>ES2</strong></td>
+</tr>
 </tbody></table></div>
-<p>Same energy, ten times the current one way, ten times the charge the other way, and a model response that differs by a factor of 2.4. The 1000 V source may also break down skin that the 100 V source would not. Joules describe the source. They do not rank the hazard on their own.</p>
+<p>Same energy, ten times the current one way, ten times the charge the other way, and a model response that differs by a factor of 2.4. Both are under the stored-energy threshold for their voltage, yet the product standard puts them in different classes. The reason is skin: 1000 V is above the 500 V or so at which breakdown is reported, and 100 V is well below it. Joules describe the source. They do not rank the hazard on their own.</p>
+<p><strong>No limit exists for the membrane number.</strong> The <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>m</mi></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>k</mi><msub><mi>R</mi><mi>m</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v_m/(kR_m)</annotation></semantics></math> row compares one pulse with another. It cannot tell you whether either is safe.</p>
 <details>
 <summary>Going deeper: the case for energy</summary><p>Dalziel’s 1953 study of impulse currents reached a different emphasis. It treated the energy of the discharge as the main hazard for short shocks, with crest current, charge and duration secondary. <a href="https://doi.org/10.1109/AIEEPAS.1953.4498738" target="_blank" rel="noopener">Dalziel, 1953</a>; <a href="https://scilit.com/publications/2d7cea18314db4ea6eb30da5cf998c7b" target="_blank" rel="noopener">abstract</a></p>
 <p>The two views are closer than they look. (This comparison is the course’s inference, not Dalziel’s.) For an exponential pulse through a fixed body resistance, body energy is</p>
@@ -1464,13 +1695,13 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <p class="back"><a href="#lesson-3">Back to session overview</a></p>
 </section>
 <section class="chapter prose" id="s3-4" tabindex="-1" aria-labelledby="hs3-4">
-<p class="tag">3.4 · 29–40 min · Model audit</p>
+<p class="tag">3.4 · Model audit</p>
 <h3 id="hs3-4">Where the ideal model breaks down</h3>
 <p>The equations so far assume a perfect capacitor, a fixed resistance and an instant, steady contact. Real discharges break each assumption. For every one, ask: does it make my answer optimistic?</p>
 <p><strong>1. Skin does not stay a resistor.</strong> Two effects both raise the current above the simple estimate.</p>
 <ul>
-<li><em>Capacitance.</em> At first contact the skin’s capacitance is uncharged, so for a moment it carries current freely. With the Session 2 values, 400 V drives a spike of about 0.4 A that fades in roughly 10 µs, then settles near 2 mA. A DC calculation misses the spike.</li>
-<li><em>Breakdown.</em> If the voltage punctures the outer skin, resistance collapses during the shock. In the table in Section 1.4 the current rises from 2 mA to 400 mA, and the time constant of the 470 µF discharge drops from 94 s to 0.47 s.</li>
+<li><em>Capacitance.</em> At first contact the skin’s capacitance is uncharged, so for a moment it carries current freely. With the Session 2 values, 400 V drives a spike of about 0.4 A that fades in roughly 10 µs, then settles near 2 mA. A DC calculation misses the spike. How bad is it? Its <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">F_e</annotation></semantics></math> is about 0.8 × 10⁻⁶ A²s, some sixty times below the pain level, so the spike matters for measurement more than for injury.</li>
+<li><em>Breakdown.</em> If the voltage punctures the outer skin, resistance collapses during the shock. This one does matter. In the table in Section 1.4 the current rises from 2 mA, the DC startle threshold, to 400 mA, over the 150 mA fibrillation level for long shocks. The time constant of the 470 µF discharge drops from 94 s to 0.47 s.</li>
 </ul>
 <p><strong>2. Series resistance inside the capacitor.</strong> Every capacitor has an equivalent series resistance (ESR), often well under an ohm. Against a body path of kilohms it changes nothing. Against a dropped screwdriver it is most of the circuit and helps set the peak current.</p>
 <p><strong>3. Inductance.</strong> Leads and busbars add inductance, which limits how fast current can rise. Again it depends on the path:</p>
@@ -1493,41 +1724,53 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <td>Peak falls from an ideal 8000 A to about 4600 A, and the current rings</td>
 </tr>
 </tbody></table></div>
-<p>The loop rings when its resistance is below <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msqrt><mrow><mi>L</mi><mi mathvariant="normal">/</mi><mi>C</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">2\sqrt{L/C}</annotation></semantics></math>,</span> here 0.09 Ω. Ringing reverses the voltage on the capacitor, which can damage it. The larger lesson is that a tool short is a burn, arc and flying-metal hazard at thousands of amperes, even though no one receives a shock.</p>
+<p>The loop rings when its resistance is below <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msqrt><mrow><mi>L</mi><mi mathvariant="normal">/</mi><mi>C</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">2\sqrt{L/C}</annotation></semantics></math>,</span> here 0.09 Ω. Ringing reverses the voltage on the capacitor, which can damage it. How dangerous is the short itself? National-laboratory guidance starts the contact-burn concern at 100 J, and this link holds 37.6 J, so skin burns are not the main worry. Sparks and metal droplets can still reach the eyes, so eye protection applies. At 660 V the same capacitor would pass 100 J and the answer would change. <a href="https://www.jlab.org/sites/default/files/training/Capactitor%20Safety%20KD%20Final.pdf" target="_blank" rel="noopener">Jefferson Lab</a></p>
 <p><strong>4. Arcing.</strong> Current can start before metal touches metal and continue after it separates. An arc adds heat, light and molten metal, and makes contact time hard to define. Contact bounce can turn one discharge into several.</p>
-<p><strong>5. The voltage comes back.</strong> After a brief discharge, charge held in the dielectric slowly returns to the plates. This is <em>dielectric absorption</em>, and the recovery voltage is expressed as a percentage of the applied voltage. <a href="https://www.kyocera-avx.com/news/dielectric-absorption-of-multilayer-organic-mlo-capacitors/" target="_blank" rel="noopener">Kyocera AVX</a> If a part recovered 5% (an illustrative figure), a 1500 V capacitor that measured zero could climb back to 75 V. So discharge through a suitable resistor, measure, and only then fit a shorting link and leave it on. Never short a charged capacitor with a tool.</p>
-<p><strong>6. Your instrument changes the answer.</strong> A 10 MΩ meter on a 1 µF capacitor is itself a bleeder with a 10 s time constant. In 2 s it pulls 1500 V down to 1228 V and can hide a failed discharge path.</p>
+<p><strong>5. The voltage comes back.</strong> After a brief discharge, charge held in the dielectric slowly returns to the plates. This is <em>dielectric absorption</em>, and the recovery voltage is expressed as a percentage of the applied voltage. <a href="https://www.kyocera-avx.com/news/dielectric-absorption-of-multilayer-organic-mlo-capacitors/" target="_blank" rel="noopener">Kyocera AVX</a> If a part recovered 5% (an illustrative figure), a 1500 V capacitor that measured zero could climb back to 75 V, over the 60 V ES1 limit. So discharge through a suitable resistor, measure, and only then fit a shorting link and leave it on. Never short a charged capacitor with a tool.</p>
+<p><strong>6. Your instrument changes the answer.</strong> A 10 MΩ meter on a 1 µF capacitor is itself a bleeder with a 10 s time constant. In 2 s it pulls 1500 V down to 1228 V and can hide a failed discharge path. Both values are more than ten times the 120 V limit, but near the limit an 18% error is enough to turn a fail into a false pass.</p>
 <p><strong>Which way does each one push?</strong></p>
 <div class="table"><table>
 <thead>
 <tr>
 <th>Effect</th>
 <th>If you ignore it, your estimate is…</th>
+<th>Limit it can push you past</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Skin capacitance and breakdown</td>
+<td>Skin breakdown</td>
 <td>Too low for current: <strong>unsafe</strong></td>
+<td>25 mA (ES2, DC) and the fibrillation curves</td>
+</tr>
+<tr>
+<td>Skin capacitance</td>
+<td>Too low for the first few microseconds</td>
+<td>None here: the spike stays below the pain level</td>
 </tr>
 <tr>
 <td>ESR and inductance, body path</td>
 <td>About right</td>
+<td>None</td>
 </tr>
 <tr>
 <td>ESR and inductance, tool short</td>
-<td>Too high for current, but it misses ringing and arc damage</td>
+<td>Too high for current, but it misses ringing</td>
+<td>100 J for contact burns, if the bank is larger</td>
 </tr>
 <tr>
 <td>Arcing and contact bounce</td>
 <td>Contact starts earlier and may repeat: <strong>unsafe</strong></td>
+<td>Single-pulse limits no longer apply to repeated pulses</td>
 </tr>
 <tr>
 <td>Dielectric absorption</td>
 <td>Too low for residual voltage: <strong>unsafe</strong></td>
+<td>60 V or 120 V (Table 5)</td>
 </tr>
 <tr>
 <td>Meter loading</td>
 <td>Too low for residual voltage: <strong>unsafe</strong></td>
+<td>60 V or 120 V (Table 5)</td>
 </tr>
 </tbody></table></div>
 <p>When resistance changes during the event, the simple energy-sharing rule fails too. Solve the circuit numerically.</p>
@@ -1535,7 +1778,7 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <p class="back"><a href="#lesson-3">Back to session overview</a></p>
 </section>
 <section class="chapter prose exercise" id="s3-5" tabindex="-1" aria-labelledby="hs3-5">
-<p class="tag">3.5 · 40–57 min · Lesson and exercise</p>
+<p class="tag">3.5 · Lesson and exercise</p>
 <h3 id="hs3-5">Design a bleeder that survives a fault</h3>
 <p><strong>The job.</strong> A <em>bleeder</em> is a resistor across the capacitor that drains it after switch-off. It must be small enough to discharge in time and large enough not to overheat while the equipment runs.</p>
 <p><strong>Upper limit, from discharge time.</strong> To reach <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>t</mi><mi>a</mi><mi>r</mi><mi>g</mi><mi>e</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{target}</annotation></semantics></math> within <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">t_d</annotation></semantics></math>:</span></p>
@@ -1543,13 +1786,13 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <p><strong>Lower limit, from heat.</strong> While the link is energized the bleeder dissipates, continuously,</p>
 <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>d</mi></msub><mo>=</mo><mfrac><msubsup><mi>V</mi><mn>0</mn><mrow><mspace width="0.17em"></mspace><mn>2</mn></mrow></msubsup><msub><mi>R</mi><mi>d</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">P_d=\frac{V_0^2}{R_d}</annotation></semantics></math></div>
 <p><strong>Tolerance pushes both limits the wrong way.</strong> The slowest discharge happens with the largest <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math> and the largest <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math>.</span> The most heat happens with the smallest <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math>.</span> Check each at its own worst case.</p>
-<p><strong>Worked design.</strong> Bring 470 µF from 400 V to 60 V in 2 s.</p>
+<p><strong>Worked design.</strong> Bring 470 µF from 400 V to 60 V in 2 s. Why 60 V: it is the ES1 ceiling for a charged capacitor of 300 nF or more, so an ordinary person could touch the terminals without expected pain. Why 2 s: this course assumes the cover takes at least that long to open. A real design must measure it.</p>
 <ol>
 <li><strong>Ideal limit:</strong> <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>470</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>×</mo><mspace width="0.17em"></mspace><mi>ln</mi><mo>⁡</mo><mspace width="0.17em"></mspace><mo stretchy="false">(</mo><mn>400</mn><mi mathvariant="normal">/</mi><mn>60</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2/(470\times10^{-6}\times\ln(400/60))</annotation></semantics></math>,</span> so <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">R_d</annotation></semantics></math> is at most 2243 Ω.</li>
-<li><strong>Heat:</strong> <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>400</mn><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2243</mn><mo>=</mo><mn>71</mn></mrow><annotation encoding="application/x-tex">400^2/2243=71</annotation></semantics></math> W</span>, all the time, to remove 37.6 J once.</li>
-<li><strong>Tolerance:</strong> with <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math> at +20% and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math> at +5%, that resistor leaves 88.7 V at 2 s. It misses the target.</li>
+<li><strong>Heat:</strong> <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>400</mn><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2243</mn><mo>=</mo><mn>71</mn></mrow><annotation encoding="application/x-tex">400^2/2243=71</annotation></semantics></math> W</span>, all the time, to remove 37.6 J once. Is 71 W too much? The limit is temperature: a metal surface that could be touched for under a second should stay below 70 °C. From 25 °C room air, that needs a heatsink better than 0.63 °C/W. On a 2 °C/W heatsink (an example value) the surface would reach 168 °C.</li>
+<li><strong>Tolerance:</strong> with <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math> at +20% and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math> at +5%, that resistor leaves 88.7 V at 2 s. It misses the 60 V target, and the source is still ES2: painful, though under the 120 V injury limit.</li>
 <li><strong>Corrected limit:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2243</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1.20</mn><mo>×</mo><mn>1.05</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1780</mn></mrow><annotation encoding="application/x-tex">2243/(1.20\times1.05)=1780</annotation></semantics></math> Ω, which dissipates 90 W.</li>
-<li><strong>Fault:</strong> if the only resistor opens, 400 V remains.</li>
+<li><strong>Fault:</strong> if the only resistor opens, 400 V remains, 3.3 times the 120 V limit.</li>
 </ol>
 <p>The arithmetic was correct at step 1, and the design was still wrong in three ways.</p>
 <!-- widget:lab-bl -->
@@ -1572,7 +1815,7 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
         <div><dt>Residual, one open at high R and C</dt><dd><output id="bl-open">—</output> <small>V</small></dd></div>
       </dl>
       <p class="msg wide" id="bl-msg" role="status"></p>
-      <p class="wide model-label" id="bl-verdict" role="status"></p>
+      <p class="judge wide" id="bl-verdict" role="status"></p>
       <p class="model-label wide">Enter the equivalent resistance R of two identical parallel branches, each with nominal resistance 2R. The highest energized power occurs at minimum resistance. The slowest discharge occurs at maximum resistance and capacitance. With one branch open, resistance doubles. A single resistor that opens would leave the full initial voltage in this ideal circuit. The verdict compares both states with your design target. The standard can use different limits for normal operation and a single fault.</p>
       <figure><div id="fig-3D"></div><figcaption><b>Figure 3D.</b> Residual voltage on a log scale for the values above: nominal, tolerance worst case, and one of two parallel bleeder branches open at that same worst case. The lines mark the design target and discharge time.</figcaption></figure>
     </div>
@@ -1583,26 +1826,30 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <tr>
 <th>Design</th>
 <th class="num-col">One branch open, worst case at 2 s</th>
+<th>Against 60 V and 120 V</th>
 <th class="num-col">Standing loss</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Two 3.40 kΩ in parallel</td>
-<td class="num-col"><strong>148 V</strong>, misses</td>
+<td class="num-col"><strong>148 V</strong></td>
+<td>Over both: still ES3</td>
 <td class="num-col">94 W</td>
 </tr>
 <tr>
 <td>Two 1.69 kΩ in parallel</td>
-<td class="num-col">54 V, meets</td>
+<td class="num-col">54 V</td>
+<td>Under both</td>
 <td class="num-col">189 W</td>
 </tr>
 <tr>
 <td>Two switched 680 Ω branches</td>
-<td class="num-col">2.8 V if connected at once, meets</td>
+<td class="num-col">2.8 V if connected at once</td>
+<td>Under both</td>
 <td class="num-col">near zero</td>
 </tr>
 </tbody></table></div>
-<p>The first design splits the required resistance between two parts, so losing one ruins it. The second works but runs very hot.</p>
+<p>The first design splits the required resistance between two parts, so losing one ruins it. The second works, but keeping a 189 W bleeder under 70 °C from 25 °C air needs a heatsink better than 0.24 °C/W, which usually means forced air.</p>
 <p><strong>Switched discharge.</strong> The third design connects its resistors only when power is lost. The standing loss disappears, but the discharge now depends on detection, a driver and a switch. Check each way it can fail:</p>
 <ul>
 <li>the switch sticks open, or the resistor opens: no discharge from that branch;</li>
@@ -1627,7 +1874,7 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <details>
 <summary>Check your design</summary><ul>
 <li><strong>Rule for any design:</strong> the resistance left after the fault must be no more than 1780 Ω nominal.</li>
-<li><strong>Passive answer:</strong> two 1.69 kΩ branches. After one opens, 54 V at 2 s. The cost is 189 W of standing loss, which you must be able to defend.</li>
+<li><strong>Passive answer:</strong> two 1.69 kΩ branches. After one opens, 54 V at 2 s, under the 60 V target. The cost is 189 W of standing loss, which you must be able to defend.</li>
 <li><strong>Switched answer:</strong> two independent 680 Ω branches, each with its own switch and loss-of-supply detection. The survivor reaches 60 V in 0.76 s worst case, leaving 1.24 s for detection and switching. Each resistor must absorb up to 45.1 J as a pulse.</li>
 <li><strong>Revealing a failure:</strong> sense each branch current, or measure the decay rate. One voltage check at 2 s cannot tell two good branches from one.</li>
 <li><strong>If both branches fail,</strong> 400 V remains, so an independent barrier is still needed.</li>
@@ -1637,7 +1884,7 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <p class="back"><a href="#lesson-3">Back to session overview</a></p>
 </section>
 <section class="chapter prose exercise" id="s3-6" tabindex="-1" aria-labelledby="hs3-6">
-<p class="tag">3.6 · 57–60 min · Rank three capacitors</p>
+<p class="tag">3.6 · Rank three capacitors</p>
 <h3 id="hs3-6">Check your understanding</h3>
 <p>Three capacitors each discharge through 2 kΩ, of which 1 kΩ is the body. The tissue time constant is 1 ms. Which is the most hazardous?</p>
 <div class="table"><table>
@@ -1656,7 +1903,7 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <td class="num-col">2 µF, 400 V</td>
 </tr>
 </tbody></table></div>
-<p>Rank them by stored energy, peak current, charge and duration before you answer.</p>
+<p>Rank them by stored energy, peak current, charge and duration. Then compare each with its stored-energy threshold and with Table 5 before you answer.</p>
 <details>
 <summary>Answer</summary><div class="table"><table>
 <thead>
@@ -1686,7 +1933,31 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <td>A (0.250 A) &gt; C (0.126 A) &gt; B (0.049 A)</td>
 </tr>
 </tbody></table></div>
-<p>There is no single ranking. A and B hold the same energy, yet A’s model response is five times larger. C holds a third of B’s energy and still produces a larger response. The right reply to “which is most hazardous?” is “for which endpoint, and through which path?”</p>
+<p>Now compare with the limits:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A: 1000 V</th>
+<th>B: 100 V</th>
+<th>C: 400 V</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stored-energy threshold</td>
+<td>0.50 J against 0.25 J: <strong>twice the limit</strong></td>
+<td>0.50 J against 1 J: under</td>
+<td>0.16 J against 0.25 J: under</td>
+</tr>
+<tr>
+<td>IEC 62368-1 Table 5</td>
+<td>Over 120 V: <strong>ES3</strong></td>
+<td>Between 60 V and 120 V: <strong>ES2</strong></td>
+<td>Over 120 V: <strong>ES3</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>A is the one to control first:</strong> it is over both limits. C is under the energy threshold but still ES3, because 400 V is over the 120 V ceiling. At that voltage the median body impedance is already under 1 kΩ. B is painful, not injurious, by the product standard.</p>
+<p>The rankings alone could not tell you that. A and B hold the same energy, yet A’s model response is five times larger. C holds a third of B’s energy and still produces a larger response. The right reply to “which is most hazardous?” is “against which limit, for which endpoint and path?”</p>
 </details><p class="back"><a href="#lesson-3">Back to session overview</a></p>
 </section>
 </div>
@@ -1699,7 +1970,7 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <!-- ============ SESSION 4 ============ -->
 <section class="session" id="session-4" aria-labelledby="title-4">
   <div class="hero">
-    <p class="eyebrow"><span>SESSION 04</span><i></i>SAFEGUARDS / 60 MIN</p>
+    <p class="eyebrow"><span>SESSION 04</span><i></i>SAFEGUARDS</p>
     <h2 id="title-4" tabindex="-1">Designing <em>electrical safeguards</em></h2>
     <p class="thesis">Follow a fault from a live conductor to a metal enclosure. Test which protections still work when one of them fails.</p>
     <div class="actions"><a class="explore" href="#lesson-4">Explore safeguards <span aria-hidden="true">↓</span></a></div>
@@ -1719,7 +1990,7 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 </ol></nav>
 <div class="lesson-body">
 <section class="chapter prose overview" aria-labelledby="overview-4">
-<p class="tag">Session 4 · 60 minutes</p>
+<p class="tag">Session 4</p>
 <h3 id="overview-4">What this session covers</h3>
 <p>You can now describe a hazard and calculate what it delivers. This session turns that into protection: four ways to break the chain, what each one can and cannot do, and how to show that the design still protects when something fails.</p>
 <p><strong>By the end you can:</strong></p>
@@ -1730,20 +2001,20 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <li>defend a design with evidence.</li>
 </ul>
 
-<div class="table"><table><thead><tr><th>Section</th><th>Minutes</th><th>Topic</th><th>Format</th></tr></thead><tbody>
-<tr><td>4.1</td><td>0–6</td><td><a href="#s4-1">From hazard to safety function</a></td><td>Lesson</td></tr>
-<tr><td>4.2</td><td>6–12</td><td><a href="#s4-2">Attenuate: make the source weaker</a></td><td>Lesson</td></tr>
-<tr><td>4.3</td><td>12–18</td><td><a href="#s4-3">Divert: give current a better path</a></td><td>Lesson with circuit model</td></tr>
-<tr><td>4.4</td><td>18–23</td><td><a href="#s4-4">Disconnect: stop the source in time</a></td><td>Lesson</td></tr>
-<tr><td>4.5</td><td>23–28</td><td><a href="#s4-5">Envelope: keep people and energy apart</a></td><td>Lesson</td></tr>
-<tr><td>4.6</td><td>28–40</td><td><a href="#s4-6">Independence, common cause and evidence</a></td><td>Lesson and critique</td></tr>
-<tr><td>4.7</td><td>40–54</td><td><a href="#s4-7">Capstone: defend the instrument</a></td><td>Team design review</td></tr>
-<tr><td>4.8</td><td>54–60</td><td><a href="#s4-8">Check your understanding</a></td><td>Written response</td></tr>
-<tr><td>4.9</td><td>After class</td><td><a href="#s4-9">Final assessment</a></td><td>Individual, 20 points</td></tr>
+<div class="table"><table><thead><tr><th>Section</th><th>Topic</th><th>Format</th></tr></thead><tbody>
+<tr><td>4.1</td><td><a href="#s4-1">From hazard to safety function</a></td><td>Lesson</td></tr>
+<tr><td>4.2</td><td><a href="#s4-2">Attenuate: make the source weaker</a></td><td>Lesson</td></tr>
+<tr><td>4.3</td><td><a href="#s4-3">Divert: give current a better path</a></td><td>Lesson with circuit model</td></tr>
+<tr><td>4.4</td><td><a href="#s4-4">Disconnect: stop the source in time</a></td><td>Lesson</td></tr>
+<tr><td>4.5</td><td><a href="#s4-5">Envelope: keep people and energy apart</a></td><td>Lesson</td></tr>
+<tr><td>4.6</td><td><a href="#s4-6">Independence, common cause and evidence</a></td><td>Lesson and critique</td></tr>
+<tr><td>4.7</td><td><a href="#s4-7">Capstone: defend the instrument</a></td><td>Team design review</td></tr>
+<tr><td>4.8</td><td><a href="#s4-8">Check your understanding</a></td><td>Written response</td></tr>
+<tr><td>4.9</td><td><a href="#s4-9">Final assessment</a></td><td>Individual, 20 points</td></tr>
 </tbody></table></div>
 </section>
 <section class="chapter prose" id="s4-1" tabindex="-1" aria-labelledby="hs4-1">
-<p class="tag">4.1 · 0–6 min · Lesson</p>
+<p class="tag">4.1 · Lesson</p>
 <h3 id="hs4-1">From hazard to safety function</h3>
 <p>A safeguard is a claim: <em>this feature will keep that energy away from this person, even when something fails.</em> A claim is only useful if you can test it. Write each one in this form:</p>
 <blockquote>
@@ -1751,7 +2022,7 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 </blockquote>
 <p><strong>Weak:</strong> “The capacitor has a bleeder.”</p>
 <p><strong>Testable:</strong> “When the supply is disconnected, the discharge circuit shall bring the DC link below 60 V within 2 s, even with any one discharge branch open.”</p>
-<p>The second version tells you what to measure, when, and with what broken. (The 60 V and 2 s are this course’s design example.)</p>
+<p>The second version tells you what to measure, when, and with what broken. The 60 V has a reason: it is the ES1 ceiling for a capacitor this large. The 2 s is this course’s assumed time to open the cover.</p>
 <p><strong>Four functions.</strong> Every safeguard breaks the source–transfer–body chain in one of four ways:</p>
 <!-- widget:functions -->
 <div class="grid4">
@@ -1800,7 +2071,7 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <p class="back"><a href="#lesson-4">Back to session overview</a></p>
 </section>
 <section class="chapter prose" id="s4-2" tabindex="-1" aria-labelledby="hs4-2">
-<p class="tag">4.2 · 6–12 min · Lesson</p>
+<p class="tag">4.2 · Lesson</p>
 <h3 id="hs4-2">Attenuate: make the source weaker</h3>
 <p><strong>The idea.</strong> Reduce what the source can deliver, so that contact matters less.</p>
 <p><strong>Common means:</strong> lower voltage, less capacitance, series resistance or current limiting, isolation with limited secondary energy, and discharge after switch-off (Section 3.5).</p>
@@ -1811,7 +2082,7 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <p>It is tempting to subtract the body’s impedance from this. That is wrong, because resistance and reactance combine at right angles, not end to end. The exact condition is</p>
 <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi>l</mi><mi>i</mi><mi>m</mi></mrow></msub><mo>≥</mo><msqrt><mrow><msup><mrow><mo fence="true">(</mo><mfrac><msub><mi>V</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><msub><mi>I</mi><mrow><mi>a</mi><mi>l</mi><mi>l</mi><mi>o</mi><mi>w</mi></mrow></msub></mfrac><mo fence="true">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msubsup><mi>X</mi><mi>b</mi><mn>2</mn></msubsup></mrow></msqrt><mo>−</mo><msub><mi>R</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">R_{lim}\ge\sqrt{\left(\frac{V_{max}}{I_{allow}}\right)^2-X_b^2}-R_b</annotation></semantics></math></div>
 <p>If the result is negative, or <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><msub><mi>X</mi><mi>b</mi></msub><mo fence="true">∣</mo></mrow><annotation encoding="application/x-tex">\left|X_b\right|</annotation></semantics></math> alone exceeds <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mi mathvariant="normal">/</mi><msub><mi>I</mi><mrow><mi>a</mi><mi>l</mi><mi>l</mi><mi>o</mi><mi>w</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{max}/I_{allow}</annotation></semantics></math>,</span> this condition needs no added resistance.</p>
-<p><strong>Worked example.</strong> 400 V at 1 kHz, a 5 mA design figure (not a standard limit), and the dry-skin body from Section 2.4, for which <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>b</mi></msub><mo>=</mo><mn>2.26</mn><mo>−</mo><mi>j</mi><mn>15.8</mn></mrow><annotation encoding="application/x-tex">Z_b=2.26-j15.8</annotation></semantics></math> kΩ.</p>
+<p><strong>Worked example.</strong> 400 V rms at 1 kHz, a 5 mA rms design figure, and the dry-skin body from Section 2.4, for which <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>b</mi></msub><mo>=</mo><mn>2.26</mn><mo>−</mo><mi>j</mi><mn>15.8</mn></mrow><annotation encoding="application/x-tex">Z_b=2.26-j15.8</annotation></semantics></math> kΩ.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -1836,13 +2107,14 @@ i(t)=\frac{V_0}{R_\Sigma}e^{-t/\tau_s},
 <td class="num-col">4.78 mA</td>
 </tr>
 </tbody></table></div>
+<p>Why 5 mA: IEC TS 60479-1 uses it as the let-go level that covers the whole population at 50/60 Hz, and it is the ES2 current limit for AC up to 1 kHz. Above it, some people cannot release their grip. So 5.87 mA is not a small overshoot. It crosses the line between painful and injurious.</p>
 <p>The exact method saves under 4 kΩ, and it relies on the skin staying intact. If the skin breaks down, only about 1 kΩ of body resistance is left, and the 76.2 kΩ resistor passes 5.18 mA, over the 5 mA figure. Take the simple bound. Use peak values with peak limits or rms with rms, never a mixture.</p>
 <p><strong>How it fails.</strong> The resistor shorts, is bridged by contamination, or arcs over because its voltage rating is too low. With two resistors in series, check that either one alone can carry the full voltage and heat and still limit the current. Check separately that contamination or poor spacing cannot bridge both.</p>
 <p class="key"><strong>Key point.</strong> A passive limiter works without detecting anything, which makes it dependable. Its weakness is a short circuit. A bleeder’s weakness is an open circuit, and a switched discharge also depends on detection.</p>
 <p class="back"><a href="#lesson-4">Back to session overview</a></p>
 </section>
 <section class="chapter prose" id="s4-3" tabindex="-1" aria-labelledby="hs4-3">
-<p class="tag">4.3 · 12–18 min · Lesson with circuit model</p>
+<p class="tag">4.3 · Lesson with circuit model</p>
 <h3 id="hs4-3">Divert: give current a better path</h3>
 <p><strong>The idea.</strong> Provide a low-resistance route around the person. The best-known example is protective bonding: connecting a metal enclosure to earth. If a live wire touches the case, most of the current returns through the bond and can trip the supply, and little is left to pass through a person.</p>
 <p><strong>How the current divides.</strong> The bond <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">Z_p</annotation></semantics></math> and the body <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">Z_b</annotation></semantics></math> connect the same two points, so they share the same voltage:</p>
@@ -1876,6 +2148,36 @@ V_{touch}=I_pZ_p=I_bZ_b</annotation></semantics></math></div>
 </tr>
 </tbody></table></div>
 <p>When the bond opens, the total current falls by a factor of 240 while the body current rises by a factor of 21. The supply now sees only a tiny load, so no overcurrent device trips.</p>
+<p><strong>Judge it, then scale it up.</strong> At 24 V DC neither case is over the limit: 23.9 mA is far over the 2 mA startle threshold, but 23.9 V is under the 60 V ES1 ceiling, and either one is enough to stay in class 1. In practice skin keeps the current lower than this 1 kΩ model. Now put 230 V AC mains through the same resistances:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>230 V AC, same circuit</th>
+<th class="num-col">Bond intact</th>
+<th class="num-col">Bond open</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Touch voltage</td>
+<td class="num-col">11 V</td>
+<td class="num-col"><strong>229 V</strong></td>
+<td>30 V (ES1), 50 V (ES2)</td>
+</tr>
+<tr>
+<td>Body current</td>
+<td class="num-col">11 mA</td>
+<td class="num-col"><strong>229 mA</strong></td>
+<td>5 mA let-go; 50 mA fibrillation curve at 1 s</td>
+</tr>
+<tr>
+<td>Total current</td>
+<td class="num-col">55 A</td>
+<td class="num-col">0.23 A</td>
+<td>16 A breaker: 55 A is 3.4 times its rating, 0.23 A never trips it</td>
+</tr>
+</tbody></table></div>
+<p>With the bond open, the body current is over four times the fibrillation level for a one-second shock, and nothing disconnects it. With the bond intact, 11 V is under the 30 V limit, which is enough to stay in class 1. The 11 mA looks high because the model gives the body only 1 kΩ. The breaker will trip, but at 3.4 times its rating that may take seconds. Check its time–current curve against the disconnection time the installation rules require.</p>
 <!-- widget:bond -->
 <div class="bond-plot js-only" id="bond">
       <div>
@@ -1928,14 +2230,14 @@ V_{touch}=I_pZ_p=I_bZ_b</annotation></semantics></math></div>
 <p class="back"><a href="#lesson-4">Back to session overview</a></p>
 </section>
 <section class="chapter prose" id="s4-4" tabindex="-1" aria-labelledby="hs4-4">
-<p class="tag">4.4 · 18–23 min · Lesson</p>
+<p class="tag">4.4 · Lesson</p>
 <h3 id="hs4-4">Disconnect: stop the source in time</h3>
 <p><strong>The idea.</strong> Detect a dangerous state and cut the supply before the exposure becomes harmful.</p>
 <p><strong>Common means:</strong> fuses and circuit breakers, residual-current devices (RCD or GFCI), interlocks and contactors.</p>
 <p><strong>Speed is a sum.</strong> The clearing time includes every step:</p>
 <div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>t</mi><mrow><mi>c</mi><mi>l</mi><mi>e</mi><mi>a</mi><mi>r</mi></mrow></msub><mo>=</mo><msub><mi>t</mi><mrow><mi>s</mi><mi>e</mi><mi>n</mi><mi>s</mi><mi>e</mi></mrow></msub><mo>+</mo><msub><mi>t</mi><mrow><mi>l</mi><mi>o</mi><mi>g</mi><mi>i</mi><mi>c</mi></mrow></msub><mo>+</mo><msub><mi>t</mi><mrow><mi>a</mi><mi>c</mi><mi>t</mi><mi>u</mi><mi>a</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>+</mo><msub><mi>t</mi><mrow><mi>a</mi><mi>r</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">t_{clear}=t_{sense}+t_{logic}+t_{actuate}+t_{arc}</annotation></semantics></math></div>
-<p><strong>Worked example.</strong> With illustrative values of 10 ms to sense, 5 ms to decide, 15 ms for the contacts to move and 5 ms for the arc to go out, the source is connected for 35 ms after the fault begins. Improving only the logic saves almost nothing.</p>
-<p><strong>Opening the switch does not remove stored energy.</strong> Suppose the contactor feeds the 400 V link. Another 35 ms after it opens, with a healthy 2200 Ω bleeder, the link is still at 387 V. Disconnection controls the <em>supply</em>. You still need the discharge from Section 3.5.</p>
+<p><strong>Worked example.</strong> With illustrative values of 10 ms to sense, 5 ms to decide, 15 ms for the contacts to move and 5 ms for the arc to go out, the source is connected for 35 ms after the fault begins. Is that fast enough? Take the 229 mA from Section 4.3. For a shock of 35 ms the fibrillation curve lies between 400 and 500 mA, so 229 mA is under it. It is still far over the 5 mA let-go level: painful, and able to cause a fall. The same current for 1 s is over four times the 50 mA curve. <strong>The time limit comes from the current:</strong> the larger the current, the faster you must open.</p>
+<p><strong>Opening the switch does not remove stored energy.</strong> Suppose the contactor feeds the 400 V link. Another 35 ms after it opens, with a healthy 2200 Ω bleeder, the link is still at 387 V, over three times the 120 V limit. Disconnection controls the <em>supply</em>. You still need the discharge from Section 3.5.</p>
 <p><strong>Know what each device can see.</strong></p>
 <div class="table"><table>
 <thead>
@@ -1947,12 +2249,12 @@ V_{touch}=I_pZ_p=I_bZ_b</annotation></semantics></math></div>
 </thead>
 <tbody><tr>
 <td>Fuse or breaker</td>
-<td>Current well above the normal load</td>
-<td>The milliamperes that can kill a person</td>
+<td>Current above its rating, often 10 A or more</td>
+<td>The 50 mA that can cause fibrillation in 1 s, two hundred times less than 10 A</td>
 </tr>
 <tr>
 <td>RCD or GFCI</td>
-<td>Current that leaves on one conductor and does not return on the other</td>
+<td>Current that leaves on one conductor and does not return on the other. A US personnel-protection GFCI trips between 4 and 6 mA, around the 5 mA let-go level</td>
 <td>Contact between line and neutral, where both currents balance; circuits isolated from earth</td>
 </tr>
 <tr>
@@ -1970,7 +2272,7 @@ V_{touch}=I_pZ_p=I_bZ_b</annotation></semantics></math></div>
 <p class="back"><a href="#lesson-4">Back to session overview</a></p>
 </section>
 <section class="chapter prose" id="s4-5" tabindex="-1" aria-labelledby="hs4-5">
-<p class="tag">4.5 · 23–28 min · Lesson</p>
+<p class="tag">4.5 · Lesson</p>
 <h3 id="hs4-5">Envelope: keep people and energy apart</h3>
 <p><strong>The idea.</strong> Prevent contact altogether, using insulation, spacing, enclosures, guards and restricted access.</p>
 <p><strong>Three kinds of separation:</strong></p>
@@ -1988,13 +2290,14 @@ V_{touch}=I_pZ_p=I_bZ_b</annotation></semantics></math></div>
 <li>manufacturing variation and assembly damage;</li>
 <li>the service state: cover off, interlock defeated.</li>
 </ul>
+<p><strong>Where the limits come from.</strong> There is no single number for “enough” spacing or insulation. The limit is a table value in the product standard, chosen by working voltage, overvoltage category, pollution degree, altitude and material. The reason is always the same: a spacing below its table value can flash over or track, and then the full source reaches the person. State the table, the inputs you used and the measured value.</p>
 <p><strong>“Double insulation” needs two real layers.</strong> Drawing two rectangles does not make them independent. One screw, one crack, one dust track or one overheated spot can pass through both.</p>
-<p><strong>Example.</strong> In the instrument you will review in Section 4.7, fans draw in conductive dust. Creepage that was adequate when the unit was clean may not be adequate after a year. The envelope includes the airflow path, not just the plastic.</p>
+<p><strong>Example.</strong> In the instrument you will review in Section 4.7, fans draw in conductive dust. Creepage that met its table value for a clean environment (pollution degree 2) may fall short once conductive dust settles, because the required distance for pollution degree 3 is larger. The envelope includes the airflow path, not just the plastic.</p>
 <p class="key"><strong>Key point.</strong> An envelope is the only function that works by preventing contact. It is also the one that is removed on purpose, every time someone opens the cover.</p>
 <p class="back"><a href="#lesson-4">Back to session overview</a></p>
 </section>
 <section class="chapter prose" id="s4-6" tabindex="-1" aria-labelledby="hs4-6">
-<p class="tag">4.6 · 28–40 min · Lesson and critique</p>
+<p class="tag">4.6 · Lesson and critique</p>
 <h3 id="hs4-6">Independence, common cause and evidence</h3>
 <p><strong>Why two safeguards.</strong> Any single part can fail. Two safeguards protect only if the failure of one does not bring down the other.</p>
 <p><strong>If failures were independent,</strong> with probabilities <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">P_1</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">P_2</annotation></semantics></math> over the same period:</p>
@@ -2018,7 +2321,7 @@ V_{touch}=I_pZ_p=I_bZ_b</annotation></semantics></math></div>
 <td class="num-col">about 1 in 9,900</td>
 </tr>
 </tbody></table></div>
-<p>A rare shared cause makes the pair about a hundred times worse. Adding a third safeguard exposed to the same cause would barely help. This is the chance of losing both safeguards, not of an injury, which also needs a source and a person.</p>
+<p>This course sets no pass or fail limit for these probabilities, because IEC 62368-1 uses fault testing instead of a probability target. The comparison is what matters: a rare shared cause makes the pair about a hundred times worse. Adding a third safeguard exposed to the same cause would barely help. This is the chance of losing both safeguards, not of an injury, which also needs a source and a person.</p>
 <p><strong>Where shared causes hide:</strong></p>
 <div class="table"><table>
 <thead>
@@ -2090,35 +2393,36 @@ V_{touch}=I_pZ_p=I_bZ_b</annotation></semantics></math></div>
 <p class="back"><a href="#lesson-4">Back to session overview</a></p>
 </section>
 <section class="chapter prose exercise" id="s4-7" tabindex="-1" aria-labelledby="hs4-7">
-<p class="tag">4.7 · 40–54 min · Team design review</p>
+<p class="tag">4.7 · Team design review</p>
 <h3 id="hs4-7">Capstone: defend the instrument</h3>
 <p><strong>The instrument.</strong> A benchtop experimental unit contains 230 V rms mains, a 400 V, 470 µF DC link, a metal enclosure, a service door and a BNC connector that users can touch, driven by a programmable front end. A boost stage raises the rectified mains to 400 V. Cooling fans can draw in conductive dust. The controller can turn off the power transistors but cannot disconnect the rectifier that feeds the link.</p>
 <p><strong>Check the scope first.</strong> Identify the intended use before choosing a standard. For test and measurement equipment, review <a href="https://webstore.iec.ch/en/publication/59769" target="_blank" rel="noopener">IEC 61010-1 with Amendment 1</a> and, for circuits that measure external devices, <a href="https://webstore.iec.ch/en/publication/75915" target="_blank" rel="noopener">IEC 61010-2-030</a>. A BNC connector alone does not decide the scope. ES classes are used here as a teaching analogy.</p>
-<p><strong>Present six things:</strong></p>
+<p><strong>Present seven things:</strong></p>
 <ol>
 <li>A source inventory with provisional classes in normal, abnormal and single-fault conditions.</li>
 <li>At least two different paths from a source to a hand-to-hand or hand-to-foot contact.</li>
 <li>A safeguard from each of the four functions.</li>
 <li>The residual voltage on the link, with tolerances.</li>
 <li>One common cause that defeats two of your safeguards.</li>
+<li>The limit behind every “safe” or “unsafe” in your design: value, source and reason.</li>
 <li>A verification matrix: stimulus, instrument, what you observe, where the acceptance value comes from, and uncertainty.</li>
 </ol>
 <p><strong>One hazard worked through, to show the depth expected.</strong></p>
 <ul>
 <li><strong>State:</strong> unplugged, service door open, one discharge branch failed open.</li>
-<li><strong>Source:</strong> DC link, 400 V, 37.6 J, provisionally ES3.</li>
+<li><strong>Source:</strong> DC link, 400 V, 37.6 J. Provisionally ES3: over the 120 V ES2 ceiling, and 150 times the 0.25 J threshold.</li>
 <li><strong>Path and endpoint:</strong> both hands across the link terminals; fibrillation or contact burn.</li>
 <li><strong>Safeguards:</strong> a second, independent 680 Ω switched branch (attenuate); an inner cover that needs a tool (envelope).</li>
-<li><strong>Calculation:</strong> with <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math> at +20% and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math> at +5%, the remaining branch leaves 2.8 V two seconds after it connects. Count any detection delay against the 2 s: a delay of 0.5 s leaves 9.6 V instead.</li>
+<li><strong>Calculation:</strong> with <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math> at +20% and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math> at +5%, the remaining branch leaves 2.8 V two seconds after it connects. Count any detection delay against the 2 s: a delay of 0.5 s leaves 9.6 V instead. Both are under the 60 V ES1 ceiling.</li>
 <li><strong>Evidence:</strong> open one branch, disconnect at maximum link voltage, record the voltage with an isolated high-voltage differential probe, and compare with the governing standard’s limit.</li>
 <li><strong>What could defeat both?</strong> Nothing obvious is shared between a resistor branch and a mechanical cover. That is the reason for choosing two different kinds.</li>
 </ul>
-<p><strong>A trap to avoid.</strong> Turning off the transistors is not disconnection. The rectifier can keep the link near the mains peak, about 325 V. Something upstream has to open.</p>
+<p><strong>A trap to avoid.</strong> Turning off the transistors is not disconnection. The rectifier can keep the link near the mains peak, about 325 V, which is still 2.7 times the 120 V limit. Something upstream has to open.</p>
 <p><strong>Then defend it.</strong> Your reviewer picks one: protective earth open, bleeder open, a stalled fan, conductive dust, interlock defeated, BNC shield wired wrongly, or controller power lost. Say what still protects the person, and how you know.</p>
 <p class="back"><a href="#lesson-4">Back to session overview</a></p>
 </section>
 <section class="chapter prose exercise" id="s4-8" tabindex="-1" aria-labelledby="hs4-8">
-<p class="tag">4.8 · 54–60 min · Written response</p>
+<p class="tag">4.8 · Written response</p>
 <h3 id="hs4-8">Check your understanding</h3>
 <p>Write a short answer to each. Two or three sentences is enough.</p>
 <ol>
@@ -2128,18 +2432,18 @@ V_{touch}=I_pZ_p=I_bZ_b</annotation></semantics></math></div>
 </ol>
 <details>
 <summary>Answers</summary><ol>
-<li>Is the bond intact, and how is that checked? How large is the touch voltage before the supply trips, and how long does it take? Is there stored energy that earthing the case does not remove?</li>
+<li>Is the bond intact, and how is that checked? How large is the touch voltage before the supply trips (compare it with 30 V AC), and how long does it take (compare the current with the fibrillation curve)? Is there stored energy that earthing the case does not remove?</li>
 <li>An RCD compares the current leaving on one conductor with the current returning on the other. Through the person, the same current leaves and returns, so there is no difference to detect.</li>
 <li>For example, a discharge resistor across the capacitor and a tool-secured inner cover. One depends on a resistor staying connected, the other on a mechanical barrier. Two resistors on the same heatsink would be a poor answer.</li>
 </ol>
-</details><p><strong>The course in five sentences.</strong> Name the source, the path and the body part. Choose the endpoint before the limit. Calculate the current, the time and the charge, not just the energy. Assume something has failed. Then show, by test, what still protects the person.</p>
+</details><p><strong>The course in six sentences.</strong> Name the source, the path and the body part. Choose the endpoint before the limit. Never say safe or unsafe without the value, the limit and the reason. Calculate the current, the time and the charge, not just the energy. Assume something has failed. Then show, by test, what still protects the person.</p>
 <p class="back"><a href="#lesson-4">Back to session overview</a></p>
 </section>
 <section class="chapter prose exercise" id="s4-9" tabindex="-1" aria-labelledby="hs4-9">
-<p class="tag">4.9 · After class · Individual, 20 points</p>
+<p class="tag">4.9 · Individual, 20 points</p>
 <h3 id="hs4-9">Final assessment</h3>
-<p>Complete this individually after class. It is worth 20 points.</p>
-<p><strong>Problem.</strong> A 1.0 µF capacitor charged to 1.5 kV can be reached only after a service cover is removed. The discharge path is <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>s</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">R_s=2</annotation></semantics></math> kΩ in series with a scenario body resistance <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>b</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R_b=1</annotation></semantics></math> kΩ. For the membrane model, <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>m</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\tau_m=1</annotation></semantics></math> ms</span> and coupling is left as <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><msub><mi>R</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">kR_m</annotation></semantics></math>.</span> State your assumptions.</p>
+<p>Complete this individually. It is worth 20 points.</p>
+<p><strong>Problem.</strong> A 1.0 µF capacitor charged to 1.5 kV can be reached only after a service cover is removed. The discharge path is <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>s</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">R_s=2</annotation></semantics></math> kΩ in series with a scenario body resistance <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>b</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R_b=1</annotation></semantics></math> kΩ. For the membrane model, <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>m</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\tau_m=1</annotation></semantics></math> ms</span> and coupling is left as <span class="keep"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><msub><mi>R</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">kR_m</annotation></semantics></math>.</span> State your assumptions, and give the limit behind every judgment.</p>
 <ol>
 <li>Calculate the stored energy, peak current, source time constant, total charge and body energy. (6 points)</li>
 <li>Derive <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>k</mi><msub><mi>R</mi><mi>m</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v_m(t)/(kR_m)</annotation></semantics></math> and find the time of its peak. (5 points)</li>
@@ -2227,6 +2531,13 @@ const Calc = (() => {
     rcChronaxie: tauM => pos(tauM) ? tauM * Math.LN2 : null,
     weissThreshold: (Irh, Tc, T) => pos(Irh, Tc, T) ? Irh * (1 + Tc / T) : null,
     /* Capacitor discharge through total series resistance R */
+    /* Limits. Sources and reasons are in Section 1.3 of the lessons.
+       NFPA 70E Article 360: stored energy above which controls are needed, by voltage */
+    storedEnergyLimit: V => !nonneg(V) ? null : V >= 400 ? 0.25 : V >= 100 ? 1 : 100,
+    /* IEC 62368-1:2023 Table 5, capacitors of 300 nF or more. Smaller ones have other rows: null */
+    capClass: (C, V) => !pos(C) || !nonneg(V) || C < 300e-9 ? null : V > 120 ? 3 : V > 60 ? 2 : 1,
+    /* IEC 62368-1:2023 Table 4, ES1 current for DC (f = 0) or a pure sinusoid */
+    es1Current: f => !nonneg(f) ? null : f === 0 ? 2e-3 : f <= 1000 ? 0.5e-3 : f <= 1e5 ? 0.5e-6 * f : 50e-3,
     capEnergy: (C, V) => pos(C) && nonneg(V) ? 0.5 * C * V * V : null,
     capCharge: (C, V) => pos(C) && nonneg(V) ? C * V : null,
     peakCurrent: (V, R) => pos(R) && nonneg(V) ? V / R : null,
@@ -2902,8 +3213,8 @@ const Figures = (() => {
     const split = Calc.faultSplit(24, 4, 0.2, 1000, bondOpen);
     $('bond').classList.toggle('isolated', bondOpen);
     $('bond-state').textContent = bondOpen
-      ? 'Bond open. Total current falls while touch voltage rises.'
-      : 'Bond intact. Most of the current returns through the bond.';
+      ? 'Bond open. Total current falls while touch voltage rises. It stays under the 60 V DC limit for ES1 only because the source is 24 V. On 230 V AC mains the same fault gives about 229 V, against a 50 V limit for ES2.'
+      : 'Bond intact. Most of the current returns through the bond, and the touch voltage is far under the 60 V DC limit for ES1.';
     put('bond-total', split.total);
     put('bond-pe', split.bond);
     put('bond-body', split.body, 1e-3);
@@ -2957,12 +3268,24 @@ const Figures = (() => {
     const z = Calc.bodyImpedance(v.rsc, v.csc, v.rint, v.f);
     put('z-mag', z && z.mag, 1e3);
     put('z-fc', Calc.cornerFrequency(v.rsc, v.csc));
-    put('z-i', z && Calc.peakCurrent(50, z.mag), 1e-3);
+    const i = z && Calc.peakCurrent(50, z.mag), limit = Calc.es1Current(v.f);
+    put('z-i', i, 1e-3);
+    $('z-judge').textContent = !ok(i) || !ok(limit) ? '' :
+      `${fmt(i / 1e-3)} mA is ${i > limit ? 'over' : 'within'} the ${fmt(limit / 1e-3)} mA ES1 limit for ${v.f === 0 ? 'DC' : 'this frequency'} (IEC 62368-1 Table 4). ` +
+      (i > limit ? 'Above it, a person may be startled or feel pain; well above it, may be unable to let go.' : 'That holds only for the contact modeled here. A large dry contact at 50 V, 50 Hz can pass about 20 mA, over the 5 mA let-go level.');
   });
 
   lab('cap', v => {
     const vt = Calc.residual(v.v, v.r, v.c, v.t);
-    put('cap-e', Calc.capEnergy(v.c, v.v));
+    const energy = Calc.capEnergy(v.c, v.v), allowed = Calc.storedEnergyLimit(v.v), level = Calc.capClass(v.c, v.v);
+    put('cap-e', energy);
+    $('cap-judge').textContent = !ok(energy) || v.v === 0 ? '' :
+      `At ${fmt(v.v)} V, stored energy needs controls above ${allowed} J (NFPA 70E). This capacitor holds ${fmt(energy)} J: ` +
+      (energy > allowed ? `${fmt(energy / allowed)} times the threshold. ` + (v.v < 100 ? 'The concern is burns from a short circuit. ' : 'The concern is a violent reflex, then injury from the shock itself. ') : 'at or under the threshold. ') +
+      (level === null ? 'Below 300 nF, IEC 62368-1 Table 5 has other voltage limits; look them up.'
+        : level === 3 ? 'The voltage is over the 120 V ES2 ceiling (IEC 62368-1 Table 5), so it is ES3: capable of injury.'
+        : level === 2 ? 'The voltage is over 60 V but not over 120 V (IEC 62368-1 Table 5), so it is ES2: painful, not expected to injure.'
+        : 'The voltage is within the 60 V ES1 ceiling (IEC 62368-1 Table 5): not expected to be painful.');
     put('cap-i', Calc.peakCurrent(v.v, v.r), 1e-3);
     put('cap-tau', Calc.tau(v.r, v.c));
     const t5 = Calc.timeToFivePercent(v.r, v.c);
@@ -2999,6 +3322,10 @@ const Figures = (() => {
       : residual > v.vt ? `With both branches intact, the high-tolerance case misses the design target by ${fmt(residual - v.vt)} V. One open branch also misses it.`
       : fault > v.vt ? 'The intact pair meets the design target at high tolerance. One open branch misses it.'
       : 'The network meets the design target at high tolerance even with one branch open.';
+    const level = ready ? Calc.capClass(highC, fault) : null;
+    if (level) $('bl-verdict').textContent += level === 3 ? ` With one branch open, ${fmt(fault)} V is over the 120 V ES2 ceiling (IEC 62368-1 Table 5): still capable of injury.`
+      : level === 2 ? ` With one branch open, ${fmt(fault)} V is over the 60 V ES1 ceiling but not over 120 V (IEC 62368-1 Table 5): painful, not expected to injure.`
+      : ` With one branch open, ${fmt(fault)} V is within the 60 V ES1 ceiling (IEC 62368-1 Table 5): not expected to be painful.`;
     figure('3D', { C: v.c, V0: v.v0, R: v.r, t: v.t, Vtarget: v.vt, tolC: v.tolc, tolR: v.tolr }, ready);
     return ordered ? '' : 'Design target voltage must be below the initial voltage.';
   });

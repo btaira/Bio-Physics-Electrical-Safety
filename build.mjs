@@ -53,8 +53,8 @@ function render(markdown) {
   return html.replace(/@@(\d+)@@/g, (_, i) => held[i]);
 }
 
-/* A row of the "Session overview" table: | 1.2 | 8–20 | Topic | Format | */
-const rowPattern = /^\| (\d\.\d) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$/gm;
+/* A row of the "Session overview" table: | 1.2 | Topic | Format | */
+const rowPattern = /^\| (\d\.\d) \| ([^|]+) \| ([^|]+) \|$/gm;
 const practice = /exercise|question|review|response|rank|assessment|individual/i;
 
 const sessions = [...source.matchAll(/^# Session (\d) — (.+)\n([\s\S]*?)(?=^---$)/gm)];
@@ -69,21 +69,20 @@ for (const [, n, title, body] of sessions) {
     return { id, name, text };
   });
   const list = xs => xs.join(' / ');
-  if (list(rows.map(r => `${r[0]} ${r[2]}`)) !== list(sections.map(s => `${s.id} ${s.name}`)))
+  if (list(rows.map(r => `${r[0]} ${r[1]}`)) !== list(sections.map(s => `${s.id} ${s.name}`)))
     throw new Error(`Session ${n}: the overview table and the section headings differ`);
 
   const anchor = id => 's' + id.replace('.', '-');
-  const time = minutes => /^\d/.test(minutes) ? `${minutes} min` : minutes;
   const overview = `<section class="chapter prose overview" aria-labelledby="overview-${n}">
-<p class="tag">Session ${n} · 60 minutes</p>
+<p class="tag">Session ${n}</p>
 <h3 id="overview-${n}">What this session covers</h3>
 ${render(opening)}
-<div class="table"><table><thead><tr><th>Section</th><th>Minutes</th><th>Topic</th><th>Format</th></tr></thead><tbody>
-${rows.map(([id, minutes, topic, format]) => `<tr><td>${id}</td><td>${minutes}</td><td><a href="#${anchor(id)}">${topic}</a></td><td>${format}</td></tr>`).join('\n')}
+<div class="table"><table><thead><tr><th>Section</th><th>Topic</th><th>Format</th></tr></thead><tbody>
+${rows.map(([id, topic, format]) => `<tr><td>${id}</td><td><a href="#${anchor(id)}">${topic}</a></td><td>${format}</td></tr>`).join('\n')}
 </tbody></table></div>
 </section>`;
-  const lessons = sections.map((s, i) => `<section class="chapter prose${practice.test(rows[i][3]) ? ' exercise' : ''}" id="${anchor(s.id)}" tabindex="-1" aria-labelledby="h${anchor(s.id)}">
-<p class="tag">${s.id} · ${time(rows[i][1])} · ${rows[i][3]}</p>
+  const lessons = sections.map((s, i) => `<section class="chapter prose${practice.test(rows[i][2]) ? ' exercise' : ''}" id="${anchor(s.id)}" tabindex="-1" aria-labelledby="h${anchor(s.id)}">
+<p class="tag">${s.id} · ${rows[i][2]}</p>
 <h3 id="h${anchor(s.id)}">${s.name}</h3>
 ${render(s.text)}<p class="back"><a href="#lesson-${n}">Back to session overview</a></p>
 </section>`);

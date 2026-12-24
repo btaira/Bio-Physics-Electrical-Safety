@@ -7,6 +7,7 @@
 - **Teaching editions.** The examples use IEC 62368-1:2023 as published in May 2023, IEC TS 60479-1:2005+AMD1:2016 and IEC TS 60479-2:2007. The review covered selected provisions of IEC 60479-1:2018 and IEC 60479-2:2019. A full comparison with those editions remains open.
 - **Edition gap.** The August 2025 correction updates Table 4. The revised entries were unavailable for comparison. Check the governing edition before using any limit for compliance. Treat all classifications as provisional.
 - The internal 60 V in 2 s target, 5 mA example and model impedances are teaching inputs. A connector can have a separate requirement with the same numbers under specific conditions. See Session 3, answer 5.
+- **Judgments need limits.** Give no credit for “safe,” “unsafe,” “high” or “low” without the value, the limit, its source and why crossing it matters. The limits are in Section 1.3 of the curriculum.
 - Numbers are computed from the module’s equations and rounded for display. Accept answers within about 1%.
 
 ---
@@ -35,7 +36,7 @@ Only four of the seven listed items are sources. The enclosure, connectors, and 
 | AC mains | Mains supply; provisional ES3 for this exercise | Normal operation, damaged cord or basic insulation | Finger to live part, return through earth | Hand–foot path through the thorax | Let-go failure, ventricular fibrillation | Reinforced insulation, or basic insulation plus protective bond and disconnection | Accessibility probe, electric strength, bond impedance, clearing time |
 | Isolated 24 V rail | Isolated secondary; class 1 candidate | Single fault: primary-to-secondary insulation or regulator | Both poles, or one pole plus earth if isolation fails | Hand–hand, wet contact | Perception or reaction; local burn if a ring shorts the rail | Reinforced isolation, overvoltage and current limiting | Output voltage and current in normal, abnormal, and single-fault states, against the licensed limits |
 | 400 V DC link | 470 µF, 37.6 J, 0.188 C; initially ES3 under IEC 62368-1 Table 5 at the isolated capacitor terminals | After unplugging, bleeder open | Contact across link terminals through the service opening | Hand–hand path | Strong muscle reaction, fibrillation, contact burn | Bleeder plus interlocked internal enclosure | Residual voltage against time, with one bleeder branch opened |
-| Supercapacitor backup rail | Low voltage, very low source impedance, long hold-up; class set by voltage and by available power | Service, with input power removed | Tool or ring across terminals | Fingers, eyes | Contact burn, arc, ignition; shock is probably not the governing endpoint | Insulated terminals, fusing, discharge means, instruction | Short-circuit current, stored energy, residual voltage, fuse clearing |
+| Supercapacitor backup rail | Low voltage, very low source impedance, long hold-up; class set by voltage and by available power | Service, with input power removed | Tool or ring across terminals | Fingers, eyes | Contact burn, arc, ignition; shock is not the governing endpoint below 60 V; compare stored energy with 100 J | Insulated terminals, fusing, discharge means, instruction | Short-circuit current, stored energy, residual voltage, fuse clearing |
 | Metal enclosure | Not a source. The source behind it is the mains or the DC link, class 3 candidate | Single fault: basic insulation fails (bond and disconnection must act), **or** protective earth opens (basic insulation must hold). If independent, both together are a double fault. Also assess touch voltage during clearing with an intact bond and check for a shared cause | Hand on enclosure, other hand or feet earthed | Hand–hand or hand–foot path | Let-go failure, fibrillation, if touch voltage and duration are sufficient, including before clearing | Protective bond plus disconnection, or reinforced insulation | Bond impedance, touch current with earth open, clearing time |
 | User connectors | Any rail reachable at the pins, including a front end driven by a failed regulator | Normal use, miswire, single fault | Finger or cable shield to pin | Hand–hand path, or hand to earthed enclosure | Perception, pain, reaction; worse if a hazardous rail crosses over | Separation, series limiting, recessed contacts | Prescribed touch-current and voltage measurement at each pin, with limiter faults applied |
 | Service panel | Mains and DC link behind it | Service, panel open, interlock defeated | Tool or hand to live terminals | Hand–hand path | Fibrillation, arc burn | Tool-secured panel, interlock, second barrier, instruction to a skilled person | Probe access with panel open, residual voltage at the time access becomes possible |
@@ -44,7 +45,7 @@ Only four of the seven listed items are sources. The enclosure, connectors, and 
 
 ## Section 1.6: check your understanding
 
-1. **Why is $E_0=\tfrac12CV^2$ useful but insufficient?** Stored energy bounds the energy available from an isolated capacitor. For classification under IEC 62368-1:2023 §5.2.2.3, use charging voltage and rated capacitance plus tolerance. At 564 µF and 400 V the source exceeds Table 5’s ES2 ceiling of 120 V and is ES3. Contact path, exposure time and accessibility determine separate questions about injury and safeguards.
+1. **Why is $E_0=\tfrac12CV^2$ useful but insufficient?** Stored energy bounds the energy available from an isolated capacitor. It means something only against a limit: 37.6 J at 400 V is 150 times the 0.25 J threshold in NFPA 70E, while the same 37.6 J at 48 V is under the 100 J threshold for that voltage. For classification under IEC 62368-1:2023 §5.2.2.3, use charging voltage and rated capacitance plus tolerance. At 564 µF and 400 V the source exceeds Table 5’s ES2 ceiling of 120 V and is ES3. Contact path, exposure time and accessibility determine separate questions about injury and safeguards.
 2. **Three blocks for a wet hand on a damaged mains cord.** Source: the mains supply, with low impedance and unlimited duration until something disconnects it. Transfer: broken insulation, a wet low-resistance contact, and a return path through earth. Body part: name it, for example forearm flexors (let-go) and heart (fibrillation) on a hand–foot path. “The person” is not a sufficient answer.
 3. **Source class versus safeguard claim.** A source class describes what the source could do to a body, in stated conditions, with no credit for protection in the way. A safeguard claim says that a named barrier or function prevents or limits transfer, under stated faults, with evidence. An ES3 source stays ES3 behind good insulation.
 
@@ -130,7 +131,7 @@ I_0=\frac{400}{2243}=0.178\thinspace\mathrm A,
 P_d=\frac{400^2}{2243}=71.3\thinspace\mathrm W.
 $$
 
-This is the finding to dwell on. The resistor dissipates **71 W continuously** for as long as the link is energized, in order to remove 37.6 J once. In most products that is impractical on efficiency, temperature, and reliability grounds, and a hot resistor is also a thermal hazard. Participants who report 2243 Ω and stop have not finished the design.
+This is the finding to dwell on. The resistor dissipates **71 W continuously** for as long as the link is energized, in order to remove 37.6 J once. In most products that is impractical. The limit is temperature: IEC 62368-1 Table 37 puts the class 1 limit for metal touched for under 1 s at 70 °C, and holding that from 25 °C air at 71 W needs better than 0.63 °C/W. Participants who report 2243 Ω and stop have not finished the design.
 
 **3. Worst case with $C$ at +20% and $R_d$ at +5%.** The time constant is multiplied by $1.20\times1.05=1.26$:
 
@@ -201,7 +202,9 @@ Total series resistance is 2 kΩ, of which 1 kΩ is a scenario body resistance, 
 | Duration | B > C > A |
 | Model membrane peak | A > C > B |
 
-**Expected conclusion.** No single order is “the hazard ranking.” A and B store equal energy, yet A’s model peak is about five times larger. C stores less than a third of B’s energy and has a model peak about 2.6 times larger. B delivers the most charge for the longest time, but cardiac risk still depends on amplitude, path, waveform and timing. The question “which is most dangerous?” should be answered with “for which endpoint?” A and C would also stress skin at voltages where the constant-resistance model is doubtful.
+**Against the limits.** A holds 0.50 J against 0.25 J and is ES3. B holds 0.50 J against 1 J and is ES2. C holds 0.16 J against 0.25 J and is ES3. Control A first: it is over both limits.
+
+**Expected conclusion.** No single order is “the hazard ranking.” A and B store equal energy, yet A’s model peak is about five times larger. C stores less than a third of B’s energy and has a model peak about 2.6 times larger. B delivers the most charge for the longest time, but cardiac risk still depends on amplitude, path, waveform and timing. The question “which is most dangerous?” should be answered with “against which limit, for which endpoint?” A and C would also stress skin at voltages where the constant-resistance model is doubtful.
 
 ---
 
@@ -317,6 +320,8 @@ This is Section 4.9, Final assessment.
 | Body energy | $W_b=E_0R_b/R_\Sigma$ | 0.375 J | 1 |
 | Assumption stated | Linear, constant resistances; no arc or skin breakdown | | 1 |
 
+**Judged against limits.** 1.125 J at 1500 V is 4.5 times the 0.25 J stored-energy threshold, so a violent reflex is expected and controls are needed. At 1 µF the voltage is far over the 120 V ES2 ceiling: ES3. For the impulse, $F_e=\tfrac12I_0^2\tau_s=375\times10^{-6}$ A²s. That is well above the 50 to 100 × 10⁻⁶ A²s pain level. For fibrillation, the equivalent current is $0.5/\sqrt6=204$ mA rms over 9 ms, about 2.5 times below the 500 mA curve C1 for left hand to feet. The result is painful and able to cause secondary injury. Fibrillation is not expected under those conditions, but skin breakdown could raise the current, so it is not excluded.
+
 The remaining 0.75 J is dissipated in $R_s$. Check: the body starts at $I_0R_b=500\thinspace\mathrm V$, high enough that constant skin resistance is doubtful.
 
 ## Question 2 (5 points)
@@ -415,6 +420,6 @@ The question marks and the rubric weights describe the same 20 points.
 
 - Carry errors forward: deduct once, then mark later parts on method.
 - Energy in millijoules or charge in millicoulombs with the wrong power of ten is a dimensional error, not a rounding one.
-- Any claim that the result is “safe,” “compliant,” or “below the fibrillation threshold” forfeits the standards-reasoning points for that question.
+- Any unqualified claim that the result is “safe,” “compliant,” or “below the fibrillation threshold,” with no limit, source or conditions, forfeits the standards-reasoning points for that question.
 - A correct $t_{pk}$ without the derivation earns 1 of the last 2 points in Question 2.
 - Two safeguards that share one failure cause can each earn a point in Question 4, but cannot be claimed as independent in Question 5.
