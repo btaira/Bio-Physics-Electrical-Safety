@@ -1,0 +1,13 @@
+{
+  "name": "bio-physics-electrical-safety",
+  "private": true,
+  "description": "Tools for rebuilding the lessons in index.html. The site itself has no dependencies.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "katex": "0.19.1",
+    "marked": "18.4.4"
+  }
+}

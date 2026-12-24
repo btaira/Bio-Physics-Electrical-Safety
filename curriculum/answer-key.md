@@ -8,13 +8,12 @@
 - **Edition gap.** The August 2025 correction updates Table 4. The revised entries were unavailable for comparison. Check the governing edition before using any limit for compliance. Treat all classifications as provisional.
 - The internal 60 V in 2 s target, 5 mA example and model impedances are teaching inputs. A connector can have a separate requirement with the same numbers under specific conditions. See Session 3, answer 5.
 - Numbers are computed from the module’s equations and rounded for display. Accept answers within about 1%.
-- Items marked **Added** are not in the curriculum text. They were written for this key.
 
 ---
 
 # Session 1
 
-## Steady DC check • May 2023 Table 4
+## Steady DC check (Section 1.3) • May 2023 Table 4
 
 Assume a steady 72 V DC source with 46 kΩ of series resistance. For this simulation, use the 2 kΩ measuring resistor permitted for DC by Table 4, note c.
 
@@ -23,7 +22,9 @@ Assume a steady 72 V DC source with 46 kΩ of series resistance. For this simula
 
 Award credit for distinguishing the open-circuit voltage from the current through the measuring load. The resistor represents a measurement option in Table 4, note c. It is not a universal body resistance. See §§5.2.1, 5.2.2.2 and 5.7. The August 2025 correction updates Table 4. The revised entries were unavailable for comparison. Check the governing edition before using any limit for compliance.
 
-## Active exercise: seven-tuple inventory
+## Section 1.5: energy inventory
+
+The curriculum gives participants a short version of this table for the four sources. This is the full version for marking.
 
 Format: $(S,\thickspace\text{state},\thickspace T,\thickspace B,\thickspace\text{endpoint},\thickspace G,\thickspace\text{verification})$.
 
@@ -41,7 +42,7 @@ Only four of the seven listed items are sources. The enclosure, connectors, and 
 
 **Marking.** Reject any line that says only “high voltage.” Reject any class stated as final. A strong answer names the operating state in which the class could change.
 
-## Retrieval check
+## Section 1.6: check your understanding
 
 1. **Why is $E_0=\tfrac12CV^2$ useful but insufficient?** Stored energy bounds the energy available from an isolated capacitor. For classification under IEC 62368-1:2023 §5.2.2.3, use charging voltage and rated capacitance plus tolerance. At 564 µF and 400 V the source exceeds Table 5’s ES2 ceiling of 120 V and is ES3. Contact path, exposure time and accessibility determine separate questions about injury and safeguards.
 2. **Three blocks for a wet hand on a damaged mains cord.** Source: the mains supply, with low impedance and unlimited duration until something disconnects it. Transfer: broken insulation, a wet low-resistance contact, and a return path through earth. Body part: name it, for example forearm flexors (let-go) and heart (fibrillation) on a hand–foot path. “The person” is not a sufficient answer.
@@ -51,11 +52,11 @@ Only four of the seven listed items are sources. The enclosure, connectors, and 
 
 # Session 2
 
-## Active exercise: skin and body impedance
+## Section 2.5: how sensitive is body impedance?
 
 **Given.** $C_{sc}=20\thinspace\mathrm{nF}$, $R_{int}=1\thinspace\mathrm{k\Omega}$, two identical contacts, $R_e=0$.
 
-**1. Corner frequency.**
+**Tasks 1 and 2. Corner frequency.** For dry skin:
 
 $$
 f_c=\frac{1}{2\pi R_{sc}C_{sc}}
@@ -63,7 +64,7 @@ f_c=\frac{1}{2\pi R_{sc}C_{sc}}
 =79.6\thinspace\mathrm{Hz}.
 $$
 
-**2 and 3. Total impedance.** With $x=\omega R_{sc}C_{sc}=f/f_c$,
+**Tasks 1 and 2. Total impedance.** With $x=\omega R_{sc}C_{sc}=f/f_c$,
 
 $$
 Z_b=R_{int}+\frac{2R_{sc}}{1+x^2}-j\frac{2R_{sc}x}{1+x^2}.
@@ -80,13 +81,13 @@ Add real and imaginary parts first, then take the magnitude. Adding $\lvert Z_{s
 | 10 kΩ | 796 Hz | 1 kHz | 8.75 kΩ | −9.74 kΩ | **13.10 kΩ** | −48.1° |
 | 10 kΩ | 796 Hz | 10 kHz | 1.13 kΩ | −1.58 kΩ | **1.94 kΩ** | −54.6° |
 
-**What to draw out**
+**Task 3. Where wetting matters**
 
 - Wetting matters most at low frequency. The dry-to-wet ratio of $\lvert Z_b\rvert$ is 8.1 at 50 Hz, 1.22 at 1 kHz, and 0.97 at 10 kHz.
 - The 10 kHz result is not a mistake: the wet case is slightly *higher*. Well above $f_c$, the real part of the skin branch is about $2/(\omega^2R_{sc}C_{sc}^2)$, which grows as $R_{sc}$ falls, while the capacitive part barely changes. It holds only because $C_{sc}$ was kept fixed. Real wet contact usually changes area and capacitance too.
 - At 10 kHz the 1 kΩ internal path is already a large part of the total.
 
-**4. Why the current ratios do not predict let-go.** At fixed voltage, current relative to 50 Hz rises by these factors:
+**Task 4. Why the current ratios do not predict let-go.** At fixed voltage, current relative to 50 Hz rises by these factors:
 
 | $R_{sc}$ | 1 kHz | 10 kHz |
 |---:|---:|---:|
@@ -95,9 +96,9 @@ Add real and imaginary parts first, then take the magnitude. Adding $\lvert Z_{s
 
 These say how much more current *flows*. Let-go depends on how much current is *needed* at that frequency to hold the forearm muscles in contraction, and that threshold also rises above the power-frequency region. A prediction needs the ratio of the two: available current divided by a frequency-dependent let-go boundary, for the same path, contact, population, and percentile. The impedance model contains no nerve or muscle. It also omits voltage-dependent skin breakdown, so the 50 Hz dry figure should not be extrapolated to high voltage.
 
-## Exit question
+## Section 2.6: check your understanding
 
-**Added.** The run of show lists a one-minute paper but defines no question. Suggested prompt: *“Frequency rises from 50 Hz to 10 kHz at constant voltage. Name one effect that increases the hazard and one that decreases it, and say what you would need to know to combine them.”*
+**Question.** *“The frequency of a 50 V source rises from 50 Hz to 10 kHz. Name one effect that increases the hazard and one that decreases it. What would you need to know to combine them?”*
 
 **Expected answer.** Increases: skin capacitance bypasses the high skin resistance, so more current flows. Decreases: the membrane filters fast alternations, so more current is needed to excite it. To combine them you need an endpoint-specific current boundary at that frequency, the path and contact state, and the heating limit, because thermal injury can govern once stimulation becomes inefficient.
 
@@ -105,7 +106,9 @@ These say how much more current *flows*. Let-go depends on how much current is *
 
 # Session 3
 
-## Active exercise: bleeder design
+## Section 3.5: bleeder design
+
+Section 3.5 works through the ideal limit, heat and tolerance, then asks participants to design for one open resistor. Parts 1 to 3 below support the worked design, part 4 marks the task, and part 5 covers compliance.
 
 **Given.** $C=470\thinspace\mu\mathrm F$, $V_0=400\thinspace\mathrm V$, design target 60 V at 2 s.
 
@@ -176,9 +179,9 @@ For comparison, assume the same capacitance and voltage appear directly at an in
 
 **Why the distinction matters.** At high tolerance, the default 2.20 kΩ equivalent leaves 86.2 V intact and 186 V with one branch open. These exceed 60 V and 120 V respectively. Two 3.40 kΩ branches give 54.9 V intact but 148.1 V with one open. The latter still exceeds 120 V. These are model comparisons. The course deliberately holds both states to its own 60 V design target.
 
-## Concept check: rank three capacitors
+## Section 3.6: rank three capacitors
 
-**Added.** The run of show asks participants to rank three capacitors but gives no values. Use this set. Total series resistance is 2 kΩ, of which 1 kΩ is a scenario body resistance, and $\tau_m=1\thinspace\mathrm{ms}$.
+Total series resistance is 2 kΩ, of which 1 kΩ is a scenario body resistance, and $\tau_m=1\thinspace\mathrm{ms}$.
 
 | | A | B | C |
 |---|---:|---:|---:|
@@ -204,7 +207,11 @@ For comparison, assume the same capacitance and voltage appear directly at an in
 
 # Session 4
 
-## Capstone: model answer
+## Section 4.6: critique
+
+The interlock and the discharge relay share the 24 V auxiliary supply. Full credit names the shared supply, says that both can fail together without warning, and proposes a design that reaches its protective state when that supply is lost.
+
+## Section 4.7: capstone model answer
 
 **Assumptions to state.** One team’s defensible design, not the only one. The 400 V link is assumed to come from a boost stage behind the rectifier. All classes are provisional. Accept scope-based reasoning under IEC 61010 where appropriate. Use the scope references in the curriculum before choosing limits.
 
@@ -287,9 +294,15 @@ about 100 times worse. The probabilities are invented for illustration. The reme
 | BNC shield miswire | The shield may carry signal or a fault potential, or bypass the bond. In this design the shield is bonded, so verify bond continuity at the connector itself and with the shield conductor open. If a team isolates the shield instead, it must be limited and separated like the center pin. Verify with the cable reversed or floating. |
 | Loss of controller power | Gate drive stops, but the rectifier still feeds the link, at about 325 V under the boost-stage assumption. Safeguards must fail to the protective state: the contactor drops out and the discharge switches turn on without auxiliary power. A discharge that needs the controller fails exactly when it is needed. |
 
+## Section 4.8: check your understanding
+
+Model answers are printed under the questions in the curriculum. For question 3, accept any pair that depends on different parts, power and mechanical support. Reject two resistors with a shared heatsink, driver or connector unless the shared element is addressed.
+
 ---
 
 # Summative prompt
+
+This is Section 4.9, Final assessment.
 
 **Given.** $C=1.0\thinspace\mu\mathrm F$, $V_0=1.5\thinspace\mathrm{kV}$, $R_s=2\thinspace\mathrm{k\Omega}$, $R_b=1\thinspace\mathrm{k\Omega}$, so $R_\Sigma=3\thinspace\mathrm{k\Omega}$; $\tau_m=1\thinspace\mathrm{ms}$.
 

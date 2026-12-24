@@ -274,7 +274,7 @@ test('links: correct IEC record, rel on new tabs, local targets exist', () => {
   assert.ok(!html.includes('answer-key'));
 });
 test('the historical DC example and edition warning stay together in all teaching materials', () => {
-  for (const source of [markup, ...['The_Bio-Physics_of_Electrical_Safety.md', 'answer-key.md']
+  for (const source of [markup.replace(/\u00a0/g, ' '), ...['The_Bio-Physics_of_Electrical_Safety.md', 'answer-key.md']
     .map(name => readFileSync(file('curriculum/' + name), 'utf8'))]) {
     assert.match(source, /May 2023/);
     assert.match(source, /August 2025 correction updates Table 4/);
@@ -415,4 +415,57 @@ test('connector comparison and design verdict use distinct criteria', () => {
   const margin = runApp({'bl-r': 1300});
   assert.ok(+margin('bl-open') > 60 && +margin('bl-open') < 120);
   assert.match(margin('bl-verdict'), /One open branch misses/);
+});
+
+/* ---- The curriculum and the page carry the same lessons ---- */
+const curriculum = readFileSync(file('curriculum/The_Bio-Physics_of_Electrical_Safety.md'), 'utf8');
+const lessons = [...curriculum.matchAll(/^# Session (\d) — (.+)\n([\s\S]*?)(?=^---$)/gm)].map(([, n, title, body]) => {
+  const rows = [...body.matchAll(/^\| (\d\.\d) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$/gm)].map(m => m.slice(1).map(x => x.trim()));
+  const sections = body.split(/^### /m).slice(1).map(p => {
+    const [, id, name, text] = p.match(/^(\d\.\d) (.+)\n([\s\S]*)$/);
+    return { id, name, text };
+  });
+  return { n, title, rows, sections };
+});
+const decode = s => s.replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(d)).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const inner = s => decode(s.replace(/<[^>]+>/g, '')).trim();
+
+test('each overview lists exactly the sections that follow, in order and on time', () => {
+  assert.equal(lessons.length, 4);
+  for (const { n, rows, sections } of lessons) {
+    assert.deepEqual(rows.map(r => [r[0], r[2]]), sections.map(s => [s.id, s.name]), `curriculum session ${n}`);
+    let clock = 0;
+    for (const [id, minutes] of rows) {
+      if (minutes === 'After class') continue;
+      const [from, to] = minutes.split('–').map(Number);
+      assert.equal(from, clock, `${id} starts when the previous section ends`);
+      assert.ok(to > from, id);
+      clock = to;
+    }
+    assert.equal(clock, 60, `session ${n} fills 60 minutes`);
+
+    const region = html.match(new RegExp(`<!-- lesson:${n} -->[\\s\\S]*<!-- /lesson:${n} -->`))[0];
+    const table = [...region.split('</tbody>')[0].matchAll(/<tr><td>([\s\S]*?)<\/td><\/tr>/g)].map(m => m[1].split('</td><td>').map(inner));
+    assert.deepEqual(table, rows, `page overview, session ${n}`);
+    const headings = [...region.matchAll(/<h3 id="hs(\d)-(\d)">([\s\S]*?)<\/h3>/g)].map(m => [`${m[1]}.${m[2]}`, inner(m[3])]);
+    assert.deepEqual(headings, sections.map(s => [s.id, s.name]), `page headings, session ${n}`);
+  }
+});
+
+test('the page carries the full text of every curriculum section', () => {
+  const letters = s => s.replace(/[^\p{L}\p{N}]+/gu, '');
+  for (const { sections } of lessons) for (const s of sections) {
+    const written = letters(s.text
+      .replace(/^> \*\*Instructor\.\*\*.*$/gm, '')
+      .replace(/<!-- site:[\s\S]*?<!-- \/site -->/g, '')
+      .replace(/\$\$[\s\S]+?\$\$/g, '').replace(/\$[^$\n]+\$/g, '')
+      .replace(/\]\([^)\s]+\)/g, ']').replace(/<[^>]+>/g, '').replace(/^\d+\. /gm, ''));
+    const shown = html.match(new RegExp(`<section [^>]*id="s${s.id.replace('.', '-')}"[\\s\\S]*?</section>`))[0]
+      .replace(/<p class="tag">[\s\S]*?<\/h3>/, '').replace(/<p class="back">[\s\S]*?<\/p>/, '')
+      .replace(/<!-- widget:([\w-]+) -->[\s\S]*?<!-- \/widget:\1 -->/g, '')
+      .replace(/<math[\s\S]*?<\/math>/g, '');
+    assert.ok(written.length > 200, s.id);
+    assert.equal(letters(decode(shown.replace(/<[^>]+>/g, ''))), written, `section ${s.id}: run "npm run build"`);
+  }
+  assert.doesNotMatch(markup, /Instructor\./);
 });
