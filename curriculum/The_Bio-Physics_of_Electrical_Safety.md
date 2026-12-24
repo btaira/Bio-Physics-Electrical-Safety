@@ -239,6 +239,8 @@ For the steady voltage/current route, a source stays within a class if *either* 
 - With 22 kΩ instead, 72 V / (22 kΩ + 2 kΩ) = 3 mA. Both ES1 limits are exceeded in this state. Repeat the assessment for every required operating and fault condition before assigning a source class.
 
 > **Edition gap.** The August 2025 correction updates Table 4. The revised entries were unavailable for comparison. Check the governing edition before using any limit for compliance.
+>
+> **A likely misprint in the May 2023 table.** For pure sine waves above 1 kHz, it prints the ES2 current limit as 5 × 0.95*f* mA, with *f* in kHz. At 100 kHz that gives 475 mA, but the next row allows only 100 mA above 100 kHz. The second edition used 5 + 0.95*f*, which gives exactly 100 mA. Used as printed, the formula would allow almost five times too much current at 100 kHz. This may be what the correction fixed, but that is an inference. Until you have the corrected table, use the sum, which is lower from about 1.3 kHz upward. This course does not use the entry.
 
 **Worked example 2: the 400 V DC link.** Assume direct access to the isolated capacitor terminals.
 
@@ -1428,7 +1430,7 @@ Complete this individually. It is worth 20 points.
 
 | Document reviewed | Coverage and limits |
 |---|---|
-| IEC 62368-1:2023, Edition 4.0, May 2023 | §§5.2–5.3, Table 4 (DC and AC rows, note c), Table 5, Table 37 (metal), §§5.5.2.2 and 5.5.6, Table 29, §§5.6.6 and 5.7.1–5.7.5. The supplied copy does not identify the August 2025 correction. Confirm corrected Table 4 before any steady-state decision. |
+| IEC 62368-1:2023, Edition 4.0, May 2023 | §§5.2–5.3, Table 4 (DC and AC rows, note c), Table 5, Table 37 (metal), §§5.5.2.2 and 5.5.6, Table 29, §§5.6.6 and 5.7.1–5.7.5. All cited clauses were reread on 2026-12-24 in the supplied file, which is the original May 2023 printing without the August 2025 correction. Confirm corrected Table 4 before any steady-state decision. |
 | IEC TR 62368-2:2025, Edition 4.0 | Clean text accompanying the redline, commentary on §5.5.2.2, pp. 69–70. Explanatory guidance only. |
 | IEC TS 60479-1:2005 + AMD1:2016, Edition 4.1 | Consolidated final text, §§3.2, 4, 5.2, 5.4–5.7, 6.2 and Tables 1 and 12. Teaching basis for body impedance and AC/DC effects. The later 2018 standard is separately referenced below. |
 | IEC TS 60479-2:2007, Edition 3.0 | §§1, 3.1, 3.8–3.9, 4 and 11. Teaching basis for frequency factors and single impulses. The 2019 scope and §3.9 were checked separately. |
@@ -1439,7 +1441,7 @@ The bibliography below also includes earlier repository checks. Some historical 
 |---|---|---|
 | IEC 62368-1:2023, edition and corrected version | Verified | [IEC webstore](https://webstore.iec.ch/publication/69308): Edition 4.0, 2023-05-26, corrected version 2025-08 |
 | IEC 62368-1:2023, energy transfer and indicative class meanings | Verified | [IEC preview via ANSI](https://webstore.ansi.org/preview-pages/IEC/preview_iec62368-1%7Bed4.0%7Db.pdf), introduction. Consult the licensed scope for coverage and person-specific requirements. |
-| IEC 62368-1:2023, Table 4 correction | Verified | Same preview, foreword: the correction concerns Table 4. The course uses the original May 2023 DC and AC rows. The corrected entries were unavailable |
+| IEC 62368-1:2023, Table 4 correction | Verified | Same preview, foreword: the correction concerns Table 4. The course uses the original May 2023 DC and AC rows. The corrected entries were unavailable. The ES2 sine-wave current formula above 1 kHz looks misprinted in the May 2023 text (English and French); the second edition and later test guidance use a sum, as in this [tutorial](https://www.researchgate.net/publication/332974436_Electric_Shock_Compliance_101) and [Metrel’s limits table](https://www.metrel.si/assets/Metrel/PDF_dokumentacija/Brochure/Ang/New_standards/Brochure_New%20standards_2023_Ang.pdf) |
 | IEC 60479-1:2018, dependence on magnitude and duration; impedance factors; animal and human evidence | Verified | [BSI summary](https://knowledge.bsigroup.com/products/effects-of-current-on-human-beings-and-livestock-general-aspects) of the same standard; edition and date from the [IEC webstore](https://webstore.iec.ch/en/publication/62980) |
 | IEC 60479-1:2018, nonlinear voltage–current relationship and impedance factors | Verified | [IEC preview via VDE](https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60479-1%7Bed1.0%7Den.pdf), Scope, p. 9 |
 | IEC 60479-2:2019 | Scope and §3.9 verified | [IEC record](https://webstore.iec.ch/en/publication/63392) and [IEC preview, printed p. 10](https://cdn.standards.iteh.ai/samples/102313/18ea5a5451cf4f3bad4023ded332d0be/IEC-60479-2-2019.pdf#page=12). The 5% definition agrees with the 2007 TS. |
