@@ -82,6 +82,7 @@ node -e 'const fs=require("fs"),vm=require("vm"),h=fs.readFileSync("index.html",
 
 **Changes**
 
+- v0.5.1 (2026-12-24) — Checked the stored-energy thresholds against NFPA 70E-2018, corrected the clause citations and added its capacitor-discharge rule.
 - v0.5.0 (2026-12-24) — Every judgment now has a limit, a source and a reason, including why 37.6 J at 400 V is unsafe. Added a limits table and limit checks in the calculators. Removed all timing.
 - v0.4.0 (2026-12-24) — Rewrote the curriculum so every timed section contains the material to teach, matched each overview to its sections, and put the full lessons on the site.
 - v0.3.2 (2026-12-23) — Based the lessons on the supplied IEC editions, added a steady DC example and documented the correction and pulse-train gaps.

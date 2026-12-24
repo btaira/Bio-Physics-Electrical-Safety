@@ -442,7 +442,7 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>0.25 J</strong> stored, at 400 V or more (NFPA 70E, Article 360)</td>
+<td><strong>0.25 J</strong> stored, at 400 V or more (NFPA 70E-2018, 330.3(B))</td>
 <td>37.6 J: <strong>150 times the limit</strong></td>
 <td>Around here a shock starts to cause a violent reflex: a jerk, a fall, a hand thrown into something</td>
 </tr>
@@ -462,8 +462,9 @@ figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted);ma
 <td>Skin burns from a shorting tool or ring become the main concern above this. Sparks can still injure eyes</td>
 </tr>
 </tbody></table></div>
-<p>Sources: <a href="https://www-group.slac.stanford.edu/esh/eshmanual/references/electricalReqHazEnergyThresholds.pdf" target="_blank" rel="noopener">NFPA 70E thresholds as summarized by SLAC</a>; <a href="https://www.osti.gov/servlets/purl/956350" target="_blank" rel="noopener">hazard classification paper, 2009</a>; <a href="https://www.jlab.org/sites/default/files/training/Capactitor%20Safety%20KD%20Final.pdf" target="_blank" rel="noopener">Jefferson Lab capacitor safety</a>; IEC 62368-1:2023 §5.2.2.3.</p>
+<p>Sources: NFPA 70E-2018 330.3(B) and 350.9, with <a href="https://www-group.slac.stanford.edu/esh/eshmanual/references/electricalReqHazEnergyThresholds.pdf" target="_blank" rel="noopener">SLAC’s summary</a> of the later edition; <a href="https://www.osti.gov/servlets/purl/956350" target="_blank" rel="noopener">hazard classification paper, 2009</a>; <a href="https://www.jlab.org/sites/default/files/training/Capactitor%20Safety%20KD%20Final.pdf" target="_blank" rel="noopener">Jefferson Lab capacitor safety</a>; IEC 62368-1:2023 §5.2.2.3.</p>
 <p><strong>Why voltage decides.</strong> The same 37.6 J held at 48 V (in a 32.6 mF bank) passes both electrical tests: 48 V is under the 60 V ES1 ceiling, and below 100 V the stored-energy threshold is 100 J. Skin is not what makes 48 V acceptable. A large contact could still pass about 19 mA, which would be felt strongly, but the standard accepts up to 60 V DC as class 1. At 400 V the body offers much less resistance: IEC TS 60479-1 gives a median hand-to-hand body impedance of about 950 Ω at that voltage, so nearly all the energy can be delivered, in about a second and a half.</p>
+<p><strong>What do the rules require?</strong> The lockout procedures in NFPA 70E-2018 120.4(B)(2) require all capacitors to be discharged, and high-capacitance elements also short-circuited and grounded, before anyone touches or works on the equipment. Unplugging does not meet that.</p>
 <p><strong>What would make it safe to touch?</strong> Bring the voltage under 60 V. The energy left is then 0.85 J, against a threshold of 100 J at that voltage. Whether that happens depends on one component, the bleeder resistor across the capacitor:</p>
 <div class="table"><table>
 <thead>
@@ -683,7 +684,7 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 <td>Stored energy in a capacitor</td>
 <td>100 J below 100 V; 1 J from 100 V; 0.25 J from 400 V</td>
 <td>Controls are needed: burns at low voltage, reflex and shock at high voltage</td>
-<td>NFPA 70E, Article 360</td>
+<td>NFPA 70E-2018 330.3(B) and 350.9; 2021 edition, Article 360</td>
 </tr>
 <tr>
 <td>Fibrillation, 50/60 Hz</td>
@@ -716,7 +717,9 @@ i_b(t),\thickspace \mathbf J(\mathbf r,t),\thickspace \mathbf E(\mathbf r,t)</an
 <td>IEC 62368-1 Table 37</td>
 </tr>
 </tbody></table></div>
-<p><strong>How to use the table.</strong> For the ES rows, a source stays in the class if <em>either</em> the voltage <em>or</em> the current is within the limit. The IEC 60479 rows describe effects on people, for a left-hand-to-feet path. The IEC 62368-1 rows are product requirements, which include margin. Being under a limit means “not expected to cause this effect under these conditions,” not “harmless.” Stored-energy thresholds are from <a href="https://www-group.slac.stanford.edu/esh/eshmanual/references/electricalReqHazEnergyThresholds.pdf" target="_blank" rel="noopener">NFPA 70E, summarized by SLAC</a>.</p>
+<p><strong>How to use the table.</strong> For the ES rows, a source stays in the class if <em>either</em> the voltage <em>or</em> the current is within the limit. The IEC 60479 rows describe effects on people, for a left-hand-to-feet path. The IEC 62368-1 rows are product requirements, which include margin. Being under a limit means “not expected to cause this effect under these conditions,” not “harmless.” </p>
+<p><strong>Reading the stored-energy row.</strong> The 2018 edition of NFPA 70E states these thresholds for lasers (330.3) and for research laboratories (350.9), not for all equipment. For lasers it gives 0.25 J at 400 V or more, and 1 J above 100 V up to 400 V. For laboratories it adds 100 J at 100 V, and it lists 0.25 J without a voltage. The <a href="https://www-group.slac.stanford.edu/esh/eshmanual/references/electricalReqHazEnergyThresholds.pdf" target="_blank" rel="noopener">later wording</a> puts all capacitors in one article and ties each energy to a voltage, as in the table. These are workplace thresholds above which controls are required. They do not classify a product.</p>
+<p><strong>Why the shock limits differ between standards.</strong> NFPA 70E-2018 treats 50 V and 5 mA AC, or 100 V and 40 mA DC, as hazardous in those two articles. IEC 62368-1 starts lower, at 30 V or 0.5 mA AC and 60 V or 2 mA DC, because its class 1 is meant for anyone who touches a product, not for workers under a safety program. This course uses the lower IEC values.</p>
 <p><strong>Three classes of source.</strong> IEC 62368-1 sorts electrical sources (ES) by what they could do to a person:</p>
 <div class="table"><table>
 <thead>
@@ -2254,7 +2257,7 @@ V_{touch}=I_pZ_p=I_bZ_b</annotation></semantics></math></div>
 </tr>
 <tr>
 <td>RCD or GFCI</td>
-<td>Current that leaves on one conductor and does not return on the other. A US personnel-protection GFCI trips between 4 and 6 mA, around the 5 mA let-go level</td>
+<td>Current that leaves on one conductor and does not return on the other. A US Class A GFCI trips at 6 mA or more and not below 4 mA, around the 5 mA let-go level</td>
 <td>Contact between line and neutral, where both currents balance; circuits isolated from earth</td>
 </tr>
 <tr>
@@ -2532,7 +2535,7 @@ const Calc = (() => {
     weissThreshold: (Irh, Tc, T) => pos(Irh, Tc, T) ? Irh * (1 + Tc / T) : null,
     /* Capacitor discharge through total series resistance R */
     /* Limits. Sources and reasons are in Section 1.3 of the lessons.
-       NFPA 70E Article 360: stored energy above which controls are needed, by voltage */
+       NFPA 70E: 2018 edition 330.3(B) and 350.9; 2021 edition Article 360. Stored energy above which controls are needed */
     storedEnergyLimit: V => !nonneg(V) ? null : V >= 400 ? 0.25 : V >= 100 ? 1 : 100,
     /* IEC 62368-1:2023 Table 5, capacitors of 300 nF or more. Smaller ones have other rows: null */
     capClass: (C, V) => !pos(C) || !nonneg(V) || C < 300e-9 ? null : V > 120 ? 3 : V > 60 ? 2 : 1,

@@ -69,14 +69,16 @@ and keeps it until something discharges it.
 
 | Limit and source | This capacitor | Why the limit matters |
 |---|---|---|
-| **0.25 J** stored, at 400 V or more (NFPA 70E, Article 360) | 37.6 J: **150 times the limit** | Around here a shock starts to cause a violent reflex: a jerk, a fall, a hand thrown into something |
+| **0.25 J** stored, at 400 V or more (NFPA 70E-2018, 330.3(B)) | 37.6 J: **150 times the limit** | Around here a shock starts to cause a violent reflex: a jerk, a fall, a hand thrown into something |
 | **About 10 J**, for shocks from about 400 V up (US national-laboratory classification) | 37.6 J: **3.8 times the limit** | Muscle contraction alone can injure. The same paper puts the lowest probable fibrillation energy at 25 to 50 J, if the shock lands at the wrong moment in the heartbeat |
 | **120 V** on a capacitor of 300 nF or more, the ES2 ceiling (IEC 62368-1 Table 5) | 400 V: **3.3 times the limit** | Above ES2 the source is ES3: capable of injury |
 | **100 J** for a contact burn from a short circuit (US national-laboratory guidance) | 37.6 J: under | Skin burns from a shorting tool or ring become the main concern above this. Sparks can still injure eyes |
 
-Sources: [NFPA 70E thresholds as summarized by SLAC](https://www-group.slac.stanford.edu/esh/eshmanual/references/electricalReqHazEnergyThresholds.pdf); [hazard classification paper, 2009](https://www.osti.gov/servlets/purl/956350); [Jefferson Lab capacitor safety](https://www.jlab.org/sites/default/files/training/Capactitor%20Safety%20KD%20Final.pdf); IEC 62368-1:2023 §5.2.2.3.
+Sources: NFPA 70E-2018 330.3(B) and 350.9, with [SLAC’s summary](https://www-group.slac.stanford.edu/esh/eshmanual/references/electricalReqHazEnergyThresholds.pdf) of the later edition; [hazard classification paper, 2009](https://www.osti.gov/servlets/purl/956350); [Jefferson Lab capacitor safety](https://www.jlab.org/sites/default/files/training/Capactitor%20Safety%20KD%20Final.pdf); IEC 62368-1:2023 §5.2.2.3.
 
 **Why voltage decides.** The same 37.6 J held at 48 V (in a 32.6 mF bank) passes both electrical tests: 48 V is under the 60 V ES1 ceiling, and below 100 V the stored-energy threshold is 100 J. Skin is not what makes 48 V acceptable. A large contact could still pass about 19 mA, which would be felt strongly, but the standard accepts up to 60 V DC as class 1. At 400 V the body offers much less resistance: IEC TS 60479-1 gives a median hand-to-hand body impedance of about 950 Ω at that voltage, so nearly all the energy can be delivered, in about a second and a half.
+
+**What do the rules require?** The lockout procedures in NFPA 70E-2018 120.4(B)(2) require all capacitors to be discharged, and high-capacitance elements also short-circuited and grounded, before anyone touches or works on the equipment. Unplugging does not meet that.
 
 **What would make it safe to touch?** Bring the voltage under 60 V. The energy left is then 0.85 J, against a threshold of 100 J at that voltage. Whether that happens depends on one component, the bleeder resistor across the capacitor:
 
@@ -191,14 +193,18 @@ The endpoints do not line up on a single scale. One milliampere is forty times b
 | Steady AC up to 1 kHz, ES1 | 30 V or 0.5 mA rms | Can be painful, and can startle (ES2) | IEC 62368-1 Table 4 |
 | Steady AC up to 1 kHz, ES2 | 50 V or 5 mA rms | Some people cannot let go; ES3 | IEC 62368-1 Table 4 |
 | Charged capacitor of 300 nF or more | ES1 60 V, ES2 120 V | Above 120 V: can injure (ES3) | IEC 62368-1 Table 5 |
-| Stored energy in a capacitor | 100 J below 100 V; 1 J from 100 V; 0.25 J from 400 V | Controls are needed: burns at low voltage, reflex and shock at high voltage | NFPA 70E, Article 360 |
+| Stored energy in a capacitor | 100 J below 100 V; 1 J from 100 V; 0.25 J from 400 V | Controls are needed: burns at low voltage, reflex and shock at high voltage | NFPA 70E-2018 330.3(B) and 350.9; 2021 edition, Article 360 |
 | Fibrillation, 50/60 Hz | 500 mA at 0.01 s; 400 mA at 0.1 s; 50 mA at 1 s; 40 mA beyond 3 s | Fibrillation becomes possible | IEC TS 60479-1 Figure 20 |
 | Fibrillation, DC | About 500 mA for very short shocks; about 150 mA beyond 2 s | Fibrillation becomes possible | IEC TS 60479-1 Figure 22 |
 | Single short impulse, pain | 50 to 100 × 10⁻⁶ A²s | Painful | IEC TS 60479-2 §11.3 |
 | Single impulse of 4 to 10 ms, fibrillation | 500 mA rms (curve C1) | Fibrillation becomes possible; about 50% likely at three times this | IEC TS 60479-2 Figure 20 |
 | Metal surface, brief touch | 70 °C under 1 s; 60 °C for 1 to 10 s | Above the class 1 touch temperature: pain, then burns | IEC 62368-1 Table 37 |
 
-**How to use the table.** For the ES rows, a source stays in the class if *either* the voltage *or* the current is within the limit. The IEC 60479 rows describe effects on people, for a left-hand-to-feet path. The IEC 62368-1 rows are product requirements, which include margin. Being under a limit means “not expected to cause this effect under these conditions,” not “harmless.” Stored-energy thresholds are from [NFPA 70E, summarized by SLAC](https://www-group.slac.stanford.edu/esh/eshmanual/references/electricalReqHazEnergyThresholds.pdf).
+**How to use the table.** For the ES rows, a source stays in the class if *either* the voltage *or* the current is within the limit. The IEC 60479 rows describe effects on people, for a left-hand-to-feet path. The IEC 62368-1 rows are product requirements, which include margin. Being under a limit means “not expected to cause this effect under these conditions,” not “harmless.” 
+
+**Reading the stored-energy row.** The 2018 edition of NFPA 70E states these thresholds for lasers (330.3) and for research laboratories (350.9), not for all equipment. For lasers it gives 0.25 J at 400 V or more, and 1 J above 100 V up to 400 V. For laboratories it adds 100 J at 100 V, and it lists 0.25 J without a voltage. The [later wording](https://www-group.slac.stanford.edu/esh/eshmanual/references/electricalReqHazEnergyThresholds.pdf) puts all capacitors in one article and ties each energy to a voltage, as in the table. These are workplace thresholds above which controls are required. They do not classify a product.
+
+**Why the shock limits differ between standards.** NFPA 70E-2018 treats 50 V and 5 mA AC, or 100 V and 40 mA DC, as hazardous in those two articles. IEC 62368-1 starts lower, at 30 V or 0.5 mA AC and 60 V or 2 mA DC, because its class 1 is meant for anyone who touches a product, not for workers under a safety program. This course uses the lower IEC values.
 
 **Three classes of source.** IEC 62368-1 sorts electrical sources (ES) by what they could do to a person:
 
@@ -1175,7 +1181,7 @@ $$
 | Device | It responds to | It does not respond to |
 |---|---|---|
 | Fuse or breaker | Current above its rating, often 10 A or more | The 50 mA that can cause fibrillation in 1 s, two hundred times less than 10 A |
-| RCD or GFCI | Current that leaves on one conductor and does not return on the other. A US personnel-protection GFCI trips between 4 and 6 mA, around the 5 mA let-go level | Contact between line and neutral, where both currents balance; circuits isolated from earth |
+| RCD or GFCI | Current that leaves on one conductor and does not return on the other. A US Class A GFCI trips at 6 mA or more and not below 4 mA, around the 5 mA let-go level | Contact between line and neutral, where both currents balance; circuits isolated from earth |
 | Door interlock | The door | Whether the capacitor behind it is discharged |
 
 **How it fails.** Contacts weld shut, the sensor is blind to the fault, the control supply is lost, software hangs, or someone defeats an interlock that trips too often. Design so that loss of power opens the switch, and test it periodically.
@@ -1393,7 +1399,7 @@ Complete this individually. It is worth 20 points.
 
 ## Hazard thresholds
 
-20. NFPA 70E, *Standard for Electrical Safety in the Workplace*, Article 360, stored-energy thresholds for capacitors. Read here through [SLAC’s summary](https://www-group.slac.stanford.edu/esh/eshmanual/references/electricalReqHazEnergyThresholds.pdf) and [Electrical Contractor magazine](https://www.ecmag.com/magazine/articles/article-detail/codes-standards-beware-hazards-lurketh). Check the edition in force.
+20. NFPA 70E-2018, *Standard for Electrical Safety in the Workplace*: 120.4(B)(2), 330.3 and 350.9. Later editions move the capacitor thresholds to Article 360, read here through [SLAC’s summary](https://www-group.slac.stanford.edu/esh/eshmanual/references/electricalReqHazEnergyThresholds.pdf) and [Electrical Contractor magazine](https://www.ecmag.com/magazine/articles/article-detail/codes-standards-beware-hazards-lurketh). Use the edition in force.
 21. “A Complete Electrical Hazard Classification System and Its Application,” IEEE IAS Electrical Safety Workshop, 2009. [Open full text](https://www.osti.gov/servlets/purl/956350). Joule bands for capacitor shock and the evidence behind them.
 22. Jefferson Lab, *Capacitor Safety*. [Training document](https://www.jlab.org/sites/default/files/training/Capactitor%20Safety%20KD%20Final.pdf).
 
@@ -1457,7 +1463,7 @@ The bibliography below also includes earlier repository checks. Some historical 
 | IEC 62368-1:2023 Table 4 (DC and AC up to 1 kHz, ES1 and ES2; ES1 sinusoidal alternative above 1 kHz), Table 5 (300 nF or more), Table 37 (metal) | Verified in the licensed May 2023 copy, 2026-12-24 | The August 2025 correction to Table 4 was not available. Recheck the Table 4 rows against it |
 | IEC TS 60479-1:2005+AMD1:2016 §§5.2, 5.4, 5.7, Tables 1 and 12, Figures 20 and 22 | Verified in the supplied copy, 2026-12-24 | Fibrillation currents are read from the log-scale figures, so treat them as approximate |
 | IEC TS 60479-2:2007 §§11.2–11.4 | Verified in the supplied copy, 2026-12-24 | Pain level, fibrillation level and the 1 µF example |
-| NFPA 70E stored-energy thresholds | Verified from secondary sources, 2026-12-24 | [SLAC](https://www-group.slac.stanford.edu/esh/eshmanual/references/electricalReqHazEnergyThresholds.pdf) and [Electrical Contractor](https://www.ecmag.com/magazine/articles/article-detail/codes-standards-beware-hazards-lurketh) agree; the standard itself was not opened |
+| NFPA 70E stored-energy thresholds, capacitor discharge rule, 50 V/5 mA AC and 100 V/40 mA DC | 2018 edition verified in the supplied copy, 2026-12-24: 120.4(B)(2), 330.3(A) and (B), 350.9 | The 2018 edition has no Article 360 and is not the current edition. The Article 360 values were checked only in [SLAC](https://www-group.slac.stanford.edu/esh/eshmanual/references/electricalReqHazEnergyThresholds.pdf) and [Electrical Contractor](https://www.ecmag.com/magazine/articles/article-detail/codes-standards-beware-hazards-lurketh) |
 | Joule bands for reflex injury and fibrillation | Verified, 2026-12-24 | [2009 classification paper](https://www.osti.gov/servlets/purl/956350). Based largely on older and animal data |
 | 100 J contact-burn threshold | Verified from laboratory guidance, 2026-12-24 | [Jefferson Lab](https://www.jlab.org/sites/default/files/training/Capactitor%20Safety%20KD%20Final.pdf) |
-| GFCI trip range of 4 to 6 mA | Verified from a secondary source, 2026-12-24 | [EE World](https://www.eeworldonline.com/?p=432059) |
+| Class A GFCI: trips at 6 mA or higher, does not trip below 4 mA | Verified in the supplied NFPA 70E-2018, Article 100, informational note, 2026-12-24 | The device standard, UL 943, was not opened |
