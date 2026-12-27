@@ -91,3 +91,12 @@ node -e 'const fs=require("fs"),vm=require("vm"),h=fs.readFileSync("index.html",
 - v0.3.0 (2026-12-23) — Light illustrated sessions, interactive bonding example, separate thermal and discharge tolerance cases, clarified scope and common-cause assumptions.
 - v0.2.0: static page, corrected content, worked answers, bleeder calculator, figures 2A, 3B and 3D, tests.
 - v0.1.0: original curriculum and ChatGPT Sites app (commit `9e37e9e`).
+
+## Versions
+
+The row at the top of the page shows the version, when the lessons were last reviewed, what is still unchecked, and the next refresh. Its text is in `index.html`, so an old cached script cannot leave it empty. Update the version there and in the footer on every change.
+
+- **Minor (v1.0 → v1.1):** a content refresh, a fix, or a small change.
+- **Major (v1.x → v2.0):** a redesign, or a section added or removed.
+
+The [commit history](https://github.com/btaira/Bio-Physics-Electrical-Safety/commits/main/) is the changelog: one commit per version, titled `v1.1: what changed`. The header links to all sites and to this repository, and its Light / Dark / Auto choice is shared by every btaira.github.io page.
